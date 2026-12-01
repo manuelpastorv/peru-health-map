@@ -51,6 +51,17 @@ def parse_pdf_row_values(line):
             index += 1
     return label, values
 
+def _parser_self_check():
+    cases = [
+        ("Áncash  1 579  1 593  645", "Áncash", [1579, 1593, 645]),
+        ("Total  45 922  46 574", "Total", [45922, 46574]),
+        ("Callao  2 345  2 401  2 500", "Callao", [2345, 2401, 2500]),
+    ]
+    for line, expected_label, expected_values in cases:
+        label, values = parse_pdf_row_values(line)
+        if (label, values) != (expected_label, expected_values):
+            raise RuntimeError(f"PDF parser self-check failed for {line!r}: {(label, values)!r}")
+
 def sha256(path):
     digest = hashlib.sha256()
     with path.open("rb") as source:
@@ -256,7 +267,7 @@ def main():
                       "candidate_page_text": context,
                       "parsed_pdf_rows": len(pdf_rows), "all_275_cells_match": report["pdf"]["all_275_cells_match"],
                       "rights_relevant_text_occurrences": rights_hits,
-                      "ready_to_activate": False}, ensure_ascii=False))
+                      "ready_to_activate": report["decision"]["ready_to_activate"]}, ensure_ascii=False))
     if not hash_ok or not shape_ok:
         raise RuntimeError("Retained source hashes or 25x11 data shape failed")
 
