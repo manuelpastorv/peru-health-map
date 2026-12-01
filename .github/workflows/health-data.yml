@@ -57,7 +57,7 @@ jobs:
         if: github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-018-endes-malnutrition-source'
         run: node scripts/audit_endes_nutrition_source.cjs
       - name: Probe official REUNIS medicine report in Chromium
-        if: github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-019-reunis-medicines'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-019-reunis-medicines' && github.event.head_commit.message == 'ci(PHA-019): run bounded REUNIS report probe'
         run: |
           mkdir -p candidate
           npm install --no-save --ignore-scripts playwright@1.52.0
