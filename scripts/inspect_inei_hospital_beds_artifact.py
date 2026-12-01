@@ -34,7 +34,7 @@ def fold(value):
 
 def parse_pdf_row_values(line):
     """Read a PDF-layout table row, joining split thousands such as '1 579'."""
-    match = re.match(r"^\\s*(.*?)\\s{2,}(.*?)\\s*$", line)
+    match = re.match(r"^\s*(.*?)\s{2,}(.*?)\s*$", line)
     if not match:
         return None, []
     label, data = match.group(1).strip(), match.group(2)
@@ -237,7 +237,6 @@ def main():
             "candidate_pages": relevant,
             "layout_text_evidence": context,
             "parsed_department_rows": len(pdf_rows),
-            "year_header_column_positions": pdf_header_positions,
             "national_total_checks": pdf_total_checks,
             "cell_checks": pdf_cell_checks,
             "all_275_cells_match": len(pdf_cell_checks) == 25 and
