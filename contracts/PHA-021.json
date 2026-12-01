@@ -1,0 +1,36 @@
+{
+  "id": "PHA-021",
+  "runtime": "Agent Runtime Spec 1.3",
+  "parent_contract": "PHA-010",
+  "objective": "Resolve the SUSALUD F500.2 V.2 public resource through the official catalog's search endpoint, then download the resource only if the API returns a stable direct URL.",
+  "materially_distinct_from": "PHA-020 used the indexed page URL and package_show by UUID; PHA-021 uses package_search to resolve the canonical package name and its resource metadata.",
+  "source": {
+    "publisher": "SUSALUD / Plataforma Nacional de Datos Abiertos",
+    "catalog_dataset_uuid": "c51d26c5-46f0-453b-9947-22a99b6562b7",
+    "catalog": "https://www.datosabiertos.gob.pe/dataset/data-hist%C3%B3rica-del-registro-de-camas-diarias-disponibles-y-ocupadas-del-formato-f5002-v2",
+    "license": "Open Data Commons Attribution License per official catalog"
+  },
+  "attempt_budget": {
+    "max_attempts": 1,
+    "counting_rule": "One official catalog API search, resolving package metadata, and one attempt to fetch the matching F500.2 V.2 resource in the same Actions run."
+  },
+  "acceptance": [
+    "Record package_search status, canonical package name, matching resource metadata and direct URL.",
+    "If the source file downloads, record status, content type, bytes and SHA-256; do not commit raw data until fields and privacy risks are understood.",
+    "Capture dictionaries/definitions links for the selected dataset.",
+    "If a data file is obtained, analyze date range, distinct IPRESS, reporting coverage, missingness and COVID/non-COVID/clinical-service fields before deciding whether any historical capacity view is defensible.",
+    "Do not treat missing facilities as zero or claim current national capacity from stale/incomplete reports."
+  ],
+  "limits": [
+    "A catalog search result or metadata modification date is not an observation date.",
+    "F500.2 zones and reporting cuts must remain explicit.",
+    "The public dataset may contain responsible-person/contact fields; never publish those fields or row-level personal data.",
+    "Layer remains disabled until the source data, dates, coverage and indicator meaning pass audit."
+  ],
+  "status": "awaiting-single-catalog-search-audit",
+  "implementation": {
+    "probe": "scripts/resolve_susalud_f5002_catalog_search.cjs",
+    "artifact": "pha021-susalud-catalog-search",
+    "layer_enabled": false
+  }
+}
