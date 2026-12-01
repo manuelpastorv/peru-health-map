@@ -21,6 +21,10 @@ El contrato rector continúa **parcialmente implementado**. Están integradas la
 | 09 | Inversión pública | Funcional y verificada en Pages; alcance departamental | MEF, función exacta SALUD, corte 2026, agregado por prefijo UBIGEO 01–25; 7.883/7.888 filas asignables. Muestra conteo, PIM y devengado. Verificación de bytes publicados y smoke desktop/móvil en run `46590121025`. Sin cruce con ENDES 2025 ni inferencia de beneficiarios/impacto. El diccionario enlazado devuelve 404; UI/CSV lo revelan. |
 | 10 | Simulación de intervención | Hipotética | Formulario de supuestos ingresados por usuario. No calcula impacto geográfico, priorización observada, efectos causales ni recomendaciones oficiales. |
 
+## PHA-014 · Navegación territorial
+
+El visor de SERFOR/INEI ofrece capas separadas para departamentos, provincias y distritos y expone códigos UBIGEO. La capa de oferta/personal ahora solicita solo la unidad seleccionada, verifica coincidencia exacta del código antes de dibujarla y ajusta el mapa al territorio. No hace geocodificación por nombre ni une límites de forma aproximada. La geometría está rotulada como censal referencial 2024 y no como límite legal. ENDES y MEF siguen agregados al departamento.
+
 ## PHA-012 · Auditoría de accesibilidad
 
 La ficha oficial consultada para ENAPRES 2024 incluye cuestionario y manuales urbano/rural. La búsqueda del manual rural no identificó una variable de tiempo al establecimiento de salud más cercano apta para generar una capa nacional. Esto no prueba que toda encuesta peruana carezca de preguntas de traslado: delimita esta fuente y este corte. ENAPRES 2025 confirma una encuesta y descarga pública, pero el catálogo no acredita una variable de recorrido sanitario. MTC publica la red vial nacional y atributos de la vía; ese insumo por sí solo no entrega tiempo puerta-a-puerta, acceso fuera de la red nacional ni población de origen. Se conserva como candidato, sin producir minutos estimados.
@@ -29,7 +33,7 @@ Fuentes auditadas: [manual rural ENAPRES 2024](https://proyectos.inei.gob.pe/iin
 
 ## Requisitos transversales
 
-- **Mapa principal:** cumplido como interfaz y capa de oferta, pero todavía no integra todas las capacidades del norte.
+- **Mapa territorial:** las capas de oferta y personal permiten seleccionar territorio y, cuando el UBIGEO del registro coincide con el servicio de límites censales referenciales 2024, dibujan el polígono de provincia o distrito seleccionado. No se presentan esos límites como legalmente vigentes; los indicadores ENDES y MEF siguen con sus escalas documentadas.
 - **Búsqueda territorial y establecimiento:** funcional para RENIPRESS; la capa HISMINSA acompaña filtros territoriales.
 - **Fuentes y método:** visibles para capas desplegadas. ENDES indica la nueva directriz OMS 2024 / RM 251-2024-MINSA, escala departamental y precisión muestral; límites censales son referenciales. Cada capa adicional requiere ficha, corte, cobertura, diccionario y limitaciones. Para PHA-010 se registran fuentes oficiales de camas y medicamentos; no se activan por estar disponibles solo en un tablero o porque el catálogo haya cambiado.
 - **Cruce territorial:** PHA-008 habilita un cruce de anemia ENDES × indicador materno por el código departamental compartido y el mismo año (24 unidades territoriales (23 departamentos y Callao)). Medianas simples y cuatro grupos descriptivos recalculados por indicador/año; Lima Metropolitana y Lima resto excluidos de la geometría y total Perú excluido. No es un cruce de seis dígitos UBIGEO ni enlaza ENDES con IPRESS/oferta.
