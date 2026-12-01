@@ -27,7 +27,7 @@ jobs:
           python-version: '3.12'
       - run: python3 -m unittest discover -s tests -p 'test_*.py'
       - name: Acquire RENIPRESS without publishing
-        if: ${{ !(github.event_name == 'push' && (github.ref == 'refs/heads/health-intelligence/pha-005-personnel' || github.ref == 'refs/heads/health-intelligence/pha-009-inversion-publica' || github.ref == 'refs/heads/health-intelligence/pha-015-poverty-source-audit' || github.ref == 'refs/heads/health-intelligence/pha-016-census-insurance' || github.ref == 'refs/heads/health-intelligence/pha-016-census-browser' || github.ref == 'refs/heads/health-intelligence/pha-017-census-table' || github.ref == 'refs/heads/health-intelligence/pha-017-census-table-final' || github.ref == 'refs/heads/health-intelligence/pha-018-endes-malnutrition-source' || github.ref == 'refs/heads/health-intelligence/endes-nutrition' || github.ref == 'refs/heads/health-intelligence/pha-019-reunis-medicines' || github.ref == 'refs/heads/health-intelligence/pha-020-susalud-capacity-source' || github.ref == 'refs/heads/health-intelligence/pha-021-susalud-catalog-search')) }}
+        if: ${{ !(github.event_name == 'push' && (github.ref == 'refs/heads/health-intelligence/pha-005-personnel' || github.ref == 'refs/heads/health-intelligence/pha-009-inversion-publica' || github.ref == 'refs/heads/health-intelligence/pha-015-poverty-source-audit' || github.ref == 'refs/heads/health-intelligence/pha-016-census-insurance' || github.ref == 'refs/heads/health-intelligence/pha-016-census-browser' || github.ref == 'refs/heads/health-intelligence/pha-017-census-table' || github.ref == 'refs/heads/health-intelligence/pha-017-census-table-final' || github.ref == 'refs/heads/health-intelligence/pha-018-endes-malnutrition-source' || github.ref == 'refs/heads/health-intelligence/endes-nutrition' || github.ref == 'refs/heads/health-intelligence/pha-019-reunis-medicines' || github.ref == 'refs/heads/health-intelligence/pha-020-susalud-capacity-source' || github.ref == 'refs/heads/health-intelligence/pha-021-susalud-catalog-search' || github.ref == 'refs/heads/health-intelligence/pha-022-susalud-archived-resource')) }}
         env:
           CSV_URL: ${{ inputs.csv_url }}
         run: |
@@ -103,6 +103,24 @@ jobs:
             candidate/pha021_susalud_data_summary.json
           retention-days: 30
           if-no-files-found: warn
+      - name: Audit official SUSALUD archived F500.2 observation resource
+        if: github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-022-susalud-archived-resource' && github.event.head_commit.message == 'PHA022_single_archival_resource_audit'
+        run: |
+          mkdir -p candidate
+          npm install --no-save --ignore-scripts playwright@1.52.0
+          npx playwright install --with-deps chromium
+          node scripts/audit_susalud_f5002_archive_resource.cjs
+          python3 -m pip install --disable-pip-version-check openpyxl==3.1.5
+          python3 scripts/inspect_susalud_f5002_archive.py
+      - uses: actions/upload-artifact@v4
+        if: always() && github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-022-susalud-archived-resource' && github.event.head_commit.message == 'PHA022_single_archival_resource_audit'
+        with:
+          name: pha022-susalud-archival-resource-audit
+          path: |
+            candidate/pha022_susalud_archive_audit.json
+            candidate/pha022_susalud_data_summary.json
+          retention-days: 30
+          if-no-files-found: warn
       - name: Probe official REUNIS medicine report in Chromium
         if: github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-019-reunis-medicines' && github.sha == '54e4f29720ff9b962c13be80db68eb1795259b2f'
         run: |
@@ -126,7 +144,7 @@ jobs:
           mkdir -p candidate
           python3 scripts/inspect_mef_investments.py --output candidate/mef_investments_schema.json --snapshot-output candidate/inversion_salud_mef.json
       - uses: actions/upload-artifact@v4
-        if: ${{ !(github.event_name == 'push' && (github.ref == 'refs/heads/health-intelligence/pha-005-personnel' || github.ref == 'refs/heads/health-intelligence/pha-009-inversion-publica' || github.ref == 'refs/heads/health-intelligence/pha-015-poverty-source-audit' || github.ref == 'refs/heads/health-intelligence/pha-016-census-insurance' || github.ref == 'refs/heads/health-intelligence/pha-016-census-browser' || github.ref == 'refs/heads/health-intelligence/pha-017-census-table-final' || github.ref == 'refs/heads/health-intelligence/pha-018-endes-malnutrition-source' || github.ref == 'refs/heads/health-intelligence/endes-nutrition' || github.ref == 'refs/heads/health-intelligence/pha-019-reunis-medicines' || github.ref == 'refs/heads/health-intelligence/pha-020-susalud-capacity-source' || github.ref == 'refs/heads/health-intelligence/pha-021-susalud-catalog-search')) }}
+        if: ${{ !(github.event_name == 'push' && (github.ref == 'refs/heads/health-intelligence/pha-005-personnel' || github.ref == 'refs/heads/health-intelligence/pha-009-inversion-publica' || github.ref == 'refs/heads/health-intelligence/pha-015-poverty-source-audit' || github.ref == 'refs/heads/health-intelligence/pha-016-census-insurance' || github.ref == 'refs/heads/health-intelligence/pha-016-census-browser' || github.ref == 'refs/heads/health-intelligence/pha-017-census-table-final' || github.ref == 'refs/heads/health-intelligence/pha-018-endes-malnutrition-source' || github.ref == 'refs/heads/health-intelligence/endes-nutrition' || github.ref == 'refs/heads/health-intelligence/pha-019-reunis-medicines' || github.ref == 'refs/heads/health-intelligence/pha-020-susalud-capacity-source' || github.ref == 'refs/heads/health-intelligence/pha-021-susalud-catalog-search' || github.ref == 'refs/heads/health-intelligence/pha-022-susalud-archived-resource')) }}
         with:
           name: renipress-candidate
           path: candidate/registry.json

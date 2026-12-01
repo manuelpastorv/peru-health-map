@@ -1,0 +1,60 @@
+{
+  "id": "PHA-022",
+  "runtime": "Agent Runtime Spec 1.3",
+  "parent_contract": "PHA-010",
+  "objective": "Determine whether SUSALUD's separately published historical F500.2 source record contains a downloadable observation file and whether the raw data supports any safe, reproducible historical capacity view.",
+  "materially_distinct_from": "PHA-020 attempted the V.2 dataset page plus package_show; PHA-021 attempted package_search. PHA-022 follows the official archival resource record published as a separate dataset page and any file attachment linked from that record.",
+  "source": {
+    "publisher": "SUSALUD / Plataforma Nacional de Datos Abiertos",
+    "archive_resource_page": "https://www.datosabiertos.gob.pe/dataset/data-hist%C3%B3rica-del-registro-de-camas-diarias-disponibles-y-ocupadas-superintendencia-0",
+    "catalog_search_reference": "https://www.datosabiertos.gob.pe/dataset/data-hist%C3%B3rica-del-registro-de-camas-diarias-disponibles-y-ocupadas",
+    "license": "Open Data Commons Attribution License as stated by the official catalog for the historical register"
+  },
+  "attempt_budget": {
+    "max_attempts": 1,
+    "counting_rule": "One Chromium workflow run following the official archive record and attempting to download its directly linked data file once. Related metadata and direct attachment links may be inspected in the same run; no API package_show or package_search call is allowed.",
+    "completed_source_runs": 1,
+    "run_id": 46613337056
+  },
+  "acceptance": [
+    "Record exact archive page, resource page and direct file URL, HTTP status, content type, bytes and SHA-256 if a file is downloaded.",
+    "Keep raw source bytes ephemeral in the Actions runner; retain only a sanitized metadata summary.",
+    "Inspect headers and dates without emitting row values; redact responsible-person names, document numbers, telephone numbers, emails and any other direct identifiers.",
+    "Measure observation range, reporting dates, distinct IPRESS, row counts, missingness, and service/zone definitions if file structure allows.",
+    "Keep capacity disabled unless coverage, dates, valid IPRESS joins, definitions, licensing and indicator interpretation pass."
+  ],
+  "limits": [
+    "A historical record must not be described as current capacity.",
+    "F500.2 fields for COVID/non-COVID zones, services, available/occupied and report cuts remain distinct.",
+    "Missing IPRESS reports are unknown, not zero.",
+    "Catalog publication or modification timestamps do not establish observation dates.",
+    "Never publish row-level contact or responsible-person data."
+  ],
+  "status": "blocked-probe-selected-unrelated-pdf-attempt-budget-exhausted",
+  "implementation": {
+    "probe": "scripts/audit_susalud_f5002_archive_resource.cjs",
+    "inspector": "scripts/inspect_susalud_f5002_archive.py",
+    "workflow_guard": "The source probe runs only when the archival-resource branch receives the exact trigger commit message PHA022_single_archival_resource_audit.",
+    "layer_enabled": false,
+    "no_repeat_rule": "Do not repeat this archive-record route if the single run fails or finds no observation file. Any later work must identify a materially different official dataset/source."
+  },
+  "source_audit": {
+    "status": "no-f5002-observation-file-obtained",
+    "run_id": 46613337056,
+    "source_artifact_id": 15468707725,
+    "source_artifact_sha256": "d0cf1bc6ba1ca55c2b803090b716a479d18b604bcb8d52fa62f87aab1c0ea614",
+    "archive_page_http_status": 200,
+    "archive_page": "https://www.datosabiertos.gob.pe/dataset/data-hist%C3%B3rica-del-registro-de-camas-diarias-disponibles-y-ocupadas-superintendencia-0",
+    "probe_error": "The link filter matched the page's own #main-content skip link because its URL contains 'camas', then chose an unrelated footer PDF (Ley de Gobierno Digital) as a direct file.",
+    "unrelated_download": {
+      "content_type": "application/pdf",
+      "bytes": 279283,
+      "sha256": "e4f05757ebbfe7c853095f010d5cacadf08086be40369ce593898ea7c7f37201",
+      "retained_in_artifact": false
+    },
+    "inspector_error": "The first inspector treated the binary PDF as CSV and emitted a one-column row count. This result is invalid and must not be interpreted as F500.2 evidence.",
+    "raw_f5002_file_downloaded": false,
+    "row_values_retained": false,
+    "finding": "The one bounded workflow completed against the archive page but failed to resolve or download an F500.2 observation file. The single attempt is exhausted; do not repeat this archive-record route. The source probe and inspector were corrected after the run, but no source requery is authorized by this contract."
+  }
+}

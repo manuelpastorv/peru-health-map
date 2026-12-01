@@ -44,6 +44,12 @@
       "title": "F500.2 V.2 catalog search API",
       "url": "https://www.datosabiertos.gob.pe/api/3/action/package_search?q=F500.2&rows=100",
       "finding": "PHA-021 used one attempt to resolve the canonical dataset package by official catalog search. The official host redirected the action to `/F500.2?rows=100` and returned HTTP 404; no resource or file was obtained. The retry corrected artifact ordering and preserved evidence (run 46611629701; artifact 15469301331). The catalog route is exhausted."
+    },
+    {
+      "publisher": "SUSALUD / Plataforma Nacional de Datos Abiertos",
+      "title": "Archived F500.2 observation-resource record",
+      "url": "https://www.datosabiertos.gob.pe/dataset/data-hist%C3%B3rica-del-registro-de-camas-diarias-disponibles-y-ocupadas-superintendencia-0",
+      "finding": "PHA-022's one Chromium run (Actions 46613337056) reached the official page with HTTP 200 but its probe selected an unrelated footer PDF after matching the page's own skip link. No F500.2 file was downloaded. The probe/inspector defect is recorded; the attempt is exhausted and this exact archive route will not be repeated."
     }
   ],
   "method_gates": [
@@ -78,8 +84,12 @@
     "pha020_status": "blocked-no-resource-resolved",
     "source_artifact_id": 15467078853,
     "exact_path_exhausted": true,
-    "note": "A different official resource route would require a new contract; do not retry the same dataset-page/package_show path.",
+    "note": "PHA-020 package_show, PHA-021 package_search, and PHA-022 archive-record route have all been exhausted; no capacity observations file was retrieved.",
     "pha021_run_id": 46611629701,
-    "pha021_status": "blocked-catalog-search-endpoint-404-attempt-budget-exhausted"
+    "pha021_status": "blocked-catalog-search-endpoint-404-attempt-budget-exhausted",
+    "pha022_run_id": 46613337056,
+    "pha022_status": "blocked-probe-selected-unrelated-pdf-attempt-budget-exhausted",
+    "pha022_artifact_id": 15468707725,
+    "pha022_data_file_downloaded": false
   }
 }
