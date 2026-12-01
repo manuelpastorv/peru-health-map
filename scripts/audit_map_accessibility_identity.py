@@ -54,12 +54,9 @@ def inventory(xml):
  dedup={x["id"]:x for x in out}
  return root,list(dedup.values())
 def rank_exact(records,mode):
- tokens=next(x["terms"] for x in MODES if x["mode"]==mode)
- hits=[]
- for rec in records:
-  s=(rec.get("id","")+" "+rec.get("title","")+" "+rec.get("abstract","")).casefold()
-  if all(token in s for token in tokens): hits.append(rec)
- return hits
+ source=next(x for x in MODES if x["mode"]==mode)
+ slug=source["csw_id"].split(":",1)[1].casefold()
+ return [rec for rec in records if slug in rec.get("id","").casefold()]
 def describe(base,cov_id):
  r=get(base,[("service","WCS"),("version","2.0.1"),("request","DescribeCoverage"),("coverageId",cov_id)],CAP)
  if not r["body"]: return r,{}
