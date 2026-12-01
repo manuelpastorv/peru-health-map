@@ -26,7 +26,7 @@ jobs:
           python-version: '3.12'
       - run: python3 -m unittest discover -s tests -p 'test_*.py'
       - name: Acquire RENIPRESS without publishing
-        if: ${{ !(github.event_name == 'push' && (github.ref == 'refs/heads/health-intelligence/pha-005-personnel' || github.ref == 'refs/heads/health-intelligence/pha-009-inversion-publica' || github.ref == 'refs/heads/health-intelligence/pha-015-poverty-source-audit' || github.ref == 'refs/heads/health-intelligence/pha-016-census-insurance')) }}
+        if: ${{ !(github.event_name == 'push' && (github.ref == 'refs/heads/health-intelligence/pha-005-personnel' || github.ref == 'refs/heads/health-intelligence/pha-009-inversion-publica' || github.ref == 'refs/heads/health-intelligence/pha-015-poverty-source-audit' || github.ref == 'refs/heads/health-intelligence/pha-016-census-browser')) }}
         env:
           CSV_URL: ${{ inputs.csv_url }}
         run: |
@@ -37,9 +37,12 @@ jobs:
           else
             python3 scripts/refresh_registry.py --discover --output candidate/registry.json
           fi
-      - name: Discover INEI 2025 census table API
-        if: github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-016-census-insurance'
-        run: python3 scripts/discover_census_api.py --output candidate/pha016_endpoint_discovery.json
+      - name: Discover INEI 2025 census table routes in Chromium
+        if: github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-016-census-browser'
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.52.0
+          npx playwright install --with-deps chromium
+          node scripts/discover_census_api_browser.cjs > candidate/pha016_browser_discovery.json
       - name: Acquire INEI district-poverty workbook for audit only
         if: github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-015-poverty-source-audit'
         run: |
@@ -56,17 +59,17 @@ jobs:
           mkdir -p candidate
           python3 scripts/inspect_mef_investments.py --output candidate/mef_investments_schema.json --snapshot-output candidate/inversion_salud_mef.json
       - uses: actions/upload-artifact@v4
-        if: ${{ !(github.event_name == 'push' && (github.ref == 'refs/heads/health-intelligence/pha-005-personnel' || github.ref == 'refs/heads/health-intelligence/pha-009-inversion-publica' || github.ref == 'refs/heads/health-intelligence/pha-015-poverty-source-audit' || github.ref == 'refs/heads/health-intelligence/pha-016-census-insurance')) }}
+        if: ${{ !(github.event_name == 'push' && (github.ref == 'refs/heads/health-intelligence/pha-005-personnel' || github.ref == 'refs/heads/health-intelligence/pha-009-inversion-publica' || github.ref == 'refs/heads/health-intelligence/pha-015-poverty-source-audit' || github.ref == 'refs/heads/health-intelligence/pha-016-census-browser')) }}
         with:
           name: renipress-candidate
           path: candidate/registry.json
           retention-days: 30
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
-        if: github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-016-census-insurance'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-016-census-browser'
         with:
-          name: pha016-census-api-discovery
-          path: candidate/pha016_endpoint_discovery.json
+          name: pha016-census-browser-discovery
+          path: candidate/pha016_browser_discovery.json
           retention-days: 30
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
