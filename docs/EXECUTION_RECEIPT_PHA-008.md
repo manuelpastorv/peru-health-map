@@ -10,7 +10,7 @@ Cruzar anemia infantil de 6–35 meses con uno de tres indicadores maternos ENDE
 
 ## Método explícito
 - Unión por código departamental ENDES exacto y por el mismo año.
-- Incluye 24 unidades comparables: 23 departamentos excluyendo el dominio Lima y Callao.
+- Incluye 24 unidades comparables: 23 departamentos distintos de Lima más Callao.
 - Excluye total Perú y Lima Metropolitana/Lima resto de las medianas y del color del mapa. ENDES publica dos dominios de Lima y no existe una única estimación compatible con el polígono departamental.
 - Para cada indicador se calcula la mediana simple de las 24 estimaciones del año elegido. “Anemia sobre mediana” significa valor estrictamente mayor que la mediana; “indicador materno bajo mediana”, estrictamente menor.
 - El color “ambos” solo señala que se cumplen las dos reglas descriptivas. No representa una categoría clínica ni un umbral de política.
