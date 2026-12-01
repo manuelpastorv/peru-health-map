@@ -26,4 +26,8 @@ La ficha de Datos Abiertos de ENDES declara ODbL. El servicio cartográfico entr
 - `tests/health-engine.mjs`, `tests/browser-health.cjs`: validación de esquema, Lima, precisión y flujo interactivo.
 
 ## Validación
-Pendiente de CI de la rama, revisión browser en CI y verificación de la versión publicada. La descarga directa del ZIP de límites desde Datos Abiertos fue bloqueada por Chrome; la capa utiliza el servicio REST de geometría referencial y se comprueba con un fixture GeoJSON en browser CI. No afirmamos que el endpoint externo esté disponible en todas las redes hasta verificar la página publicada.
+- Acceptance determinista + browser CI: run [46578343250](https://github.com/manuelpastorv/peru-health-map/actions/runs/46578343250), ambos jobs en verde.
+- Publicación de GitHub Pages: run [46578341968](https://github.com/manuelpastorv/peru-health-map/actions/runs/46578341968), éxito.
+- Verificación de archivos exactos contra el commit aceptado 555f9d00309dad783507b30c920ac1feecb5148a: run [46578343313](https://github.com/manuelpastorv/peru-health-map/actions/runs/46578343313), éxito.
+- La verificación comparó la página, JavaScript y los datos ENDES publicados. El browser CI ejercitó selección de año, mapa, ficha territorial y descarga CSV.
+- Los límites de SERFOR son referenciales; la capa no asigna las dos estimaciones de Lima al polígono único de Lima.
