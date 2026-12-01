@@ -46,7 +46,8 @@
       "portal.css",
       "tests/browser-health.cjs"
     ],
-    "workflow": "GitHub Actions browser acceptance and Pages publication"
+    "workflow": "GitHub Actions browser acceptance, exact deployed-asset comparison, and Pages publication",
+    "public_acceptance_run": "46676445050"
   },
-  "status": "functional-published-pending-browser-acceptance"
+  "status": "implemented-and-live-browser-accepted"
 }

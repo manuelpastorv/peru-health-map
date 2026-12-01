@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {registryReady,filterRecords,breakdown,stats,validPoint,csv,compareScenario,personnelReady,professionList,professionValue,endesAnemiaReady,endesAnemiaValue,endesAnemiaCsv,endesNutritionReady,endesNutritionValue,endesNutritionCsv,maternalReady,maternalValue,maternalCsv,endesCrossJoin,endesCrossCsv,investmentReady,investmentValue,investmentCsv} from "../health-engine.mjs";
+import {registryReady,filterRecords,breakdown,stats,validPoint,csv,compareScenario,personnelReady,professionList,professionValue,endesAnemiaReady,endesAnemiaValue,endesAnemiaCsv,endesNutritionReady,endesNutritionValue,endesNutritionCsv,maternalReady,maternalValue,maternalCsv,endesCrossJoin,endesCrossCsv,investmentReady,investmentValue,investmentCsv,hospitalBedsReady,hospitalBedValue,hospitalBedsCsv} from "../health-engine.mjs";
 const input={target:"1000",baseline:"400",a_slots:"1000",a_util:"70",a_cost:"10000",b_slots:"300",b_util:"50",b_cost:"2000"};
 test("scenario clamps to unmet population and preserves sensitivity",()=>{const x=compareScenario(input);assert.equal(x.gap,600);assert.equal(x.a.additional,600);assert.equal(x.a.coverage,100);assert.equal(x.b.additional,150);assert.equal(x.b.low,120);assert.equal(x.b.high,180);});
 test("missing, invalid, or impossible assumptions are rejected",()=>{for(const v of [{target:""},{baseline:"1001"},{a_util:"101"},{a_slots:"2.5"},{b_cost:"-1"}])assert.throws(()=>compareScenario({...input,...v}));});
@@ -131,3 +131,8 @@ test("MEF health investment snapshot validates UBIGEO aggregates and exports its
  assert.equal(investmentReady({...d,units:d.units.slice(1)}),false);
  assert.equal(investmentReady({...d,source_sha256:"bad"}),false);
 });
+
+const beds=JSON.parse(readFileSync("data/camas_hospitalarias_inei.json","utf8"));
+test("INEI beds series validates all UBIGEO units, years and totals",()=>{assert.equal(hospitalBedsReady(beds),true);assert.equal(beds.territories.length,25);assert.equal(hospitalBedValue(beds,"09",2022),620);assert.equal(hospitalBedValue(beds,"09",2021),591);assert.equal(hospitalBedValue(beds,"99",2022),null);assert.equal(hospitalBedValue(beds,"09",2026),null);});
+test("INEI beds CSV exports a reproducible 2012–2022 department series",()=>{const csv=hospitalBedsCsv(beds,["09"]);assert.match(csv,/ubigeo_departamento,departamento,año/);assert.ok(csv.split(/\r?\n/).some(row=>row.includes("Huancavelica")&&row.includes("2022")&&row.includes("620")));assert.equal(csv.trim().split(/\r?\n/).length,12);assert.match(csv,/sha256_xlsx/);});
+test("INEI beds activation rejects a broken national total",()=>{const invalid=structuredClone(beds);invalid.national_total["2022"]+=1;assert.equal(hospitalBedsReady(invalid),false);});

@@ -1,0 +1,45 @@
+{
+  "id": "PHA-038",
+  "runtime": "Agent Runtime Spec 1.3",
+  "parent_contract": "PHA-037",
+  "objective": "Audit a new official INEI source for historical hospital-bed capacity by department, without repeating exhausted SUSALUD or REUNIS routes.",
+  "source": {
+    "provider": "Instituto Nacional de Estadística e Informática (INEI)",
+    "index": "https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Compendio2023/cap06/cap06.htm",
+    "xlsx": "https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Compendio2023/cap06/cap06004.xlsx",
+    "pdf": "https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Compendio2023/cap06/cap06.pdf",
+    "table": "Cuadro 6.4: Número de camas hospitalarias, según departamento, 2012–2022",
+    "reuse_terms": "Tomo 1, página 2: la información puede reproducirse total o parcialmente si se cita la fuente de origen, INEI.",
+    "reuse_terms_source": "https://cdn.www.gob.pe/uploads/document/file/5547449/4932612-tomo-1-compendio-estadistico-peru-2023.pdf"
+  },
+  "bounded_probe": [
+    "Download the official XLSX exactly once and the official chapter PDF exactly once.",
+    "Record final URLs, HTTP status, content type, byte count and SHA-256.",
+    "Inspect sheet names, dimensions, merged cells, headers, row labels, year columns, department coverage, missing/duplicate values and definitions/notes.",
+    "Compare workbook numeric tokens and totals with the PDF text; retain the evidence and mismatches.",
+    "Inspect INEI page/license or reuse terms. An official source alone does not authorize redistribution."
+  ],
+  "activation_gate": [
+    "Exactly 25 named department/Callao units map unambiguously to official UBIGEO; no Lima/Callao guessing.",
+    "All years 2012–2022 and values are explicit; totals and selected values reconcile to the PDF.",
+    "The indicator is defined as recorded hospital beds and does not imply current, staffed, free, occupied or establishment-level beds.",
+    "Reuse terms are sufficient for publishing the values with attribution and source links; Tomo 1 page 2 authorizes total or partial reproduction when INEI is cited.",
+    "Map coloring, territory selection, historical year selector, source/method panel and download pass deterministic and browser checks.",
+    "All 275 territory-year values match the official PDF and all 11 departmental sums equal the published national totals.",
+    "Map selection, year selector, territory panel, source and CSV export pass browser and deterministic acceptance."
+  ],
+  "implementation_boundary": "Publish a historical departmental series with exact UBIGEO joins, year selector, territory context, provenance and downloadable data; do not imply current or facility-level capacity.",
+  "status": "source-audit-passed-implementation-in-progress",
+  "audit_results": {
+    "artifact_run": 46677498933,
+    "retained_reconciliation_run": 46681945437,
+    "xlsx_sha256": "2b6e12f329ac666d35a64d0bee580d3bc84aabb145b297f8568716e72ab0d790",
+    "pdf_sha256": "31e13f1791b35eb8e36cc46dd1ea5866c927afd81af635e3439f304451bdd8ad",
+    "territories": 25,
+    "years": "2012–2022",
+    "pdf_cells_reconciled": 275,
+    "annual_totals_match": 11,
+    "values_published_to": "data/camas_hospitalarias_inei.json",
+    "reuse_terms_confirmed_by": "Compendio Estadístico Perú 2023, Tomo 1, p. 2; source citation required"
+  }
+}
