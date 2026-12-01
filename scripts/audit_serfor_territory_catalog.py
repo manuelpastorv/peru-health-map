@@ -4,8 +4,8 @@ Reports structural coverage only; it does not publish geometries, boundaries or 
 from __future__ import annotations
 
 import hashlib
+import io
 import json
-import os
 import re
 import urllib.parse
 import urllib.request
@@ -36,16 +36,8 @@ def get(url: str, limit: int):
             raise RuntimeError(f"HTTP {response.status}")
         return raw, response.geturl(), response.headers.get("Content-Type")
 
-def code_part(value, width):
-    value = str(value or "").strip()
-    if value.endswith(".0"):
-        value = value[:-2]
-    if not value.isdigit() or len(value) > width:
-        return None
-    return value.zfill(width)
-
 def inei_district_codes(raw):
-    book = load_workbook(filename=__import__("io").BytesIO(raw), read_only=True, data_only=True)
+    book = load_workbook(filename=io.BytesIO(raw), read_only=True, data_only=True)
     sheet = book.worksheets[0]
     codes = set()
     for row in sheet.iter_rows(min_col=1, max_col=1, values_only=True):
@@ -58,7 +50,7 @@ def inei_district_codes(raw):
     book.close()
     return codes
 
-def serfor_district_codes():
+def serfor_district_codes(inei_codes):
     params = urllib.parse.urlencode({
         "where": "1=1",
         "outFields": FIELDS,
@@ -76,14 +68,32 @@ def serfor_district_codes():
     if not isinstance(features, list):
         raise RuntimeError("SERFOR query did not return a features array")
     codes, invalid = [], 0
+    samples = []
     for feature in features:
-        attrs = feature.get("attributes") or {}
-        parts = [code_part(attrs.get(k), w) for k, w in (("IDDPTO", 2), ("IDPROV", 2), ("IDDIST", 2))]
-        if any(part is None for part in parts):
+        attrs = feature.get("attributes") or feature.get("properties") or {}
+        if len(samples) < 5:
+            samples.append({k: attrs.get(k) for k in FIELDS.split(",")})
+        dpto = str(attrs.get("IDDPTO") or "").strip()
+        prov = str(attrs.get("IDPROV") or "").strip()
+        dist = str(attrs.get("IDDIST") or "").strip()
+        if dist.endswith(".0"):
+            dist = dist[:-2]
+        if prov.endswith(".0"):
+            prov = prov[:-2]
+        if dpto.endswith(".0"):
+            dpto = dpto[:-2]
+        if (
+            re.fullmatch(r"\d{2}", dpto)
+            and re.fullmatch(r"\d{4}", prov)
+            and re.fullmatch(r"\d{6}", dist)
+            and prov == dist[:4]
+            and dpto == dist[:2]
+            and dist in inei_codes
+        ):
+            codes.append(dist)
+        else:
             invalid += 1
-            continue
-        codes.append("".join(parts))
-    return codes, {
+    meta = {
         "status": 200,
         "final_url": final_url,
         "content_type": content_type,
@@ -92,13 +102,17 @@ def serfor_district_codes():
         "exceeded_transfer_limit": payload.get("exceededTransferLimit", False),
         "fields_requested": FIELDS.split(","),
         "copyright_text_present": bool(payload.get("copyrightText")),
+        "attribute_samples_without_geometry": samples,
     }
+    if invalid:
+        raise RuntimeError("SERFOR returned rows that do not satisfy the validated six-digit UBIGEO hierarchy")
+    return codes, meta
 
 report = {
-    "schema_version": 1,
-    "purpose": "Read-only catalog audit; no geometry or source rows are published.",
+    "schema_version": 2,
+    "purpose": "Read-only catalog audit; no geometry or full source rows are published.",
     "sources": {},
-    "redistribution": "Not assessed or granted. SERFOR copyrightText was blank in prior service metadata; no geometries are retained.",
+    "redistribution": "Not assessed or granted. No geometries are retained.",
 }
 try:
     raw, final_url, content_type = get(INEI, 2 * 1024 * 1024)
@@ -113,7 +127,7 @@ try:
     }
     inei = inei_district_codes(raw)
     report["sources"]["inei"]["unique_district_ubigeos"] = len(inei)
-    serfor_rows, meta = serfor_district_codes()
+    serfor_rows, meta = serfor_district_codes(inei)
     serfor = set(serfor_rows)
     report["sources"]["serfor"] = meta
     report["comparison"] = {
@@ -127,6 +141,8 @@ try:
         "exact_set_match": inei == serfor,
         "catalog_complete_against_current_inei": len(serfor) == 1892 and inei == serfor,
     }
+    if not report["comparison"]["catalog_complete_against_current_inei"]:
+        raise RuntimeError("SERFOR and current INEI district UBIGEO sets do not match exactly")
 except Exception as exc:
     report["error"] = f"{type(exc).__name__}: {exc}"
 
