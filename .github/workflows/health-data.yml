@@ -79,12 +79,28 @@ jobs:
           python3 -m pip install --disable-pip-version-check openpyxl==3.1.5
           python3 scripts/inspect_susalud_f5002_artifact.py
       - uses: actions/upload-artifact@v4
+        if: always() && github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-021-susalud-catalog-search' && github.event.head_commit.message == 'PHA021_run_catalog_search'
+        with:
+          name: pha021-susalud-catalog-search
+          path: |
+            candidate/pha021_susalud_catalog_search.json
+            candidate/susalud_f5002_v2.*
+          retention-days: 30
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
         if: always() && github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-020-susalud-capacity-source' && github.event.head_commit.message == 'PHA020_inspect_saved_artifact'
         with:
           name: pha020-susalud-data-summary
           path: candidate/pha020_susalud_data_summary.json
           retention-days: 30
           if-no-files-found: warn
+      - name: Resolve official SUSALUD resource through catalog package search
+        if: github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-021-susalud-catalog-search' && github.event.head_commit.message == 'PHA021_run_catalog_search'
+        run: |
+          mkdir -p candidate
+          npm install --no-save --ignore-scripts playwright@1.52.0
+          npx playwright install --with-deps chromium
+          node scripts/resolve_susalud_f5002_catalog_search.cjs
       - name: Probe official REUNIS medicine report in Chromium
         if: github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-019-reunis-medicines' && github.sha == '54e4f29720ff9b962c13be80db68eb1795259b2f'
         run: |
