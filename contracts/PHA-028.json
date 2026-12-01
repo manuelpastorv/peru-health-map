@@ -60,5 +60,6 @@
     "run_id": 46655641383,
     "artifact_id": 15492033538,
     "finding": "GetCapabilities returned HTTP 200 application/xml in one attempt; the initial keyword filter found no candidate and did not preserve the coverage inventory. This is inconclusive, not evidence that the source has no coverage."
-  },\n  "status": "inventory-followup-pending"
+  },
+  "status": "inventory-followup-pending"
 }
