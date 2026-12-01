@@ -98,7 +98,7 @@ $("more").addEventListener("click",renderFacilities);function exportMapFigure(){
  const disclaimer="Lectura descriptiva. El mapa no demuestra causalidad, disponibilidad de atención ni impacto territorial.";
  const footer=[note,source,disclaimer];
  let y=692;for(const line of footer.flatMap(t=>{const words=t.split(/\s+/),rows=[];let row="";for(const word of words){if((row+" "+word).trim().length>155){rows.push(row);row=word;}else row=(row+" "+word).trim();}if(row)rows.push(row);return rows;})){addText(y,line,"small");y+=22;}
- const svg=new XMLSerializer().serializeToString(root),slug=territory.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"peru";
+ const svg=new XMLSerializer().serializeToString(root),slug=territory.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"peru";
  download("peru-health-map-"+slug+"-"+activeLayer+(year?"-"+year:"")+".svg","image/svg+xml;charset=utf-8",svg);
 }
 $("export-visual").addEventListener("click",exportMapFigure);
