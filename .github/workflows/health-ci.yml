@@ -38,7 +38,7 @@ jobs:
         run: |
           set -eu
           base=https://manuelpastorv.github.io/peru-health-map
-          paths='index.html portal.mjs portal.css health-engine.mjs data/registry.json data/personnel.json.gz data/anemia_endes.json data/salud_materna_endes.json data/inversion_salud_mef.json'
+          paths='index.html portal.mjs portal.css health-engine.mjs data/registry.json data/personnel.json.gz data/anemia_endes.json data/desnutricion_endes.json data/salud_materna_endes.json data/inversion_salud_mef.json'
           for attempt in $(seq 1 12); do
             ok=1
             for path in $paths; do
