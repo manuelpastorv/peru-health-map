@@ -37,5 +37,12 @@
     "Playwright desktop and mobile",
     "GitHub Pages exact-asset verification after merge"
   ],
-  "status": "in_progress"
+  "completion": {
+    "main_commit": "5654e4970a475370648808480d365f8ebc5bc6a2",
+    "acceptance_run": 46654010617,
+    "pages_deployment_run": 46654007328,
+    "published_desktop_mobile_smoke_run": 46654010693,
+    "territorial_catalog_reconciliation_run": 46648379656
+  },
+  "status": "complete"
 }
