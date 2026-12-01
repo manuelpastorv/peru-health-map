@@ -97,6 +97,15 @@ jobs:
           retention-days: 30
           if-no-files-found: warn
       - uses: actions/upload-artifact@v4
+        if: always() && github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-019-reunis-medicines'
+        with:
+          name: pha019-reunis-probe
+          path: |
+            candidate/pha019_reunis_probe.json
+            candidate/pha019_reunis_report.png
+          retention-days: 30
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
         if: always() && github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-018-endes-malnutrition-source'
         with:
           name: pha018-endes-source
