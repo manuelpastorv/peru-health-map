@@ -1,11 +1,11 @@
-name: Acquire RENIPRESS candidate
+name: Acquire and validate public health data candidate
 on:
   push:
     branches: ['health-intelligence/**']
   workflow_dispatch:
     inputs:
       csv_url:
-        description: 'Optional official direct CSV URL; empty discovers catalog'
+        description: 'Optional official direct RENIPRESS CSV URL'
         required: false
         type: string
   schedule:
@@ -25,7 +25,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: python3 -m unittest discover -s tests -p 'test_*.py'
-      - name: Acquire and validate RENIPRESS without publishing
+      - name: Acquire RENIPRESS without publishing
+        if: ${{ !(github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-005-personnel') }}
         env:
           CSV_URL: ${{ inputs.csv_url }}
         run: |
@@ -33,15 +34,16 @@ jobs:
           mkdir -p candidate
           if [ -n "$CSV_URL" ]; then
             python3 scripts/refresh_registry.py --url "$CSV_URL" --output candidate/registry.json
-          elif [ "$GITHUB_REF" = 'refs/heads/health-intelligence/map-first' ] && [ "$GITHUB_EVENT_NAME" = 'push' ]; then
-            python3 scripts/refresh_registry.py --discover --previous 2 --output candidate/registry.json
           else
             python3 scripts/refresh_registry.py --discover --output candidate/registry.json
           fi
-      - name: Acquire outpatient personnel for PHA-005
+      - name: Validate Chrome-acquired HISMINSA snapshot against committed RENIPRESS
         if: github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-005-personnel'
-        run: python3 scripts/refresh_personnel.py --registry candidate/registry.json --output candidate/personnel.json
+        run: |
+          mkdir -p candidate
+          python3 scripts/validate_personnel_snapshot.py --snapshot data/personnel.json.gz --registry data/registry.json --output candidate/personnel.json.gz
       - uses: actions/upload-artifact@v4
+        if: ${{ !(github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-005-personnel') }}
         with:
           name: renipress-candidate
           path: candidate/registry.json
@@ -51,13 +53,13 @@ jobs:
         if: github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-005-personnel'
         with:
           name: personnel-candidate
-          path: candidate/personnel.json
+          path: candidate/personnel.json.gz
           retention-days: 30
           if-no-files-found: error
 
   stage_candidate:
     needs: acquire
-    if: github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-005-personnel'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-004-registry'
     permissions:
       contents: write
     runs-on: ubuntu-24.04
@@ -68,21 +70,15 @@ jobs:
         with:
           name: renipress-candidate
           path: candidate
-      - uses: actions/download-artifact@v4
-        with:
-          name: personnel-candidate
-          path: candidate
-      - name: Stage validated candidates on isolated branch only
+      - name: Stage validated RENIPRESS candidate on isolated branch
         shell: bash
         run: |
           set -eu
           test -s candidate/registry.json
-          test -s candidate/personnel.json
           cp candidate/registry.json data/registry.json
-          cp candidate/personnel.json data/personnel.json
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/registry.json data/personnel.json
-          git commit -m 'data(PHA-005): stage validated HISMINSA personnel candidate'
+          git add data/registry.json
+          git commit -m 'data(PHA-004): stage validated official RENIPRESS candidate'
           git push origin HEAD:refs/heads/renipress-candidate/run-$GITHUB_RUN_ID
           echo "Candidate branch: renipress-candidate/run-$GITHUB_RUN_ID (not published)"
