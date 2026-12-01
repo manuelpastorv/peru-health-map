@@ -29,7 +29,7 @@ function filterCascade(){
 }
 async function loadTerritoryCatalog(){
  const data=await json("data/territory_catalog.json"),rows=data?.records;
- if(!Array.isArray(rows)||rows.length!==1892||new Set(rows.map(r=>r.ubigeo)).size!==1892||rows.some(r=>!/^\\d{6}$/.test(String(r.ubigeo))||!r.department||!r.province||!r.district))throw Error("El catálogo territorial no superó el esquema y conteo esperado");
+ if(!Array.isArray(rows)||rows.length!==1892||new Set(rows.map(r=>r.ubigeo)).size!==1892||rows.some(r=>!/^\d{6}$/.test(String(r.ubigeo))||!r.department||!r.province||!r.district))throw Error("El catálogo territorial no superó el esquema y conteo esperado");
  territoryCatalog=rows;
 }
 
@@ -78,7 +78,7 @@ function territoryBoundaryTarget(){
   const code=level==="district"?row.ubigeo:level==="province"?row.ubigeo.slice(0,4):row.ubigeo.slice(0,2);
   return {level,code,name:level==="district"?row.district:level==="province"?row.province:row.department};
  }
- const record=selected.find(r=>/^\\d{6}$/.test(String(r.ubigeo||"")));
+ const record=selected.find(r=>/^\d{6}$/.test(String(r.ubigeo||"")));
  if(!record||level==="department")return null;
  const ubigeo=String(record.ubigeo);
  return level==="district"?{level,code:ubigeo,name:district}:{level,code:ubigeo.slice(0,4),name:province};
