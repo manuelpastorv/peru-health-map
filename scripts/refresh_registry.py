@@ -148,6 +148,7 @@ def normalize(raw, source, snapshot_date, minimum=1000, required_departments=DEP
     if missing := REQUIRED - mapping.keys():
         raise ValueError("Columnas obligatorias ausentes: " + ", ".join(sorted(missing)))
     records, seen, quarantined = [], set(), []
+    generated_name_labels = 0
     for n, row in enumerate(reader, 2):
         if None in row or any(v is None for v in row.values()):
             quarantined.append({"row": n, "reason": "field_count_mismatch"})
@@ -155,7 +156,7 @@ def normalize(raw, source, snapshot_date, minimum=1000, required_departments=DEP
                 raise ValueError("Más de 25 filas mal formadas; corte rechazado")
             continue
         r = {field: clean(row[column]) for field, column in mapping.items()}
-        if not all(r.get(k) for k in ("id", "name", "department", "province", "district")):
+        if not all(r.get(k) for k in ("id", "department", "province", "district")):
             raise ValueError("Identidad o territorio vacío en fila " + str(n))
         if not re.fullmatch(r"[0-9]{1,12}", r["id"]):
             raise ValueError("Código IPRESS no numérico o inesperado en fila " + str(n))
@@ -163,6 +164,10 @@ def normalize(raw, source, snapshot_date, minimum=1000, required_departments=DEP
         if identity in seen:
             raise ValueError("Código IPRESS duplicado: " + r["id"])
         seen.add(identity)
+        if not r.get("name"):
+            r["name"] = "IPRESS sin nombre publicado (" + r["id"] + ")"
+            r["name_is_generated"] = True
+            generated_name_labels += 1
         r["lat"], r["lng"] = point(r["lat"], r["lng"])
         records.append(r)
     total = len(records) + len(quarantined)
@@ -178,7 +183,7 @@ def normalize(raw, source, snapshot_date, minimum=1000, required_departments=DEP
     records.sort(key=lambda r: r["id"])
     mapped = sum(r["lat"] is not None for r in records)
     print("Coordenadas geográficas dentro del rango Perú: " + str(mapped) + "/" + str(len(records)))
-    return {"schema_version": 1, "status": "validated", "publisher": "SUSALUD", "license": "Open Data Commons Attribution", "source": CATALOG, "download_url": source, "snapshot_date": snapshot_date, "raw_sha256": hashlib.sha256(raw).hexdigest(), "quality": {"records": len(records), "source_rows": total, "quarantined_rows": quarantined, "valid_coordinates": mapped, "missing_or_invalid_coordinates": len(records)-mapped, "departments": sorted(departments), "encoding": encoding, "column_mapping": mapping}, "records": records}
+    return {"schema_version": 1, "status": "validated", "publisher": "SUSALUD", "license": "Open Data Commons Attribution", "source": CATALOG, "download_url": source, "snapshot_date": snapshot_date, "raw_sha256": hashlib.sha256(raw).hexdigest(), "quality": {"records": len(records), "source_rows": total, "quarantined_rows": quarantined, "valid_coordinates": mapped, "missing_or_invalid_coordinates": len(records)-mapped, "generated_name_labels": generated_name_labels, "departments": sorted(departments), "encoding": encoding, "column_mapping": mapping}, "records": records}
 
 def write_atomic(path, payload):
     path = Path(path)

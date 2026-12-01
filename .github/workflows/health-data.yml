@@ -49,7 +49,7 @@ jobs:
 
   stage_candidate:
     needs: acquire
-    if: github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/map-first'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-004-registry'
     permissions:
       contents: write
     runs-on: ubuntu-24.04
