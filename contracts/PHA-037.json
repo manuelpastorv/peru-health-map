@@ -22,7 +22,9 @@
       "portal.mjs",
       "tests/browser-health.cjs"
     ],
-    "workflow": "GitHub Actions desktop/mobile browser acceptance"
+    "workflow": "GitHub Actions desktop/mobile browser acceptance",
+    "public_acceptance_run": "46676445050",
+    "pages_publication_run": "46676445050"
   },
-  "status": "implemented-pending-acceptance"
+  "status": "verified-on-github-pages"
 }
