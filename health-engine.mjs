@@ -69,6 +69,45 @@ export function endesAnemiaCsv(snapshot, year, ubigeos = null) {
   })].join("\r\n");
 }
 
+export function endesNutritionReady(s) {
+  return s?.schema_version === 1 &&
+    s.status === "validated" &&
+    s.geographic_level === "department" &&
+    Array.isArray(s.years) && s.years.join(",") === "2021,2022,2023,2024,2025" &&
+    Array.isArray(s.units) && s.units.length === 27 &&
+    new Set(s.units.map(r => r.ubigeo)).size === s.units.length &&
+    s.units.every(r => typeof r.ubigeo === "string" && /^[0-9]{2}(M|R)?$/.test(r.ubigeo) &&
+      typeof r.name === "string" && Array.isArray(r.years) && r.years.length === 5 &&
+      r.years.every(v => Number.isFinite(v) && v >= 0 && v <= 100) &&
+      Number.isFinite(r.ci95_lower) && Number.isFinite(r.ci95_upper) &&
+      r.ci95_lower >= 0 && r.ci95_upper <= 100 && r.ci95_lower <= r.ci95_upper &&
+      Number.isFinite(r.cv) && r.cv >= 0 && Number.isSafeInteger(r.n_unweighted) && r.n_unweighted > 0 &&
+      Array.isArray(r.referential_years) && r.referential_years.every(y => s.years.includes(y)));
+}
+export function endesNutritionValue(snapshot, ubigeo, year) {
+  if (!endesNutritionReady(snapshot) || !snapshot.years.includes(Number(year))) return null;
+  const row = snapshot.units.find(r => r.ubigeo === String(ubigeo));
+  if (!row) return null;
+  const index = snapshot.years.indexOf(Number(year));
+  return { ...row, year: Number(year), value: row.years[index],
+    referential: row.referential_years.includes(Number(year)),
+    ci95_lower: Number(year) === 2025 ? row.ci95_lower : null,
+    ci95_upper: Number(year) === 2025 ? row.ci95_upper : null,
+    cv: Number(year) === 2025 ? row.cv : null,
+    n_unweighted: Number(year) === 2025 ? row.n_unweighted : null };
+}
+export function endesNutritionCsv(snapshot, year, ubigeos = null) {
+  if (!endesNutritionReady(snapshot) || !snapshot.years.includes(Number(year))) throw Error("ENDES nutrition: año inválido");
+  const columns = ["ubigeo","territory","indicator","method","year","estimate_percent","referential_estimate","ci95_lower","ci95_upper","cv_percent","n_unweighted","source","license","geographic_level"];
+  const units = ubigeos ? snapshot.units.filter(r => ubigeos.includes(r.ubigeo)) : snapshot.units;
+  return [columns.join(","), ...units.map(r => {
+    const v = endesNutritionValue(snapshot, r.ubigeo, year);
+    return [r.ubigeo,r.name,snapshot.indicator,snapshot.method,year,v.value,v.referential,snapshot.source_url,snapshot.license,snapshot.geographic_level]
+      .flatMap((x,i) => i===6 ? [x, v.ci95_lower??"",v.ci95_upper??"",v.cv??"",v.n_unweighted??""] : [x])
+      .map(safeCell).join(",");
+  })].join("\r\n");
+}
+
 export function maternalReady(s) {
   const expected = ["prenatal_first", "prenatal_6plus", "institutional_birth"];
   return s?.schema_version === 1 && s.status === "validated" &&
