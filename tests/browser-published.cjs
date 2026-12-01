@@ -42,7 +42,7 @@ const assert=require("node:assert/strict");
    await page.selectOption("#investment-indicator","devengado_sum");
    assert.match(await page.locator("#investment-definition").innerText(),/Devengado 2026/);
    const [investmentDownload]=await Promise.all([page.waitForEvent("download"),page.locator("#export").click()]);
-   assert.equal(investmentDownload.suggestedFilename(),"inversion-salud-mef-2026.csv");
+   assert.equal(investmentDownload.suggestedFilename(),"inversion-salud-mef-2026.csv");const [visualDownload]=await Promise.all([page.waitForEvent("download"),page.locator("#export-visual").click()]);assert.match(visualDownload.suggestedFilename(),/peru-health-map-peru-investment-2026[.]svg/);const visual=await require("node:fs/promises").readFile(await visualDownload.path(),"utf8");assert.match(visual,/cdf6eaff83e892ee/);assert.match(visual,/MEF/);
    await page.locator("#facilities-layer").click();
    assert.deepEqual(errors,[]);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
