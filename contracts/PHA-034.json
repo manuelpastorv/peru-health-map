@@ -12,7 +12,12 @@
     "license_claim": "MAP states its maps are under CC BY 3.0; cite MAP and Weiss et al. 2020 and label data nominal year 2019. This claim applies to Explorer map products, not the conflicting Accessibility service by inference."
   },
   "bounded_probe": {
-    "national_bbox_wgs84": [-81.5, -18.5, -68.5, 0.1],
+    "national_bbox_wgs84": [
+      -81.5,
+      -18.5,
+      -68.5,
+      0.1
+    ],
     "requests": [
       "Download the 25 department polygons from the existing SERFOR/INEI 2024 ArcGIS endpoint into memory for analysis only; do not retain or redistribute geometries.",
       "Fetch one EPSG:4326 GeoTIFF subset from each exact Explorer coverage, for the complete Peru bounding box; do not download Accessibility coverage or a global raster."
@@ -42,5 +47,40 @@
     "probe": "scripts/audit_map_accessibility_national.py",
     "tests": "tests/test_map_accessibility_national.py"
   },
-  "status": "prepared"
+  "status": "verified",
+  "execution": {
+    "run_id": 46665734064,
+    "artifact_id": 15497395485,
+    "valid_land_fraction": 0.9996231047271567,
+    "no_data_land_pixels": 576,
+    "negative_land_pixels": 0,
+    "nonfinite_land_pixels": 0,
+    "walking": {
+      "sha256": "8c2901ae3afa08a2b96ea81d35c0a94934c86e5f46d3337372e1bda82bd68a58",
+      "bytes": 20972084,
+      "valid_land_pixels": 1527700,
+      "land_mask_pixels": 1528276,
+      "percentiles_minutes": {
+        "min": 0,
+        "p50": 1004,
+        "p95": 5640,
+        "p99": 7007,
+        "max": 8500
+      }
+    },
+    "motorized": {
+      "sha256": "d9e1a07e7c249f29b647d5052ea71b59ba7f1bf8267b7840c5dd8db3e64c3625",
+      "bytes": 20972084,
+      "valid_land_pixels": 1527700,
+      "land_mask_pixels": 1528276,
+      "percentiles_minutes": {
+        "min": 0,
+        "p50": 351.7858,
+        "p95": 2748.071,
+        "p99": 3469.301,
+        "max": 4287.497
+      }
+    },
+    "interpretation": "Whole land-mask raster values; not population weighted, not trips observed, not current facility service times."
+  }
 }

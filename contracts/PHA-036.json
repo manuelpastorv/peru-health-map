@@ -1,0 +1,51 @@
+{
+  "id": "PHA-036",
+  "runtime": "Agent Runtime Spec 1.3",
+  "parent_contract": "PHA-035",
+  "objective": "Publish MAP Explorer accessibility as a map-first raster layer with an accessible travel-mode selector, the producer's own legend, explicit source and model limits, and selected UBIGEO boundary context.",
+  "data_source": {
+    "provider": "Malaria Atlas Project",
+    "product_page": "https://malariaatlas.org/project-resources/accessibility-to-healthcare/",
+    "open_access_policy": "https://malariaatlas.org/open-access-policy/",
+    "license": "CC BY 3.0 as stated by MAP for its maps; attribute MAP and Weiss et al. (2020).",
+    "wms_endpoint": "https://data.malariaatlas.org/geoserver/wms",
+    "walking_layer": "Explorer:2020_walking_only_travel_time_to_healthcare",
+    "motorized_layer": "Explorer:2020_motorized_travel_time_to_healthcare",
+    "style": "RASTER_2020_Travel_Times"
+  },
+  "interaction": {
+    "mode_selector": [
+      "walking_only",
+      "motorized"
+    ],
+    "display": "Official WMS raster and legend",
+    "territory": "Apply selected department/province/district boundary by exact UBIGEO; no territorial aggregation",
+    "temporal": "No historical slider; single model product with establishment locations collected in 2019",
+    "exports": "CSV and SVG map export disabled for this raster; image export remains pending"
+  },
+  "limits": [
+    "Modelled time in minutes to nearest geolocated hospital/clinic; not observed trips or door-to-door current travel time.",
+    "Does not establish facility operation, staffing, appointment availability, population-weighted access, or district averages.",
+    "NoData remains transparent; 576 land-mask pixel centers were NoData per mode in the national audit.",
+    "The global raster is requested only within the Peru national bounding box.",
+    "Accessibility WCS remains disabled because its range-unit metadata conflicts; PHA-031 supports pixel agreement only for two Peru windows."
+  ],
+  "acceptance": [
+    "The layer is available only after PHA-034 coverage and PHA-035 WMS/legend checks passed.",
+    "Mode selection changes both exact WMS product and official legend.",
+    "Sources, license, nominal year, resolution and modeled-data caveat are visible with the map.",
+    "Selecting territory draws exact boundary when the geo service returns it; no name-based substitution or inferred numeric summary.",
+    "WMS errors produce a visible failure message and don't claim values or readiness.",
+    "Raster export must remain disabled until a source-attributed image export path is implemented."
+  ],
+  "implementation": {
+    "files": [
+      "index.html",
+      "portal.mjs",
+      "portal.css",
+      "tests/browser-health.cjs"
+    ],
+    "workflow": "GitHub Actions browser acceptance and Pages publication"
+  },
+  "status": "implemented-pending-publication-acceptance"
+}

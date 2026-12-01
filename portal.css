@@ -192,3 +192,5 @@ input,select{min-height:44px;border-radius:8px}
  html{scroll-behavior:auto}
  *,*::before,*::after{transition:none!important;animation:none!important}
 }
+
+.accessibility-legend img{display:block;max-height:182px;max-width:min(100%,180px);width:auto;object-fit:contain}.accessibility-legend{align-items:flex-start}

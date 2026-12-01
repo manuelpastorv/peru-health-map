@@ -32,5 +32,38 @@
     "probe": "scripts/audit_map_accessibility_wms.py",
     "tests": "tests/test_map_accessibility_wms.py"
   },
-  "status": "prepared"
+  "status": "verified",
+  "execution": {
+    "run_id": 46667644839,
+    "artifact_id": 15499545863,
+    "status": "pass",
+    "style": "RASTER_2020_Travel_Times",
+    "walking": {
+      "layer": "Explorer:2020_walking_only_travel_time_to_healthcare",
+      "map_png_sha256": "1ef977b2400cda82db573d684685d34f9ce6f142c4ef54521187236a5a5800df",
+      "legend_png_sha256": "b7fcb1b25e7fd2263882f206a51fb003337cae32270dc86d3d5db7d969a97d4e",
+      "map_dimensions": [
+        256,
+        256
+      ],
+      "legend_dimensions": [
+        56,
+        182
+      ]
+    },
+    "motorized": {
+      "layer": "Explorer:2020_motorized_travel_time_to_healthcare",
+      "map_png_sha256": "0e585d9e0191c7535f7f7734b76f6a7d2122a68f504fd181ec5759e5a3cda977",
+      "legend_png_sha256": "b7fcb1b25e7fd2263882f206a51fb003337cae32270dc86d3d5db7d969a97d4e",
+      "map_dimensions": [
+        256,
+        256
+      ],
+      "legend_dimensions": [
+        56,
+        182
+      ]
+    },
+    "license": "MAP official open-access policy: maps CC BY 3.0; use product page and policy links, attribute MAP and Weiss et al. (2020)."
+  }
 }
