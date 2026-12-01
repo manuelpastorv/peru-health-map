@@ -215,7 +215,9 @@ def main():
             "page_count": len(reader.pages),
             "candidate_pages": relevant,
             "layout_text_evidence": context,
-            "parsed_department_rows": len(pdf_rows),\n            "year_header_column_positions": pdf_header_positions,\n            "national_total_checks": pdf_total_checks,
+            "parsed_department_rows": len(pdf_rows),
+            "year_header_column_positions": pdf_header_positions,
+            "national_total_checks": pdf_total_checks,
             "cell_checks": pdf_cell_checks,
             "all_275_cells_match": len(pdf_cell_checks) == 25 and
                 all(x.get("status") == "match" and x.get("compared_cells") == 11 for x in pdf_cell_checks),
