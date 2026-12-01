@@ -97,7 +97,7 @@ def broad_healthcare_access_candidates(entries: list[dict[str, str]]) -> list[di
         accessibility = bool(re.search(r"access|travel|friction|travel.time", text))
         if healthcare and accessibility and entry.get("coverage_id"):
             item = dict(entry)
-            item["year_mentions"] = sorted(set(re.findall(r"20(?:19|20|21)", text)))
+            item["year_mentions"] = sorted(set(re.findall(r"(?<!\d)20(?:19|20|21)(?!\d)", text)))
             hits.append(item)
     return hits
 
