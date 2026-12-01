@@ -1,0 +1,14 @@
+# PHA-005 · Recibo de ejecución
+
+- Runtime aplicado: Agent Runtime Spec 1.3 (2026-10-15), contrato acotado, rama aislada, evidencia CI, publicación condicionada a gates y verificación de Pages.
+- Pregunta real: ¿se puede explorar en el mapa el personal que MINSA reporta brindando consulta externa, enlazado con IPRESS sin imputaciones territoriales?
+- Rama: `health-intelligence/pha-005-personnel`; PR #11 integrado por squash.
+- Fuente: MINSA / REUNIS, HISMINSA Integración. Corte del tablero: 2026-11-03. Se descargó el ZIP oficial desde el enlace publicado por REUNIS mediante Chrome porque el runner recibió HTTP 403.
+- Trazabilidad: ZIP 30.789.761 bytes, SHA-256 `0f8ff4f58003bc5d96a1b2154dfe68a09a80e69f651c0a16e601a815e1a670e9`; el pipeline registra el SHA del CSV. 230.067 filas, suma `n_prof` 474.649 y 9.426 códigos IPRESS.
+- Validación y cruce: 9.408 códigos (99,81%) vinculados a RENIPRESS; 229.865/230.067 filas (99,9122%); 9.187 IPRESS enlazadas con coordenadas; cobertura en los 25 departamentos. Los 18 códigos/202 filas no enlazados quedan como calidad agregada, sin mapa ni geografía inferida.
+- Privacidad: artefacto agregado por IPRESS y profesión; no publica sexo, edad, contrato, red, microred ni nombre de establecimiento desde la trama de personal.
+- Límites visibles: solo personal reportado en consulta externa, no dotación total, vacantes, disponibilidad, suficiencia, brecha, atención efectiva ni cero en IPRESS ausentes. Un corte; sin serie temporal. El origen no declara una licencia explícita.
+- Verificaciones pre-merge: dataset/contrato validado en [Actions 46573905709](https://github.com/manuelpastorv/peru-health-map/actions/runs/46573905709); CI deterministic + browser en [46573905765](https://github.com/manuelpastorv/peru-health-map/actions/runs/46573905765); aceptación del PR #11 en [46574253941](https://github.com/manuelpastorv/peru-health-map/actions/runs/46574253941). Jobs relevantes concluyeron `success`.
+- Publicación: squash commit `6185dc50921e0b09845e88b67b8f445e4545f764`; CI post-merge [46574443118](https://github.com/manuelpastorv/peru-health-map/actions/runs/46574443118) y verificación independiente de assets en Pages [46574443140](https://github.com/manuelpastorv/peru-health-map/actions/runs/46574443140), completados con éxito.
+- Resultado: la capa Personal médico está habilitada con filtro por profesión/territorio, recuento, metadatos, filtro geográfico, lista y descarga CSV; el navegador automatizado y la verificación del contenido exacto publicado pasaron.
+- No equivale a finalizar el contrato rector completo: quedan 8 capas nacionales/funcionalidades sin base suficiente, cruce de necesidades, series históricas comparables y validación del criterio de comprensión en menos de 30 segundos. Ver [matriz de cumplimiento](../contracts/PRODUCT_STATUS.md).
