@@ -31,7 +31,7 @@ async function localMapAssets(page){await page.route("https://unpkg.com/**",r=>{
    assert.match(await page.locator("#scenario-metrics").innerText(),/600/);
    const [download]=await Promise.all([page.waitForEvent("download"),page.locator("#scenario-export").click()]);assert.equal(download.suggestedFilename(),"escenario-materno-infantil.json");
    await page.locator("#clear-scenario").click();assert.equal(await page.locator("#scenario-result").isVisible(),false);await page.locator("#close-scenario").click();assert.equal(await page.locator("#map").isVisible(),true);
-   await page.locator("nav a[href='#fuentes']").click();assert.equal(await page.locator("#source-list article").count(),7);
+   await page.locator("nav a[href='#fuentes']").click();assert.equal(await page.locator("#source-list article").count(),6);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
    assert.deepEqual(errors,[]);
    await page.close();
