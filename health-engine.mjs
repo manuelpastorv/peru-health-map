@@ -219,10 +219,11 @@ export function investmentValue(unit, indicator) {
   const value = indicator === "projects" ? unit.projects : Number(unit[indicator]);
   return Number.isFinite(value) && value >= 0 ? value : null;
 }
-export function investmentCsv(snapshot) {
+export function investmentCsv(snapshot, ubigeos = null) {
   if (!investmentReady(snapshot)) throw Error("MEF: instantánea territorial no validada");
+  const selected = ubigeos === null ? snapshot.units : snapshot.units.filter(unit => new Set(ubigeos).has(unit.ubigeo));
   const columns = ["ubigeo", "department", "period", "project_count", "pim_s", "devengado_s", "pim_source_field", "devengado_source_field", "source_last_modified", "retrieved_at", "source_url", "source_sha256", "license", "geography_rule", "indicator_rule", "dictionary_available", "limitations"];
-  return [columns.join(","), ...snapshot.units.map(unit => [
+  return [columns.join(","), ...selected.map(unit => [
     unit.ubigeo, unit.department, snapshot.period, unit.projects, unit.pim_sum, unit.devengado_sum,
     snapshot.financial_fields.pim, snapshot.financial_fields.devengado, snapshot.source_last_modified,
     snapshot.retrieved_at, snapshot.source_url, snapshot.source_sha256, snapshot.license,
