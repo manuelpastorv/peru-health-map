@@ -93,3 +93,8 @@ El índice oficial identifica un corte mensual de octubre de 2026 con análisis 
 ## PHA-024 · Tablero jurisdiccional REUNIS
 
 El tablero público distinto del reporte por establecimiento cargó con HTTP 200; la sonda detectó contenido relacionado con disponibilidad y jurisdicciones, pero no un control de exportación resumida. No obtuvo tabla, archivo, corte, denominador, cobertura ni valores por jurisdicción. El artifact `15469759591` conserva solo metadatos de pantalla, sin filas. La ruta de una ejecución quedó agotada y no se repetirá. La capa de medicamentos permanece apagada.
+
+
+## Cierre de transparencia en Fuentes
+
+El panel Fuentes informa ahora el resultado verificable de PHA-019, PHA-020, PHA-021, PHA-022, PHA-023 y PHA-024 junto a las fuentes oficiales de medicamentos y camas. Muestra qué falló, qué no se obtuvo y por qué esas capas continúan desactivadas; no convierte auditorías fallidas en indicadores.
