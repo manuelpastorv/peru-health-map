@@ -1,0 +1,98 @@
+{
+  "id": "PHA-005",
+  "runtime": "Agent Runtime Spec 1.3 (2026-10-15)",
+  "perfil": "estandar",
+  "pregunta_real": "¿Se puede integrar al mapa una capa territorial reproducible del personal que HISMINSA reporta brindando consulta externa, enlazada a RENIPRESS por código IPRESS?",
+  "objetivo": "Habilitar en el mapa una capa del personal de consulta externa por establecimiento, con denominación precisa, fecha de corte, método de cruce, límites y exportación.",
+  "north_star": "Convertir Peru Health Map en la representación visual abierta más útil, confiable y comprensible del sistema sanitario peruano y sus desigualdades territoriales.",
+  "fuente": {
+    "publisher": "Ministerio de Salud del Perú · REUNIS",
+    "dataset": "Profesionales de salud que brindan atención en consulta externa · HISMINSA Integración",
+    "source_page": "https://www.minsa.gob.pe/reunis/?op=3&niv=9&tbl=2",
+    "download_url": "https://files.minsa.gob.pe/s/d5qo7bx7rEE5HLD/download",
+    "snapshot_date": "2026-11-03",
+    "license": "No indicada explícitamente en el archivo ni en el enlace de descarga; conservar atribución y comunicar la condición."
+  },
+  "alcance": {
+    "incluye": [
+      "Descarga del ZIP oficial desde el enlace de REUNIS mediante Chrome cuando el servidor bloquea clientes automatizados; registrar el corte y hash",
+      "Validación de estructura, fecha, conteos y duplicados",
+      "Agregación por código IPRESS y profesión; omitir sexo/edad/contrato/red/microred del producto público",
+      "Cruce por COD_IPRESS normalizado con RENIPRESS y geografía oficial",
+      "Conservación de códigos no cruzados como conteos agregados de calidad, nunca como cero ni punto geográfico",
+      "Capa de mapa/lista con filtro por profesión, selección territorial, fuente, fecha, cobertura, popup y exportación"
+    ],
+    "no_incluye": [
+      "Afirmar déficit, vacantes, dotación total del sistema o disponibilidad por turno",
+      "Calcular personal por población sin denominador compatible",
+      "Tendencia histórica a partir de un único corte",
+      "Atribuir cero personal a establecimientos ausentes del conjunto HISMINSA",
+      "Inferir geografía para IPRESS que no cruzan con RENIPRESS"
+    ]
+  },
+  "limites": [
+    "Mantener URL y GitHub Pages",
+    "No publicar microdatos por sexo, edad, contrato u otras dimensiones que puedan reducir la agregación",
+    "Sin clave, backend ni servicio pagado",
+    "El dataset solo cuenta personal reportado para consulta externa en la fuente MINSA",
+    "Mostrar que la descarga no declara licencia explícita; no presentar el dato como licencia abierta confirmada",
+    "Publicar mediante rama/PR, CI verde y verificación Pages",
+    "El runner de GitHub recibe HTTP 403 del enlace MINSA; actualizar el snapshot requiere descarga manual autorizada desde REUNIS y nueva validación por PR"
+  ],
+  "permisos": [
+    "Leer y descargar fuentes públicas enlazadas por REUNIS",
+    "Crear rama, commits y PR",
+    "Publicar después de gates verdes; usuario solicita completar el contrato"
+  ],
+  "riesgo": {
+    "datos": "agregados oficiales por establecimiento",
+    "efectos": "capa informativa territorial",
+    "salud": "no clínica; no inferir suficiencia",
+    "costo": "cero"
+  },
+  "done_when": [
+    {
+      "id": "G1",
+      "check": "ZIP oficial descargado desde REUNIS; una fecha única; esquema esperado; filas únicas; SHA del ZIP/CSV y condición de licencia visibles en el mapa.",
+      "evidence": "Descarga verificada en Chrome; normalización reproducible con --source-file; snapshot agregado con hashes; Actions valida snapshot y join."
+    },
+    {
+      "id": "G2",
+      "check": "Cruce exacto por código IPRESS con >=99% de filas fuente; 25 departamentos; no esconder códigos no cruzados.",
+      "evidence": "data/personnel.json quality manifest"
+    },
+    {
+      "id": "G3",
+      "check": "El mapa permite activar Personal de consulta externa, filtrar profesión y territorio, ver conteos/fecha/fuente, distinguir IPRESS con reporte de sin dato y exportar CSV.",
+      "evidence": "CI de navegador desktop/móvil"
+    },
+    {
+      "id": "G4",
+      "check": "La UI prohíbe interpretar el conteo como brecha, disponibilidad, vacantes o dotación completa; selector histórico sigue bloqueado con un solo corte.",
+      "evidence": "contrato, método y microcopy"
+    },
+    {
+      "id": "G5",
+      "check": "No se exponen microdatos de sexo, edad, contrato, red o microred.",
+      "evidence": "diff y estructura de salida"
+    },
+    {
+      "id": "G6",
+      "check": "Snapshot aceptado únicamente en PR verde; exact portal verificado desde Pages.",
+      "evidence": "Actions + workflow de publicación"
+    }
+  ],
+  "escalate_when": [
+    "El origen cambia de estructura o URL",
+    "Tasa de cruce inferior al umbral",
+    "La serie deja de cubrir los 25 departamentos",
+    "La licencia se cuestiona o el publicador pide retirar el agregado",
+    "La UI produce conclusiones sobre déficit o atención efectiva"
+  ],
+  "presupuesto": {
+    "max_intentos_por_unidad": 3,
+    "servicios_pagados": 0
+  },
+  "rollback": "7d771b62b9854c7c87774d0d731a60b3f56cc16a",
+  "aceptacion_humana": "El usuario autorizó investigar, descargar e integrar información pública necesaria, bajo la condición de no presentar hipótesis como datos."
+}

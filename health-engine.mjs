@@ -8,3 +8,28 @@ const safeCell=v=>{let s=String(v??"");if(/^[\s]*[=+\-@\t\r]/.test(s))s="'"+s;re
 export function csv(records,metadata){const columns=["id","name","department","province","district","ubigeo","category","classification","facility_type","institution","state","address","hours","lat","lng"];return [columns.concat(["snapshot_date","source","raw_sha256"]).join(","),...records.map(r=>columns.map(k=>safeCell(r[k])).concat([safeCell(metadata.snapshot_date),safeCell(metadata.source),safeCell(metadata.raw_sha256)]).join(","))].join("\r\n");}
 function number(x,label,integer=false,min=0,max=Number.MAX_SAFE_INTEGER){if(x===""||x==null||typeof x==="boolean")throw Error(label+": dato requerido");const n=Number(x);if(!Number.isFinite(n)||n<min||n>max||(integer&&!Number.isSafeInteger(n)))throw Error(label+": valor inválido");return n;}
 export function compareScenario(input){const target=number(input.target,"Población",true,1),baseline=number(input.baseline,"Atendidos",true,0,target),gap=target-baseline;function calculate(prefix){const slots=number(input[prefix+"_slots"],"Cupos",true),util=number(input[prefix+"_util"],"Utilización",false,0,100),cost=number(input[prefix+"_cost"],"Costo");const at=u=>Math.min(gap,Math.floor(slots*u/100));const additional=at(util);return {slots,util,cost,additional,coverage:(baseline+additional)/target*100,costPer:additional?cost/additional:null,low:at(Math.max(0,util-10)),high:at(Math.min(100,util+10))};}return {kind:"hypothetical_user_inputs",target,baseline,gap,scope:String(input.scope??"").slice(0,160),baselineCoverage:baseline/target*100,a:calculate("a"),b:calculate("b")};}
+
+export function personnelReady(s) {
+  return s?.schema_version === 1 &&
+    s.status === "validated" &&
+    typeof s.snapshot_date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s.snapshot_date) && typeof s.registry_snapshot_date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s.registry_snapshot_date) &&
+    /^[a-f0-9]{64}$/.test(s.raw_sha256 ?? "") &&
+    /^[a-f0-9]{64}$/.test(s.csv_sha256 ?? "") &&
+    Array.isArray(s.records) && s.records.length >= 8000 &&
+    s.records.length === s.quality?.linked_facilities &&
+    s.quality?.source_rows >= 100000 && s.quality?.matched_row_rate >= 0.99 &&
+    s.quality?.departments === 25 && s.quality?.profession_categories > 0 &&
+    Array.isArray(s.unmatched) && s.unmatched.length === s.quality?.unlinked_facilities &&
+    new Set(s.records.map(r => r.id)).size === s.records.length &&
+    s.records.every(r => typeof r.id === "string" && /^[0-9]+$/.test(r.id) &&
+      r.profession_counts && typeof r.profession_counts === "object" &&
+      Object.entries(r.profession_counts).every(([k,v]) => typeof k === "string" && k.length > 0 && Number.isSafeInteger(v) && v >= 0));
+}
+export function professionList(s) {
+  return [...new Set((s?.records ?? []).flatMap(r => Object.keys(r.profession_counts ?? {})))].sort((a,b) => a.localeCompare(b,"es"));
+}
+export function professionValue(row, profession="") {
+  const counts = row?.profession_counts ?? {};
+  if (profession) return Number.isSafeInteger(counts[profession]) ? counts[profession] : 0;
+  return Object.values(counts).reduce((sum,n) => sum + (Number.isSafeInteger(n) && n > 0 ? n : 0),0);
+}

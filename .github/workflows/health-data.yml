@@ -1,11 +1,11 @@
-name: Acquire RENIPRESS candidate
+name: Acquire and validate public health data candidate
 on:
   push:
     branches: ['health-intelligence/**']
   workflow_dispatch:
     inputs:
       csv_url:
-        description: 'Optional official direct CSV URL; empty discovers catalog'
+        description: 'Optional official direct RENIPRESS CSV URL'
         required: false
         type: string
   schedule:
@@ -13,19 +13,20 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: renipress-candidate
+  group: health-data-candidate
   cancel-in-progress: false
 jobs:
   acquire:
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python3 -m unittest discover -s tests -p 'test_*.py'
-      - name: Acquire and validate without publishing
+      - name: Acquire RENIPRESS without publishing
+        if: ${{ !(github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-005-personnel') }}
         env:
           CSV_URL: ${{ inputs.csv_url }}
         run: |
@@ -34,16 +35,25 @@ jobs:
           if [ -n "$CSV_URL" ]; then
             python3 scripts/refresh_registry.py --url "$CSV_URL" --output candidate/registry.json
           else
-            if [ "$GITHUB_REF" = 'refs/heads/health-intelligence/map-first' ] && [ "$GITHUB_EVENT_NAME" = 'push' ]; then
-              python3 scripts/refresh_registry.py --discover --previous 2 --output candidate/registry.json
-            else
-              python3 scripts/refresh_registry.py --discover --output candidate/registry.json
-            fi
+            python3 scripts/refresh_registry.py --discover --output candidate/registry.json
           fi
+      - name: Validate Chrome-acquired HISMINSA snapshot against committed RENIPRESS
+        if: github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-005-personnel'
+        run: |
+          mkdir -p candidate
+          python3 scripts/validate_personnel_snapshot.py --snapshot data/personnel.json.gz --registry data/registry.json --output candidate/personnel.json.gz
       - uses: actions/upload-artifact@v4
+        if: ${{ !(github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-005-personnel') }}
         with:
           name: renipress-candidate
           path: candidate/registry.json
+          retention-days: 30
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-005-personnel'
+        with:
+          name: personnel-candidate
+          path: candidate/personnel.json.gz
           retention-days: 30
           if-no-files-found: error
 
@@ -60,7 +70,7 @@ jobs:
         with:
           name: renipress-candidate
           path: candidate
-      - name: Stage validated candidate on isolated branch only
+      - name: Stage validated RENIPRESS candidate on isolated branch
         shell: bash
         run: |
           set -eu
@@ -69,6 +79,6 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add data/registry.json
-          git commit -m 'data(PHA-001): stage validated official RENIPRESS candidate'
+          git commit -m 'data(PHA-004): stage validated official RENIPRESS candidate'
           git push origin HEAD:refs/heads/renipress-candidate/run-$GITHUB_RUN_ID
           echo "Candidate branch: renipress-candidate/run-$GITHUB_RUN_ID (not published)"
