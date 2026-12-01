@@ -104,8 +104,6 @@ def serfor_district_codes(inei_codes):
         "copyright_text_present": bool(payload.get("copyrightText")),
         "attribute_samples_without_geometry": samples,
     }
-    if invalid:
-        raise RuntimeError("SERFOR returned rows that do not satisfy the validated six-digit UBIGEO hierarchy")
     return codes, meta
 
 report = {
@@ -130,6 +128,8 @@ try:
     serfor_rows, meta = serfor_district_codes(inei)
     serfor = set(serfor_rows)
     report["sources"]["serfor"] = meta
+    if meta["invalid_ubigeo_rows"]:
+        raise RuntimeError("SERFOR returned rows that do not satisfy the validated six-digit UBIGEO hierarchy")
     report["comparison"] = {
         "serfor_unique_district_ubigeos": len(serfor),
         "serfor_duplicate_rows": len(serfor_rows) - len(serfor),
