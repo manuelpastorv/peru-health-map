@@ -24,7 +24,7 @@ async function localMapAssets(page){await page.route("https://unpkg.com/**",r=>{
    await page.waitForFunction(()=>document.getElementById("territory-boundary-note").hidden===false);
    assert.equal(await page.locator("#territory-title").innerText(),withoutSample.district);
    await page.waitForFunction(()=>document.getElementById("map-note").textContent.includes("Sin registros coincidentes"));
-   await page.selectOption("#department","");
+   await page.selectOption("#department","");await page.selectOption("#province","");await page.selectOption("#district","");
    assert.equal(await page.locator("#map").isVisible(),true);assert.match(await page.locator("#map-dataset").innerText(),/ILUSTRATIVA/);
    await page.goto("http://127.0.0.1:8765/#inicio");await page.locator("#context-metrics .metric").first().waitFor();
    assert.equal(await page.locator("#context-metrics .metric").count(),4);
