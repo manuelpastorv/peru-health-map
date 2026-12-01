@@ -207,6 +207,27 @@ jobs:
         run: |
           mkdir -p candidate
           python3 scripts/inspect_mef_investments.py --output candidate/mef_investments_schema.json --snapshot-output candidate/inversion_salud_mef.json
+      - name: Reinspect retained INEI source artifact without contacting INEI
+        if: github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-038-inei-hospital-beds' && github.event.head_commit.message == 'PHA038_inspect_retained_source'
+        uses: actions/download-artifact@v4
+        with:
+          name: pha038-inei-hospital-beds-source-audit
+          path: candidate
+          run-id: 46677498933
+          repository: manuelpastorv/peru-health-map
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Reconcile retained INEI workbook and PDF offline
+        if: github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-038-inei-hospital-beds' && github.event.head_commit.message == 'PHA038_inspect_retained_source'
+        run: |
+          python3 -m pip install --disable-pip-version-check openpyxl==3.1.5 pypdf==5.4.0
+          python3 scripts/inspect_inei_hospital_beds_artifact.py candidate
+      - uses: actions/upload-artifact@v4
+        if: always() && github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-038-inei-hospital-beds' && github.event.head_commit.message == 'PHA038_inspect_retained_source'
+        with:
+          name: pha038-inei-hospital-beds-reconciliation
+          path: candidate/pha038_inei_beds_reconciliation.json
+          retention-days: 30
+          if-no-files-found: warn
       - name: Audit official INEI 2023 hospital-bed table (single bounded run)
         if: github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-038-inei-hospital-beds' && github.event.head_commit.message == 'PHA038_single_source_audit'
         run: |
