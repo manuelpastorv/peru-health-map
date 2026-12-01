@@ -5,7 +5,7 @@
 
 ## Fuente candidata oficial
 - MEF, [Detalle de inversiones](https://datosabiertos.mef.gob.pe/dataset/detalle-de-inversiones), información general de inversiones 2001–2026.
-- CSV directo documentado por el portal: `https://datosabiertos.mef.gob.pe/datasetfiles/DETALLE_INVERSIONES.csv`.
+- CSV directo documentado por el portal: `https://fs.datosabiertos.mef.gob.pe/datastorefiles/DETALLE_INVERSIONES.csv`.
 - El catálogo informa licencia Open Data Commons Attribution License (ODC-By) y publica un diccionario asociado.
 - La ficha del portal describe campos financieros y ubicación geográfica; no se activará la capa hasta revisar el diccionario y medir cobertura efectiva en la descarga.
 
