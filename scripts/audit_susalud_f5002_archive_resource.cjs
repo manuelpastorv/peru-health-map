@@ -51,12 +51,15 @@ const archiveUrl = 'https://www.datosabiertos.gob.pe/dataset/data-hist%C3%B3rica
       const contentType = headers['content-type'] || '';
       const disposition = headers['content-disposition'] || '';
       audit.download = { status: file.status(), contentType, contentDisposition: disposition, finalUrl: file.url() };
-      if (file.ok() && !/text\/html|application\/json/i.test(contentType)) {
-        const bytes = await file.body();
+      const bytes = file.ok() ? await file.body() : Buffer.alloc(0);
+      const isPdf = /application\/pdf/i.test(contentType) || bytes.subarray(0, 5).toString() === '%PDF-';
+      const isZip = /spreadsheetml|application\/zip/i.test(contentType) || bytes.subarray(0, 2).toString() === 'PK';
+      const isCsv = /text\/csv|application\/csv/i.test(contentType) || /\.csv(?:[?#]|$)/i.test(disposition + direct.href);
+      const dataFile = file.ok() && !isPdf && !/text\/html|application\/json/i.test(contentType) && (isZip || isCsv || /ms-excel/i.test(contentType));
+      if (dataFile) {
         const ext = /\.xlsx/i.test(disposition + direct.href) || /spreadsheetml/i.test(contentType) ? 'xlsx' :
           /\.xls/i.test(disposition + direct.href) || /ms-excel/i.test(contentType) ? 'xls' :
-          /\.csv/i.test(disposition + direct.href) || /csv/i.test(contentType) ? 'csv' :
-          /\.zip/i.test(disposition + direct.href) || /zip/i.test(contentType) ? 'zip' : 'bin';
+          /\.csv/i.test(disposition + direct.href) || /csv/i.test(contentType) ? 'csv' : 'zip';
         const path = 'candidate/pha022_f5002_archive.' + ext;
         fs.writeFileSync(path, bytes);
         audit.download.fileName = path;
@@ -65,6 +68,7 @@ const archiveUrl = 'https://www.datosabiertos.gob.pe/dataset/data-hist%C3%B3rica
         audit.download.retainedForInspectionOnly = true;
       } else {
         audit.download.noDataFile = true;
+        audit.download.ignoredPdf = isPdf;
       }
     } else {
       audit.status = 'no-data-link-in-archive-record';
