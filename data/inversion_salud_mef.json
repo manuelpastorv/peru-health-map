@@ -1,0 +1,294 @@
+{
+  "schema_version": 1,
+  "status": "validated",
+  "publisher": "Ministerio de Economía y Finanzas (MEF)",
+  "dataset": "Detalle de inversiones · Banco de Inversiones",
+  "source_url": "https://fs.datosabiertos.mef.gob.pe/datastorefiles/DETALLE_INVERSIONES.csv",
+  "catalog_url": "https://datosabiertos.mef.gob.pe/dataset/detalle-de-inversiones",
+  "license": "Open Data Commons Attribution License (ODC-By), según catálogo MEF",
+  "retrieved_at": "2026-12-01T05:48:46.295137+00:00",
+  "source_last_modified": "Mon, 30 Nov 2026 19:02:01 GMT",
+  "source_sha256": "cdf6eaff83e892eeebe7dc77808414c5a7f839698e1d4ddbc505cddb528b5663",
+  "period": 2026,
+  "indicator_rule": "FUNCION = SALUD (coincidencia exacta; excluye SALUD Y SANEAMIENTO)",
+  "geography_rule": "Agregación por los dos primeros dígitos de UBIGEO, solo códigos departamentales oficiales 01–25; filas sin prefijo válido excluidas.",
+  "financial_fields": {
+    "pim": "PIM_ANIO_ACTUAL",
+    "devengado": "DEV_ANIO_ACTUAL",
+    "unit": "S/ nominales reportados por MEF"
+  },
+  "units": [
+    {
+      "ubigeo": "01",
+      "department": "AMAZONAS",
+      "projects": 323,
+      "valid_coordinates": 316,
+      "pim_sum": "105959415",
+      "devengado_sum": "79187450.44",
+      "pim_rows": 323,
+      "devengado_rows": 323
+    },
+    {
+      "ubigeo": "02",
+      "department": "ANCASH",
+      "projects": 434,
+      "valid_coordinates": 432,
+      "pim_sum": "396624449",
+      "devengado_sum": "301489529.31",
+      "pim_rows": 434,
+      "devengado_rows": 434
+    },
+    {
+      "ubigeo": "03",
+      "department": "APURIMAC",
+      "projects": 410,
+      "valid_coordinates": 399,
+      "pim_sum": "247220205",
+      "devengado_sum": "188969934.40",
+      "pim_rows": 410,
+      "devengado_rows": 410
+    },
+    {
+      "ubigeo": "04",
+      "department": "AREQUIPA",
+      "projects": 350,
+      "valid_coordinates": 345,
+      "pim_sum": "678513522",
+      "devengado_sum": "623527482.51",
+      "pim_rows": 350,
+      "devengado_rows": 350
+    },
+    {
+      "ubigeo": "05",
+      "department": "AYACUCHO",
+      "projects": 380,
+      "valid_coordinates": 377,
+      "pim_sum": "165004140",
+      "devengado_sum": "141827557.77",
+      "pim_rows": 380,
+      "devengado_rows": 380
+    },
+    {
+      "ubigeo": "06",
+      "department": "CAJAMARCA",
+      "projects": 420,
+      "valid_coordinates": 408,
+      "pim_sum": "463899008",
+      "devengado_sum": "344671647.39",
+      "pim_rows": 420,
+      "devengado_rows": 420
+    },
+    {
+      "ubigeo": "07",
+      "department": "CALLAO",
+      "projects": 150,
+      "valid_coordinates": 150,
+      "pim_sum": "26879728",
+      "devengado_sum": "11314781.40",
+      "pim_rows": 150,
+      "devengado_rows": 150
+    },
+    {
+      "ubigeo": "08",
+      "department": "CUSCO",
+      "projects": 396,
+      "valid_coordinates": 383,
+      "pim_sum": "562092744",
+      "devengado_sum": "420086098.85",
+      "pim_rows": 396,
+      "devengado_rows": 396
+    },
+    {
+      "ubigeo": "09",
+      "department": "HUANCAVELICA",
+      "projects": 299,
+      "valid_coordinates": 298,
+      "pim_sum": "131848314",
+      "devengado_sum": "85658938.39",
+      "pim_rows": 299,
+      "devengado_rows": 299
+    },
+    {
+      "ubigeo": "10",
+      "department": "HUANUCO",
+      "projects": 340,
+      "valid_coordinates": 328,
+      "pim_sum": "101383620",
+      "devengado_sum": "69206609.00",
+      "pim_rows": 340,
+      "devengado_rows": 340
+    },
+    {
+      "ubigeo": "11",
+      "department": "ICA",
+      "projects": 177,
+      "valid_coordinates": 177,
+      "pim_sum": "117494920",
+      "devengado_sum": "109768335.94",
+      "pim_rows": 177,
+      "devengado_rows": 177
+    },
+    {
+      "ubigeo": "12",
+      "department": "JUNIN",
+      "projects": 422,
+      "valid_coordinates": 422,
+      "pim_sum": "167223977",
+      "devengado_sum": "140068530.75",
+      "pim_rows": 422,
+      "devengado_rows": 422
+    },
+    {
+      "ubigeo": "13",
+      "department": "LA LIBERTAD",
+      "projects": 496,
+      "valid_coordinates": 489,
+      "pim_sum": "382064541",
+      "devengado_sum": "296837786.50",
+      "pim_rows": 496,
+      "devengado_rows": 496
+    },
+    {
+      "ubigeo": "14",
+      "department": "LAMBAYEQUE",
+      "projects": 232,
+      "valid_coordinates": 230,
+      "pim_sum": "191839316",
+      "devengado_sum": "172949930.81",
+      "pim_rows": 232,
+      "devengado_rows": 232
+    },
+    {
+      "ubigeo": "15",
+      "department": "LIMA",
+      "projects": 1184,
+      "valid_coordinates": 1180,
+      "pim_sum": "640680642",
+      "devengado_sum": "579155790.09",
+      "pim_rows": 1184,
+      "devengado_rows": 1184
+    },
+    {
+      "ubigeo": "16",
+      "department": "LORETO",
+      "projects": 524,
+      "valid_coordinates": 508,
+      "pim_sum": "244844815",
+      "devengado_sum": "151068104.30",
+      "pim_rows": 524,
+      "devengado_rows": 524
+    },
+    {
+      "ubigeo": "17",
+      "department": "MADRE DE DIOS",
+      "projects": 43,
+      "valid_coordinates": 43,
+      "pim_sum": "43431157",
+      "devengado_sum": "27869102.74",
+      "pim_rows": 43,
+      "devengado_rows": 43
+    },
+    {
+      "ubigeo": "18",
+      "department": "MOQUEGUA",
+      "projects": 58,
+      "valid_coordinates": 58,
+      "pim_sum": "45187637",
+      "devengado_sum": "34781045.19",
+      "pim_rows": 58,
+      "devengado_rows": 58
+    },
+    {
+      "ubigeo": "19",
+      "department": "PASCO",
+      "projects": 216,
+      "valid_coordinates": 213,
+      "pim_sum": "111889547",
+      "devengado_sum": "49630639.30",
+      "pim_rows": 216,
+      "devengado_rows": 216
+    },
+    {
+      "ubigeo": "20",
+      "department": "PIURA",
+      "projects": 212,
+      "valid_coordinates": 210,
+      "pim_sum": "261257272",
+      "devengado_sum": "234476738.43",
+      "pim_rows": 212,
+      "devengado_rows": 212
+    },
+    {
+      "ubigeo": "21",
+      "department": "PUNO",
+      "projects": 345,
+      "valid_coordinates": 323,
+      "pim_sum": "332083569",
+      "devengado_sum": "200116608.29",
+      "pim_rows": 345,
+      "devengado_rows": 345
+    },
+    {
+      "ubigeo": "22",
+      "department": "SAN MARTIN",
+      "projects": 209,
+      "valid_coordinates": 208,
+      "pim_sum": "99531629",
+      "devengado_sum": "71509132.24",
+      "pim_rows": 209,
+      "devengado_rows": 209
+    },
+    {
+      "ubigeo": "23",
+      "department": "TACNA",
+      "projects": 76,
+      "valid_coordinates": 76,
+      "pim_sum": "67025666",
+      "devengado_sum": "33437640.29",
+      "pim_rows": 76,
+      "devengado_rows": 76
+    },
+    {
+      "ubigeo": "24",
+      "department": "TUMBES",
+      "projects": 82,
+      "valid_coordinates": 82,
+      "pim_sum": "90314048",
+      "devengado_sum": "59864237.23",
+      "pim_rows": 82,
+      "devengado_rows": 82
+    },
+    {
+      "ubigeo": "25",
+      "department": "UCAYALI",
+      "projects": 105,
+      "valid_coordinates": 102,
+      "pim_sum": "122962517",
+      "devengado_sum": "103971148.61",
+      "pim_rows": 105,
+      "devengado_rows": 105
+    }
+  ],
+  "coverage": {
+    "health_project_rows": 7888,
+    "health_unique_cui_count": 7888,
+    "mapped_project_rows": 7883,
+    "unmapped_project_rows": 5,
+    "rows_with_valid_department_ubigeo": 7883,
+    "rows_with_valid_coordinates": 7758,
+    "department_count": 25,
+    "dictionary_available": false
+  },
+  "dictionary_availability": {
+    "available": false,
+    "error": "direct: HTTPError: HTTP Error 404: Not Found; API: HTTPError: HTTP Error 404: Not Found",
+    "handling": "Exact source headers, source hash and official catalog description are retained; dictionary limitation is disclosed."
+  },
+  "limitations": [
+    "PIM and DEV are current-year values in the 2026 source snapshot, not a historical series.",
+    "Project location is not necessarily beneficiary location, service coverage, or actual health expenditure at a facility.",
+    "Departmental sums are descriptive and are not adjusted by population, need, project progress, or costs.",
+    "No ENDES join is made because the MEF snapshot is 2026 and ENDES measures 2025.",
+    "The linked MEF dictionary is unavailable at retrieval (404); source headers and official catalog descriptions are retained."
+  ]
+}
