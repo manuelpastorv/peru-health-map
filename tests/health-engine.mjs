@@ -62,7 +62,7 @@ test("ENDES maternal indicators validate 27 domains and return only published 20
  assert.equal(maternalValue(d,"institutional_birth","15M",2025).value,99.0);
  assert.equal(maternalReady({...d,indicators:{...d.indicators,prenatal_first:{...d.indicators.prenatal_first,units:d.indicators.prenatal_first.units.slice(1)}}}),false);
  const output=maternalCsv(d,"institutional_birth",2025,["09"]);
- assert.equal(output.split("\\r\\n").length,2);
+ assert.equal(output.split(/\r\n/).length,2);
  assert.match(output,/Huancavelica/);
  assert.match(output,/27A/);
 });
