@@ -33,7 +33,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: node tests/browser-health.cjs
       - name: Verify deployed PHA-009 and PHA-011 assets
-        if: github.event_name == 'pull_request' && (github.head_ref == 'health-intelligence/pha-011-live-verification' || github.head_ref == 'health-intelligence/pha-012-live-verification' || github.head_ref == 'health-intelligence/pha-001-final-acceptance')
+        if: github.event_name == 'pull_request' && (github.head_ref == 'health-intelligence/pha-011-live-verification' || github.head_ref == 'health-intelligence/pha-012-live-verification' || github.head_ref == 'health-intelligence/pha-001-final-acceptance' || github.head_ref == 'health-intelligence/pha-001-final-pages-check')
         shell: bash
         run: |
           set -eu
@@ -59,5 +59,5 @@ jobs:
             sleep 10
           done
       - name: Exercise published map desktop and mobile
-        if: github.event_name == 'pull_request' && (github.head_ref == 'health-intelligence/pha-011-live-verification' || github.head_ref == 'health-intelligence/pha-012-live-verification' || github.head_ref == 'health-intelligence/pha-001-final-acceptance')
+        if: github.event_name == 'pull_request' && (github.head_ref == 'health-intelligence/pha-011-live-verification' || github.head_ref == 'health-intelligence/pha-012-live-verification' || github.head_ref == 'health-intelligence/pha-001-final-acceptance' || github.head_ref == 'health-intelligence/pha-001-final-pages-check')
         run: node tests/browser-published.cjs

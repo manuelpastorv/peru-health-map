@@ -4,7 +4,7 @@ Estado a 2026-12-01. Este archivo distingue funciones desplegadas, datos candida
 
 ## Resultado honesto
 
-Los gates de aceptación G1–G6 de PHA-001 están **cerrados** en run `46618500659` (2026-12-01); el North Star de diez capas sigue **parcialmente implementado** porque varias fuentes/metodologías no superan los criterios de activación. Están integradas la oferta RENIPRESS, el personal reportado por HISMINSA en consulta externa, una capa ENDES departamental de anemia infantil y tres indicadores maternos ENDES, todos con serie 2021–2025. ENDES no aporta resolución provincial/distrital para estos estimadores. El simulador continúa usando supuestos ingresados por la persona. El cruce ENDES anemia × salud materna ya está disponible a nivel departamental mediante medianas descriptivas. Aún no existen análisis confiables de accesibilidad geográfica, capacidad operativa ni disponibilidad de medicamentos. La inversión pública tiene una capa departamental MEF separada, sin cruce con necesidades.
+Los gates de aceptación G1–G6 del bundle final, incluido PHA-025, están cerrados en CI run `46620541590` (2026-12-01). El North Star de diez capas sigue parcial porque algunas fuentes/metodologías no pasan los criterios de activación. El cierre de datos objetivo de diez capas sigue parcial porque varias fuentes/metodologías no superan los criterios de activación. Están integradas la oferta RENIPRESS, el personal reportado por HISMINSA en consulta externa, una capa ENDES departamental de anemia infantil y tres indicadores maternos ENDES, todos con serie 2021–2025. ENDES no aporta resolución provincial/distrital para estos estimadores. El simulador continúa usando supuestos ingresados por la persona. El cruce ENDES anemia × salud materna ya está disponible a nivel departamental mediante medianas descriptivas. Aún no existen análisis confiables de accesibilidad geográfica, capacidad operativa ni disponibilidad de medicamentos. La inversión pública tiene una capa departamental MEF separada, sin cruce con necesidades.
 
 ## Diez capas objetivo
 
@@ -106,12 +106,12 @@ PHA-001 mide la experiencia y controles implementados; no convierte las diez cap
 
 | Gate | Criterio ejecutable | Resultado de cierre |
 |---|---|---|
-| G1 | Portada responsive, navegación y mapa principal en navegador | PASS · CI run `46618500659` |
-| G2 | RENIPRESS oficial, esquema, unicidad, procedencia, coordenadas y cobertura controlada | PASS · snapshot y pipeline RENIPRESS validados, suite CI `46618500659`; 23.189/36.387 registros con coordenadas, cobertura explícita |
-| G3 | Búsqueda territorial, clasificación, estado, conteos y exportaciones con fuente/fecha | PASS · CI run `46618500659` |
-| G4 | ENDES materno-infantil con método y precisión, y simulación basada en supuestos ingresados | PASS · CI run `46618500659` |
-| G5 | Sin PII, diagnósticos, claves ni backend; rutas históricas preservadas | PASS · diff de cierre sin backend/PII/secretos; CI run `46618500659` |
-| G6 | Assets de main comparados byte por byte con la URL pública y smoke desktop/móvil | PASS · assets comparados byte por byte; Pages y smoke público desktop/móvil, CI run `46618500659` |
+| G1 | Portada responsive, navegación y mapa principal en navegador | PASS · CI run `46620541590` |
+| G2 | RENIPRESS oficial, esquema, unicidad, procedencia, coordenadas y cobertura controlada | PASS · snapshot/pipeline RENIPRESS y suite CI `46620541590`; 23.189/36.387 registros con coordenadas, cobertura explícita |
+| G3 | Búsqueda territorial, clasificación, estado, conteos y exportaciones con fuente/fecha | PASS · CI run `46620541590` |
+| G4 | ENDES materno-infantil con método y precisión, y simulación basada en supuestos ingresados | PASS · CI run `46620541590` |
+| G5 | Sin PII, diagnósticos, claves ni backend; rutas históricas preservadas | PASS · diff sin PII, diagnósticos, claves ni backend; CI run `46620541590` |
+| G6 | Assets de main comparados byte por byte con la URL pública y smoke desktop/móvil | PASS · assets comparados byte por byte; smoke público desktop/móvil, CI run `46620541590` |
 
 La prueba de publicación se ejecuta desde una rama basada en el main integrado. El verificador compara los archivos publicados que componen la experiencia con sus copias del repositorio y recorre la URL pública en Chromium en escritorio y móvil.
 
