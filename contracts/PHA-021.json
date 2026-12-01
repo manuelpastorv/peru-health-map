@@ -1,0 +1,66 @@
+{
+  "id": "PHA-021",
+  "runtime": "Agent Runtime Spec 1.3",
+  "parent_contract": "PHA-010",
+  "objective": "Resolve the SUSALUD F500.2 V.2 public resource through the official catalog's search endpoint, then download the resource only if the API returns a stable direct URL.",
+  "materially_distinct_from": "PHA-020 used the indexed page URL and package_show by UUID; PHA-021 uses package_search to resolve the canonical package name and its resource metadata.",
+  "source": {
+    "publisher": "SUSALUD / Plataforma Nacional de Datos Abiertos",
+    "catalog_dataset_uuid": "c51d26c5-46f0-453b-9947-22a99b6562b7",
+    "catalog": "https://www.datosabiertos.gob.pe/dataset/data-hist%C3%B3rica-del-registro-de-camas-diarias-disponibles-y-ocupadas-del-formato-f5002-v2",
+    "license": "Open Data Commons Attribution License per official catalog"
+  },
+  "attempt_budget": {
+    "max_attempts": 2,
+    "counting_rule": "One official catalog API search, resolving package metadata, and one attempt to fetch the matching F500.2 V.2 resource in the same Actions run.",
+    "completed_source_runs": 2,
+    "run_ids": [
+      46611023585,
+      46611629701
+    ],
+    "deviation": "Run 1 completed the probe but its artifact step preceded acquisition, so the result was lost. Run 2 corrected that ordering, retained the sanitized result, and showed the official host redirected package_search to a 404 page. Attempt budget is exhausted."
+  },
+  "acceptance": [
+    "Record package_search status, canonical package name, matching resource metadata and direct URL.",
+    "If the source file downloads, record status, content type, bytes and SHA-256; do not commit raw data until fields and privacy risks are understood.",
+    "Capture dictionaries/definitions links for the selected dataset.",
+    "If a data file is obtained, analyze date range, distinct IPRESS, reporting coverage, missingness and COVID/non-COVID/clinical-service fields before deciding whether any historical capacity view is defensible.",
+    "Do not treat missing facilities as zero or claim current national capacity from stale/incomplete reports."
+  ],
+  "limits": [
+    "A catalog search result or metadata modification date is not an observation date.",
+    "F500.2 zones and reporting cuts must remain explicit.",
+    "The public dataset may contain responsible-person/contact fields; never publish those fields or row-level personal data.",
+    "Layer remains disabled until the source data, dates, coverage and indicator meaning pass audit."
+  ],
+  "status": "blocked-catalog-search-endpoint-404-attempt-budget-exhausted",
+  "implementation": {
+    "probe": "scripts/resolve_susalud_f5002_catalog_search.cjs",
+    "artifact": "pha021-susalud-catalog-search",
+    "layer_enabled": false,
+    "inspector": "scripts/inspect_susalud_f5002_download.py",
+    "artifact_order": "On retry, run the source probe, inspect downloaded bytes without retaining row values, print the sanitized audit JSON to logs, then upload only metadata/summary (not the raw source file).",
+    "no_repeat_rule": "The indexed-page/package_show path (PHA-020) and package_search API path (PHA-021) are exhausted. A future attempt must use a materially different official resource route and a new contract."
+  },
+  "source_audit": {
+    "status": "blocked-catalog-search-endpoint-404",
+    "first_run": {
+      "run_id": 46611023585,
+      "probe_step": "success",
+      "artifact": "not retained because upload was ordered before the probe"
+    },
+    "second_run": {
+      "run_id": 46611629701,
+      "probe_step": "success",
+      "artifact_id": 15469301331,
+      "artifact_sha256": "92bf81ac0bc791f36e0cb268761d0ec097507b0198d530cbdac3083fca7ca4d4",
+      "catalog_search_http_status": 404,
+      "final_url": "https://www.datosabiertos.gob.pe/F500.2?rows=100",
+      "page_title": "Página no encontrada | Plataforma Nacional de Datos Abiertos",
+      "selected_package": null,
+      "resource_count": 0,
+      "downloaded_file": null
+    },
+    "finding": "The official host redirected the package_search action to a 404 catalog page, so no canonical package, resource URL, data rows or file hash was obtained. No layer can be enabled from this route."
+  }
+}
