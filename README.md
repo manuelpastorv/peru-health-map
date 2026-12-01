@@ -2,6 +2,10 @@
 
 Mapa nacional para explorar evidencia sanitaria territorial en una sola experiencia, alojado en [GitHub Pages](https://manuelpastorv.github.io/peru-health-map/). Sin cuentas, backend, claves ni servicios de pago.
 
+## Contexto territorial
+
+En las capas de oferta y personal, el mapa enfoca el polígono de provincia o distrito cuando coincide exactamente el UBIGEO seleccionado con la geometría censal referencial 2024 de SERFOR/INEI. Si el código no coincide, el mapa avisa y no busca equivalencias por nombre. La geometría no es un límite legal. ENDES y MEF siguen mostrando indicadores en escala departamental. [Contrato PHA-014](contracts/PHA-014.json) · [recibo](docs/EXECUTION_RECEIPT_PHA-014.md).
+
 ## Capas publicadas
 
 - **Oferta registrada:** SUSALUD RENIPRESS, corte mensual validado con código IPRESS, territorio, categoría, estado y coordenadas publicadas. El registro no prueba que una IPRESS esté operativa ni que tenga citas, personal, servicios o capacidad disponible.
