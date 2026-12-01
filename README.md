@@ -15,9 +15,9 @@ La simulación usa únicamente supuestos que ingresa la persona usuaria. No calc
 
 - [Contrato rector PHA-001](contracts/PHA-001.json)
 - [Matriz honesta de cumplimiento del contrato rector](contracts/PRODUCT_STATUS.md)
-- [Contrato de personal HISMINSA PHA-005](contracts/PHA-005.json)
+- [Contrato de personal HISMINSA PHA-005](contracts/PHA-005.json)\n- [Contrato de salud materna ENDES PHA-007](contracts/PHA-007.json)
 - [Método, fuentes y límites](docs/METODO.md)
-- [Recibos PHA-004](docs/EXECUTION_RECEIPT_PHA-004.md) y [PHA-005](docs/EXECUTION_RECEIPT_PHA-005.md)
+- [Recibos PHA-004](docs/EXECUTION_RECEIPT_PHA-004.md) y [PHA-005](docs/EXECUTION_RECEIPT_PHA-005.md) y PHA-006/PHA-007 (recibos en preparación)
 - [Demo histórica de 152 registros](demo.html), rotulada como ilustrativa y separada del registro oficial.
 
 ## Reproducir
