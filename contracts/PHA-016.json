@@ -22,8 +22,13 @@
     "No current values are integrated until source semantics, coverage, and data reuse conditions pass."
   ],
   "implementation": {
-    "state": "endpoint-discovery-pending",
-    "next_gate": "Inspect the INEI interactive page's public routes, then run a bounded district-level source acquisition."
+    "state": "source-discovery-blocked-attempts-exhausted",
+    "next_gate": "Do not repeat this source-discovery unit; Runtime 1.3 maximum of three attempts is exhausted. A separate contract may evaluate the official interactive-table Excel export as a different acquisition route.",
+    "attempts": [
+      "Attempt 1: static bundle discovery resolved a relative asset incorrectly and received HTTP 404.",
+      "Attempt 2: corrected the document base and confirmed the official first-party API base configuration; dynamic query route and census values were not discovered.",
+      "Attempt 3: GitHub Actions run 46598990316 failed before Chromium launched because candidate/ did not exist for shell redirection. No portal interaction, table request, census value, or data artifact was produced."
+    ]
   },
-  "status": "endpoint-discovery-pending"
+  "status": "source-discovery-blocked-attempts-exhausted"
 }

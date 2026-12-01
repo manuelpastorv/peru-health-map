@@ -40,6 +40,7 @@ jobs:
       - name: Discover INEI 2025 census table routes in Chromium
         if: github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-016-census-browser'
         run: |
+          mkdir -p candidate
           npm install --no-save --ignore-scripts playwright@1.52.0
           npx playwright install --with-deps chromium
           node scripts/discover_census_api_browser.cjs > candidate/pha016_browser_discovery.json
