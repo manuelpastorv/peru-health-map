@@ -32,7 +32,10 @@ test("ENDES anemia source data validates 25 departments plus separate Lima domai
  assert.equal(endesAnemiaValue(d,"00",2025).value,34.9);
  assert.equal(endesAnemiaValue(d,"09",2025).value,38.6);
  assert.equal(endesAnemiaValue(d,"09",2025).ci95_lower,32.0);
- assert.equal(endesAnemiaValue(d,"09",2024).ci95_lower,null);\n const scoped=endesAnemiaCsv(d,2025,["09"]);\n assert.equal(scoped.split("\r\n").length,2);\n assert.match(scoped,/Huancavelica/);
+ assert.equal(endesAnemiaValue(d,"09",2024).ci95_lower,null);
+ const scoped=endesAnemiaCsv(d,2025,["09"]);
+ assert.equal(scoped.split("\r\n").length,2);
+ assert.match(scoped,/Huancavelica/);
  assert.equal(endesAnemiaValue(d,"15M",2025).name,"Lima Metropolitana");
  assert.equal(endesAnemiaValue(d,"15R",2025).name,"Departamento de Lima (excluye Lima Metropolitana)");
  assert.equal(endesAnemiaValue(d,"15",2025),null);
