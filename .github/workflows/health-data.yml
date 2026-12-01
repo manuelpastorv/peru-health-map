@@ -45,7 +45,7 @@ jobs:
           npx playwright install --with-deps chromium
           node scripts/discover_census_api_browser.cjs > candidate/pha016_browser_discovery.json
       - name: Acquire official INEI district insurance table via Excel export
-        if: github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-017-census-table-final' || github.ref == 'refs/heads/health-intelligence/pha-018-endes-malnutrition-source' || github.ref == 'refs/heads/health-intelligence/endes-nutrition'
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-017-census-table-final' }}
         run: |
           mkdir -p candidate
           npm install --no-save --ignore-scripts playwright@1.52.0
@@ -79,7 +79,7 @@ jobs:
           retention-days: 30
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
-        if: always() && github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-017-census-table-final' || github.ref == 'refs/heads/health-intelligence/pha-018-endes-malnutrition-source' || github.ref == 'refs/heads/health-intelligence/endes-nutrition'
+        if: ${{ always() && github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-017-census-table-final' }}
         with:
           name: pha017-inei-census-insurance
           path: |
