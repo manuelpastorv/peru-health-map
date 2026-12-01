@@ -15,7 +15,7 @@ async function localMapAssets(page){await page.route("https://unpkg.com/**",r=>{
    const errors=[];page.on("pageerror",e=>errors.push(e.message));
    await page.route("**/data/registry.json",r=>r.fulfill({json:{schema_version:1,status:"unavailable",records:[]}}));
    await page.goto("http://127.0.0.1:8765/",{waitUntil:"domcontentloaded"});
-   await page.locator("#map.leaflet-container").waitFor();await page.waitForFunction(()=>document.getElementById("map-note").textContent.includes("152"));
+   try{await page.locator("#map.leaflet-container").waitFor({timeout:8000});}catch(error){throw Error("Map init failed; pageerrors="+JSON.stringify(errors)+"; map="+JSON.stringify(await page.locator("#map").evaluate(e=>({className:e.className,rect:e.getBoundingClientRect().toJSON(),hidden:e.closest("#atlas")?.hidden})))+"; note="+await page.locator("#map-note").innerText()+"; cause="+error.message);}await page.waitForFunction(()=>document.getElementById("map-note").textContent.includes("152"));
    assert.equal(await page.locator("#map").isVisible(),true);assert.match(await page.locator("#map-dataset").innerText(),/ILUSTRATIVA/);
    await page.goto("http://127.0.0.1:8765/#inicio");await page.locator("#context-metrics .metric").first().waitFor();
    assert.equal(await page.locator("#context-metrics .metric").count(),4);
