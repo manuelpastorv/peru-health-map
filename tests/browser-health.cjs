@@ -10,13 +10,14 @@ const {spawn}=require("node:child_process");
   for(const viewport of [{width:1366,height:900},{width:390,height:844}]){
    const page=await browser.newPage({viewport});
    const errors=[];page.on("pageerror",e=>errors.push(e.message));
+   await page.route("**/data/registry.json",r=>r.fulfill({json:{schema_version:1,status:"unavailable",records:[]}}));
    await page.goto("http://127.0.0.1:8765/",{waitUntil:"domcontentloaded"});
    await page.locator("#context-metrics .metric").first().waitFor();
    assert.equal(await page.locator("#context-metrics .metric").count(),4);
    await page.locator("nav a[href='#atencion']").click();
    await page.selectOption("#insurance","sis");assert.match(await page.locator("#care-steps").innerText(),/SIS/);
    await page.locator("nav a[href='#atlas']").click();
-   await page.locator("#atlas-fallback").waitFor();assert.match(await page.locator("#atlas-status").innerText(),/no disponible/);
+   await page.waitForFunction(()=>document.getElementById("atlas-status").textContent.includes("no disponible"));await page.locator("#atlas-fallback").waitFor();assert.match(await page.locator("#atlas-status").innerText(),/no disponible/);
    assert.equal(await page.locator("#atlas-content").isVisible(),false);
    await page.locator("nav a[href='#laboratorio']").click();
    const values={target:"1000",baseline:"400",a_slots:"1000",a_util:"70",a_cost:"10000",b_slots:"300",b_util:"50",b_cost:"2000"};

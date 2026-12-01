@@ -13,7 +13,7 @@ import unicodedata
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlparse, unquote
-from urllib.request import Request, urlopen
+from urllib.request import Request, HTTPRedirectHandler, build_opener
 
 CATALOG = "https://www.datosabiertos.gob.pe/dataset/registro-nacional-de-entidades-prestadoras-de-servicios-de-salud-renipress"
 HOSTS = {"www.datosabiertos.gob.pe", "datosabiertos.gob.pe"}
@@ -54,9 +54,15 @@ def trusted(url):
         raise ValueError("Fuente fuera de la lista permitida")
     return url
 
+class TrustedRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        trusted(newurl)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
 def fetch(url):
     trusted(url)
-    with urlopen(Request(url, headers={"User-Agent": "SaludAbiertaPeru/1.0 public-data-research"}), timeout=60) as response:
+    opener = build_opener(TrustedRedirect())
+    with opener.open(Request(url, headers={"User-Agent": "SaludAbiertaPeru/1.0 public-data-research"}), timeout=60) as response:
         trusted(response.geturl())
         raw = response.read(MAX_BYTES + 1)
         if len(raw) > MAX_BYTES:

@@ -9,3 +9,6 @@
 - Contexto histórico: cifras OCDE 2025, enlaces explícitos por indicador.
 - Gates: CI determinista y navegador definidos; resultados solo se aceptan en ejecución externa. La revisión sanitaria, cobertura real, denominadores, tiempos de viaje, capacidad operativa, presupuesto y disponibilidad de citas siguen pendientes. La publicación y comprobación HTTP de Pages requieren evidencia externa, no se declaran completadas por este documento.
 - Reglas solo guía: no se ejecutó el runtime Python de referencia ni existe un gateway instrumentado por este spec; no hay verificador humano independiente ni medición de presupuesto durable. Git y CI proporcionan checkpoints y comprobaciones separadas del constructor. No se afirma conformidad 48/48.
+
+## Iteración 1
+[Run 46561588240](https://github.com/manuelpastorv/peru-health-map/actions/runs/46561588240): determinístico SUCCESS (sintaxis, Node y Python); navegador FAILURE antes de ejecutar tests, por Ubuntu 26.04 incompatible con Playwright 1.52.0. Corrección: fijar Ubuntu 24.04, separar fixture de estado no disponible del snapshot real y validar redirecciones antes de acceder a un host. Nueva ejecución requerida.
