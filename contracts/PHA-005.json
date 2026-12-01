@@ -15,7 +15,7 @@
   },
   "alcance": {
     "incluye": [
-      "Descarga oficial del ZIP con redirecciones restringidas a dominios MINSA",
+      "Descarga del ZIP oficial desde el enlace de REUNIS mediante Chrome cuando el servidor bloquea clientes automatizados; registrar el corte y hash",
       "Validación de estructura, fecha, conteos y duplicados",
       "Agregación por código IPRESS y profesión; omitir sexo/edad/contrato/red/microred del producto público",
       "Cruce por COD_IPRESS normalizado con RENIPRESS y geografía oficial",
@@ -36,7 +36,8 @@
     "Sin clave, backend ni servicio pagado",
     "El dataset solo cuenta personal reportado para consulta externa en la fuente MINSA",
     "Mostrar que la descarga no declara licencia explícita; no presentar el dato como licencia abierta confirmada",
-    "Publicar mediante rama/PR, CI verde y verificación Pages"
+    "Publicar mediante rama/PR, CI verde y verificación Pages",
+    "El runner de GitHub recibe HTTP 403 del enlace MINSA; actualizar el snapshot requiere descarga manual autorizada desde REUNIS y nueva validación por PR"
   ],
   "permisos": [
     "Leer y descargar fuentes públicas enlazadas por REUNIS",
@@ -52,8 +53,8 @@
   "done_when": [
     {
       "id": "G1",
-      "check": "ZIP oficial validado; una fecha única; esquema esperado; filas únicas; SHA del ZIP/CSV y licencia visible.",
-      "evidence": "Pipeline y tests"
+      "check": "ZIP oficial descargado desde REUNIS; una fecha única; esquema esperado; filas únicas; SHA del ZIP/CSV y condición de licencia visibles en el mapa.",
+      "evidence": "Descarga verificada en Chrome; normalización reproducible con --source-file; snapshot agregado con hashes; Actions valida snapshot y join."
     },
     {
       "id": "G2",
