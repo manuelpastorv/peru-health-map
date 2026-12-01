@@ -1,0 +1,30 @@
+{
+  "id": "PHA-009",
+  "runtime": "Agent Runtime Spec 1.3",
+  "objective": "Validate and, only if fields and coverage support it, build a departmental map of MEF health investment projects and execution that can be compared descriptively with ENDES needs.",
+  "question_real": "Where are public health investments located, how much current-year budget and execution is recorded, and how do those investment locations compare with departmental ENDES estimates?",
+  "candidate_source": {
+    "publisher": "Ministerio de Economía y Finanzas (MEF)",
+    "dataset": "Detalle de inversiones · información general 2001–2026",
+    "direct_url": "https://datosabiertos.mef.gob.pe/datasetfiles/DETALLE_INVERSIONES.csv",
+    "catalog_url": "https://datosabiertos.mef.gob.pe/dataset/detalle-de-inversiones",
+    "license": "Open Data Commons Attribution License (ODC-By), per MEF catalog"
+  },
+  "done_when": [
+    "Download and hash the official source in CI; retain source URL, retrieval timestamp, license, dictionary, schema and data cutoff.",
+    "Confirm exact fields for health function, project CUI, location, year, PIM/devengado and execution; do not infer health projects from project name alone.",
+    "Measure missing location and financial-value coverage; reject territorial map when project geolocation is not attributable with documented criteria.",
+    "Aggregate only by validated project-location department; do not assign an executing unit budget to all districts in its area.",
+    "Map count, PIM and devengado separately with units/date and no inference that spending reached a population or closed a need.",
+    "Join only the same geographic unit and compatible period with ENDES; label comparison descriptive and noncausal.",
+    "Export rows or departmental aggregates with source, CUI identifiers, method, period, units, license and limitations.",
+    "CI, live Pages smoke and download/hash reproducibility pass; if source gates fail, keep the layer disabled and document why."
+  ],
+  "limits": [
+    "Project location can differ from the executing entity's office and from actual beneficiaries.",
+    "Project budget and devengado do not measure service availability, impact or equitable distribution.",
+    "A one-year MEF budget snapshot cannot be presented as a historical time series.",
+    "Health-sector classification and project-location coverage must come from explicit source fields and definitions."
+  ],
+  "status": "source-candidate-acquisition"
+}
