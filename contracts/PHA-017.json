@@ -26,5 +26,32 @@
     "max_attempts_per_unit": 3,
     "paid_services": 0
   },
-  "status": "source-acquisition-pending"
+  "status": "source-acquisition-blocked-attempts-exhausted",
+  "closed_at": "2026-12-01",
+  "attempts": [
+    {
+      "number": 1,
+      "run_id": 46601317497,
+      "result": "failed",
+      "evidence": "Portal control locator 'Nivel de visualización' did not become visible; no workbook downloaded."
+    },
+    {
+      "number": 2,
+      "run_id": 46602287754,
+      "result": "failed",
+      "evidence": "Portal page text did not contain Distrital; no workbook downloaded."
+    },
+    {
+      "number": 3,
+      "run_id": 46603084523,
+      "result": "failed",
+      "evidence": "Portal returned HTTP 500 with page title 'The URL you requested has been blocked' from GitHub Actions runner (Attack ID 20000051); first-party document request only, no workbook or data."
+    }
+  ],
+  "outcome": {
+    "layer_enabled": false,
+    "values_committed": false,
+    "reason": "The official UI is blocked for the authorized browser runner. No source workbook was acquired, so schema, UBIGEO coverage, totals, and reuse terms could not be audited.",
+    "retry_policy": "Do not repeat PHA-017. Any future acquisition route must be a separately scoped unit with a materially different source path and must preserve the same data/license gates."
+  }
 }
