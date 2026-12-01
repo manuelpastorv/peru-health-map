@@ -31,8 +31,7 @@ const reportUrl = 'https://www.minsa.gob.pe/reunis/?niv=3&op=3&tbl=2';
         textLength: text.length,
         hasBedTerms: /camas|hospitalizaci[oó]n|uci/i.test(text),
         hasAvailabilityTerms: /disponib|ocupad|operativ/i.test(text),
-        visibleTextExcerpt: text.slice(0, 1800),
-        links, tables, controls
+        linkHosts: links.map(x => x.host).filter(Boolean), tableShapes: tables.map(t => ({ rows: t.rows, columns: t.columns.length })), exportControlLabels: controls.filter(x => /export|descargar|download|csv|excel|xlsx/i.test(x))
       };
     });
     audit.frames = [];
@@ -47,7 +46,7 @@ const reportUrl = 'https://www.minsa.gob.pe/reunis/?niv=3&op=3&tbl=2';
           const controls = [...body.querySelectorAll('button,[role="button"],[role="menuitem"]')].map(n =>
             (n.getAttribute('aria-label') || n.getAttribute('title') || n.innerText || '').trim().replace(/\\s+/g, ' ').slice(0, 100)
           ).filter(Boolean).slice(0, 80);
-          return { textLength: text.length, hasBedTerms: /camas|hospitalizaci[oó]n|uci/i.test(text), hasAvailabilityTerms: /disponib|ocupad|operativ/i.test(text), tables, controls };
+          return { textLength: text.length, hasBedTerms: /camas|hospitalizaci[oó]n|uci/i.test(text), hasAvailabilityTerms: /disponib|ocupad|operativ/i.test(text), tableShapes: tables.map(t => ({ rows: t.rows, columns: t.columns.length })), exportControlLabels: controls.filter(x => /export|descargar|download|csv|excel|xlsx/i.test(x)) };
         });
         const u = new URL(frame.url());
         audit.frames.push({ host: u.hostname, path: u.pathname, ...data });
