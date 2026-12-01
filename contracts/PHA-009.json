@@ -26,7 +26,7 @@
     "A one-year MEF budget snapshot cannot be presented as a historical time series.",
     "Health-sector classification and project-location coverage must come from explicit source fields and definitions."
   ],
-  "status": "implemented-awaiting-live-verification",
+  "status": "complete-deployed-and-live-verified",
   "source_audit": {
     "snapshot": "data/inversion_salud_mef.json",
     "source_last_modified": "Mon, 30 Nov 2026 19:02:01 GMT",
@@ -49,10 +49,9 @@
   },
   "verification": {
     "implementation_commit": "47aeeac213ad7c92c53ce4e3f96cd402ddfbceb7",
-    "acceptance_runs": [
-      "https://github.com/manuelpastorv/peru-health-map/actions/runs/46587641652",
-      "https://github.com/manuelpastorv/peru-health-map/actions/runs/46587642743"
-    ],
-    "published_verification": "Pending exact-byte comparison and live Pages smoke on a main-branch deployment."
+    "main_commit": "e7919425c9e8f08b5c194894013382f7012aacac",
+    "exact_published_asset_and_snapshot_verification": true,
+    "acceptance_run": "https://github.com/manuelpastorv/peru-health-map/actions/runs/46590121025",
+    "evidence": "The run compared exact public bytes for portal, CSS, engine, RENIPRESS, HISMINSA, ENDES and MEF investment snapshot, then passed Chromium smoke against the public Pages URL on desktop and mobile, including MEF map and CSV."
   }
 }
