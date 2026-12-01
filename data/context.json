@@ -1,0 +1,28 @@
+{
+  "publication": "OECD Reviews of Health Systems: Peru 2025",
+  "year": 2025,
+  "source": "https://www.oecd.org/es/publications/estudios-de-la-ocde-sobre-los-sistemas-de-salud-peru-2025_262a739e-es/full-report/access-and-quality-of-care-in-peru-s-healthcare-system_2304ea07.html",
+  "metrics": [
+    {
+      "value": "37%",
+      "label": "Zonas rurales",
+      "definition": "Necesidades de atención no satisfechas, reportadas por encuestados ENAHO."
+    },
+    {
+      "value": "30%",
+      "label": "Zonas urbanas",
+      "definition": "Mismo indicador, zona urbana."
+    },
+    {
+      "value": "40%",
+      "label": "Puno (aprox.)",
+      "definition": "Necesidades médicas no satisfechas, redondeo del resumen OCDE.",
+      "source": "https://www.oecd.org/es/publications/2025/04/oecd-reviews-of-health-systems-peru-2025_3f7c00aa.html"
+    },
+    {
+      "value": "23,3%",
+      "label": "Lima Metropolitana",
+      "definition": "Necesidades médicas no satisfechas según el capítulo de accesibilidad."
+    }
+  ]
+}
