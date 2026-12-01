@@ -34,5 +34,5 @@
     "CSV descargable con fuente, año y limitaciones",
     "CI determinístico y browser, verificación exacta de Pages"
   ],
-  "status": "implemented-in-branch-pending-gates"
+  "status": "implementation-branch-awaiting-ci-and-pages-verification"
 }
