@@ -36,7 +36,7 @@ def audit(path: Path, output: Path) -> dict:
         if not header_row:
             header_row, header_number = ([str(v or "").strip() for v in (preview[0] if preview else [])], 1)
         normalized = [norm(v) for v in header_row]
-        code_idx = next((i for i,v in enumerate(normalized) if v in {"ubigeo","codubigeo","codigo"}), None)
+        code_idx = next((i for i,v in enumerate(normalized) if v in {"ubigeo","codubigeo","codigoubigeo","codigo"}), None)
         district_idx = next((i for i,v in enumerate(normalized) if v in {"distrito","nombredeldistrito"}), None)
         total_idx = next((i for i,v in enumerate(normalized) if v in {"total","poblaciontotal","totalpoblacion"}), None)
         none_idx = next((i for i,v in enumerate(normalized) if v in {"ninguno","ningunseguro","ningunaafiliacion"}), None)
