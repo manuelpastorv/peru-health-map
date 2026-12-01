@@ -102,8 +102,8 @@ def discover(output: Path) -> dict:
             "sha256": digest,
             "api_evidence": len(matches),
         })
-        for snippet in matches:
-            hits.append({"script": url, "snippet": snippet})
+        if matches:
+            hits.append({"script": url, "routes": matches})
     report = {
         "contract": "PHA-016",
         "publisher": "Instituto Nacional de Estadística e Informática (INEI)",
