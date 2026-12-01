@@ -38,28 +38,30 @@ const reportUrl = 'https://app.powerbi.com/view?r=eyJrIjoiOTQ4NThjODYtMmVlYS00OW
     audit.frames = frames;
     const contexts = [page, ...page.frames()];
     let exportMenuOpened = false;
+    let exportSurface = null;
     for (const surface of contexts) {
       const exportButton = surface.locator('button[aria-label*="Export data" i],button[aria-label*="Exportar datos" i],[role="button"][aria-label*="Export data" i],[role="button"][aria-label*="Exportar datos" i]').first();
       if (await exportButton.count().catch(() => 0)) {
         await exportButton.click({ timeout: 5000 }).catch(() => {});
         await page.waitForTimeout(1000);
         exportMenuOpened = true;
+        exportSurface = surface;
         break;
       }
     }
     audit.exportMenuOpened = exportMenuOpened;
     if (exportMenuOpened) {
-      audit.summarizedExportOptionVisible = await page.getByText(/summarized data|datos resumidos/i).count().catch(() => 0) > 0;
-      const buttons = await page.locator('[role="menu"] *,[role="dialog"] *,[role="menuitem"]').evaluateAll(nodes =>
+      audit.summarizedExportOptionVisible = await exportSurface.getByText(/summarized data|datos resumidos/i).count().catch(() => 0) > 0;
+      const buttons = await exportSurface.locator('[role="menu"] *,[role="dialog"] *,[role="menuitem"]').evaluateAll(nodes =>
         nodes.map(n => (n.getAttribute('aria-label') || n.getAttribute('title') || n.innerText || '').trim().replace(/\\s+/g, ' ').slice(0, 100)
       ).filter(Boolean).slice(0, 80)).catch(() => []);
       audit.exportMenuLabels = buttons;
-      const summaryOption = page.getByText(/summarized data|datos resumidos/i).first();
+      const summaryOption = exportSurface.getByText(/summarized data|datos resumidos/i).first();
       if (audit.summarizedExportOptionVisible) {
         const downloadPromise = page.waitForEvent('download', { timeout: 20000 }).catch(() => null);
         await summaryOption.click({ timeout: 5000 }).catch(() => {});
         await page.waitForTimeout(800);
-        const exportButton = page.getByRole('button', { name: /export|exportar/i }).last();
+        const exportButton = exportSurface.getByRole('button', { name: /export|exportar/i }).last();
         if (await exportButton.count().catch(() => 0)) await exportButton.click({ timeout: 5000 }).catch(() => {});
         const download = await downloadPromise;
         if (download) {
