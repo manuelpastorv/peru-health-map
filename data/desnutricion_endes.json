@@ -8,7 +8,7 @@
   "indicator": "Porcentaje de menores de 5 años con desnutrición crónica (patrón de referencia OMS)",
   "method": "Estimación de encuesta ENDES; los valores entre paréntesis en la publicación son referenciales por coeficiente de variación mayor a 15%.",
   "source_url": "https://proyectos.inei.gob.pe/endes/2025/ppr/Informe_Indicadores_de_Resultados_de_los_Programas_Presupuestales_ENDES_2025.pdf",
-  "catalog_url": "https://www.datosabiertos.gob.pe/dataset/encuesta-demografica-y-de-salud-familiar-endes-2025-instituto-nacional-de-estadistica-e-informatica",
+  "catalog_url": "https://www.datosabiertos.gob.pe/dataset/encuesta-demogr%C3%A1fica-y-de-salud-familiar-endes-2025-instituto-nacional-de-estad%C3%ADstica-e-5",
   "license": "Open Data Commons Open Database License (ODbL), según ficha ENDES 2025 en la Plataforma Nacional de Datos Abiertos",
   "geographic_level": "department",
   "years": [
