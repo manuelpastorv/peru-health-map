@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """Schema-only audit of the aggregate INEI CPV2025 district insurance export."""
 from __future__ import annotations
-import argparse, hashlib, json, re
+import argparse, hashlib, json, re, unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
-import openpyxl
 
 def norm(value):
-    return re.sub(r"[^a-z0-9]+", "", str(value or "").casefold())
+    plain = unicodedata.normalize("NFKD", str(value or "")).encode("ascii", "ignore").decode("ascii").casefold()
+    return re.sub(r"[^a-z0-9]+", "", plain)
 
 def audit(path: Path, output: Path) -> dict:
+    import openpyxl
     raw = path.read_bytes()
     book = openpyxl.load_workbook(path, read_only=True, data_only=True)
     sheets = []
