@@ -1,0 +1,41 @@
+{
+  "id": "PHA-027",
+  "runtime": "Agent Runtime Spec 1.3",
+  "parent_contract": "PHA-014",
+  "objective": "Make the territory selector independent of health-facility records so any verified district can be selected on the map, including territories with no matching RENIPRESS records.",
+  "source": {
+    "publisher": "SERFOR / INEI",
+    "catalog_url": "https://geo.serfor.gob.pe/geoservicios/rest/services/Visor/Limites_Politicos_Administrativos/MapServer/2",
+    "crosswalk_url": "https://www.gob.pe/institucion/inei/informes-publicaciones/6894980-peru-poblacion-total-proyectada-al-30-de-junio-de-cada-ano-segun-departamento-provincia-y-distrito-2018-2026",
+    "catalog_period": "2024 reference census boundaries",
+    "verified_crosswalk_sha256": "9436df29b883fd4a9db3705040a6668ff4efe7047c2643249b6b6bedd90d5c8b",
+    "verified_rows": 1892,
+    "redistribution": "The service metadata does not state an explicit redistribution license. Include only administrative code/name facts with attribution; do not copy or publish geometries through this contract."
+  },
+  "implementation": {
+    "catalog": "data/territory_catalog.json",
+    "loader": "portal.mjs",
+    "behavior": "Department/province/district selectors use the independent catalog. For facilities and personnel layers, the map requests the selected reference polygon by exact UBIGEO, even when no facilities match. Empty data is labeled as no records in the selected source cut, never as no care available.",
+    "no_name_fuzzy_matching": true,
+    "geometry_source": "SERFOR / INEI reference census geometry 2024; fetched on demand and labeled non-legal."
+  },
+  "acceptance": [
+    "Exactly 1,892 unique six-digit district UBIGEO values and non-empty department/province/district labels.",
+    "SERFOR district UBIGEO set matches the official INEI 2018–2026 district code set exactly; no duplicates or exclusions.",
+    "Select and draw a district with no RENIPRESS records without requiring a matched facility row.",
+    "Do not imply absence of services or care from an empty matched-record result.",
+    "Existing provider filters, layer state, source disclosures, export behavior and keyboard/mobile browser flows remain working.",
+    "Data and methods panel states source attribution, no geometry redistribution, and referential boundary status."
+  ],
+  "limits": [
+    "No health indicator, denominator, service availability, staffing gap, travel time, capacity or poverty statistic is added.",
+    "No district-level ENDES estimate is inferred.",
+    "The current 2018–2026 INEI XLSX is used only for code-set reconciliation in this implementation; no population values are published."
+  ],
+  "gates": [
+    "Deterministic CI",
+    "Playwright desktop and mobile",
+    "GitHub Pages exact-asset verification after merge"
+  ],
+  "status": "in_progress"
+}

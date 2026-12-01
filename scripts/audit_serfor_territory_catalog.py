@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""Audit SERFOR's 2024 district catalog against the official INEI 2018-2026 workbook.
-Reports structural coverage only; it does not publish geometries, boundaries or data."""
+"""Audit and export SERFOR district names/UBIGEO against INEI; never export geometries."""
 from __future__ import annotations
 
 import hashlib
@@ -67,7 +66,7 @@ def serfor_district_codes(inei_codes):
     features = payload.get("features")
     if not isinstance(features, list):
         raise RuntimeError("SERFOR query did not return a features array")
-    codes, invalid = [], 0
+    codes, catalog, invalid = [], [], 0
     samples = []
     for feature in features:
         attrs = feature.get("attributes") or feature.get("properties") or {}
@@ -91,6 +90,7 @@ def serfor_district_codes(inei_codes):
             and dist in inei_codes
         ):
             codes.append(dist)
+            catalog.append({"ubigeo": dist, "department": str(attrs.get("NOMBDEP") or "").strip(), "province": str(attrs.get("NOMBPROV") or "").strip(), "district": str(attrs.get("NOMBDIST") or "").strip()})
         else:
             invalid += 1
     meta = {
@@ -104,13 +104,13 @@ def serfor_district_codes(inei_codes):
         "copyright_text_present": bool(payload.get("copyrightText")),
         "attribute_samples_without_geometry": samples,
     }
-    return codes, meta
+    return codes, meta, catalog
 
 report = {
     "schema_version": 2,
-    "purpose": "Read-only catalog audit; no geometry or full source rows are published.",
+    "purpose": "Read-only source reconciliation and candidate code/name catalog; no geometries are retained.",
     "sources": {},
-    "redistribution": "Not assessed or granted. No geometries are retained.",
+    "redistribution": "No specific service license is stated in copyrightText. Only public administrative code/name facts are included with source attribution; no geometries or original dataset are redistributed.",
 }
 try:
     raw, final_url, content_type = get(INEI, 2 * 1024 * 1024)
@@ -125,9 +125,10 @@ try:
     }
     inei = inei_district_codes(raw)
     report["sources"]["inei"]["unique_district_ubigeos"] = len(inei)
-    serfor_rows, meta = serfor_district_codes(inei)
+    serfor_rows, meta, catalog = serfor_district_codes(inei)
     serfor = set(serfor_rows)
     report["sources"]["serfor"] = meta
+    report["territory_catalog"] = catalog
     if meta["invalid_ubigeo_rows"]:
         raise RuntimeError("SERFOR returned rows that do not satisfy the validated six-digit UBIGEO hierarchy")
     report["comparison"] = {

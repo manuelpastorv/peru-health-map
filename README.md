@@ -4,6 +4,7 @@ Mapa nacional para explorar evidencia sanitaria territorial en una sola experien
 
 ## Contexto territorial
 
+El selector territorial usa un catálogo independiente de los registros de establecimientos: 1.892 UBIGEO distritales con nombres, reconciliados exactamente con el conjunto publicado por INEI. Así puede elegirse un distrito aunque no haya registros RENIPRESS coincidentes; ese resultado se informa como ausencia de registros en el corte y no como ausencia de atención. Se publican códigos y topónimos atribuidos a SERFOR / INEI, sin geometrías ni cifras de población. El servicio geográfico no declara una licencia explícita de redistribución. [Contrato PHA-027](contracts/PHA-027.json) · recibo pendiente de CI.
 En las capas de oferta y personal, el mapa enfoca el polígono de provincia o distrito cuando coincide exactamente el UBIGEO seleccionado con la geometría censal referencial 2024 de SERFOR/INEI. Si el código no coincide, el mapa avisa y no busca equivalencias por nombre. La geometría no es un límite legal. ENDES y MEF siguen mostrando indicadores en escala departamental. [Contrato PHA-014](contracts/PHA-014.json) · [recibo](docs/EXECUTION_RECEIPT_PHA-014.md).
 
 ## Capas publicadas
