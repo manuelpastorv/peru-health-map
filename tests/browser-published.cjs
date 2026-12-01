@@ -31,10 +31,23 @@ const assert=require("node:assert/strict");
    await page.waitForFunction(()=>document.getElementById("anemia-panel").hidden===false);
    await page.waitForFunction(()=>document.querySelectorAll("#map svg path").length>=25);
    assert.match(await page.locator("#anemia-metrics").innerText(),/28[.,]4%|34[.,]9%/);
+   await page.waitForFunction(()=>document.getElementById("investment-layer")&&!document.getElementById("investment-layer").disabled,{timeout:60000});
+   assert.match(await page.locator("#investment-layer-state").innerText(),/25 departamentos/);
+   await page.locator("#investment-layer").click();
+   await page.waitForFunction(()=>document.getElementById("investment-panel").hidden===false);
+   await page.waitForFunction(()=>document.querySelectorAll("#map svg path").length>=25);
+   assert.equal(await page.locator("#investment-rows tr").count(),25);
+   assert.match(await page.locator("#investment-note").innerText(),/7883 de 7888/);
+   assert.match(await page.locator("#map-note").innerText(),/MEF · función SALUD · 2026/);
+   await page.selectOption("#investment-indicator","devengado_sum");
+   assert.match(await page.locator("#investment-definition").innerText(),/Devengado 2026/);
+   const [investmentDownload]=await Promise.all([page.waitForEvent("download"),page.locator("#export").click()]);
+   assert.equal(investmentDownload.suggestedFilename(),"inversion-salud-mef-2026.csv");
+   await page.locator("#facilities-layer").click();
    assert.deepEqual(errors,[]);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
    await page.close();
   }
-  console.log("Published map smoke: maternal and anemia layers, live departmental geometry, time selector, CSV, desktop and mobile passed.");
+  console.log("Published map smoke: ENDES and MEF investment layers, live departmental geometry, time selector, CSV, desktop and mobile passed.");
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

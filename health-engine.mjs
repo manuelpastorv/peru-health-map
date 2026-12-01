@@ -153,3 +153,40 @@ export function endesCrossCsv(anemia, maternal, maternalIndicator, result) {
     "Descriptive survey comparison; not a policy threshold, causal effect, clinical outcome, or provincial/district estimate. Lima Metropolitana and Lima resto excluded from polygons."
   ].map(safeCell).join(","))].join("\r\n");
 }
+
+export function investmentReady(s) {
+  const covered = s?.coverage?.mapped_project_rows;
+  const units = s?.units;
+  return s?.schema_version === 1 && s.status === "validated" &&
+    Number.isInteger(s.period) && s.period >= 2000 &&
+    /^[a-f0-9]{64}$/.test(s.source_sha256 ?? "") &&
+    typeof s.source_url === "string" && s.source_url.startsWith("https://") &&
+    Array.isArray(units) && units.length === 25 &&
+    new Set(units.map(u => u.ubigeo)).size === 25 &&
+    units.every(u => /^[0-9]{2}$/.test(u.ubigeo) &&
+      typeof u.department === "string" && Number.isInteger(u.projects) && u.projects > 0 &&
+      u.pim_rows === u.projects && u.devengado_rows === u.projects &&
+      Number.isFinite(Number(u.pim_sum)) && Number(u.pim_sum) >= 0 &&
+      Number.isFinite(Number(u.devengado_sum)) && Number(u.devengado_sum) >= 0) &&
+    Number.isInteger(covered) && covered === units.reduce((sum, u) => sum + u.projects, 0) &&
+    s.coverage.health_project_rows >= covered &&
+    s.financial_fields?.pim === "PIM_ANIO_ACTUAL" &&
+    s.financial_fields?.devengado === "DEV_ANIO_ACTUAL" &&
+    Array.isArray(s.limitations) && s.limitations.length >= 4;
+}
+export function investmentValue(unit, indicator) {
+  if (!unit || !["projects", "pim_sum", "devengado_sum"].includes(indicator)) return null;
+  const value = indicator === "projects" ? unit.projects : Number(unit[indicator]);
+  return Number.isFinite(value) && value >= 0 ? value : null;
+}
+export function investmentCsv(snapshot) {
+  if (!investmentReady(snapshot)) throw Error("MEF: instantánea territorial no validada");
+  const columns = ["ubigeo", "department", "period", "project_count", "pim_s", "devengado_s", "pim_source_field", "devengado_source_field", "source_last_modified", "retrieved_at", "source_url", "source_sha256", "license", "geography_rule", "indicator_rule", "dictionary_available", "limitations"];
+  return [columns.join(","), ...snapshot.units.map(unit => [
+    unit.ubigeo, unit.department, snapshot.period, unit.projects, unit.pim_sum, unit.devengado_sum,
+    snapshot.financial_fields.pim, snapshot.financial_fields.devengado, snapshot.source_last_modified,
+    snapshot.retrieved_at, snapshot.source_url, snapshot.source_sha256, snapshot.license,
+    snapshot.geography_rule, snapshot.indicator_rule, snapshot.dictionary_availability.available,
+    snapshot.limitations.join(" ")
+  ].map(safeCell).join(","))].join("\r\n");
+}

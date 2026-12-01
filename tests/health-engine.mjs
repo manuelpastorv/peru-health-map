@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {registryReady,filterRecords,breakdown,stats,validPoint,csv,compareScenario,personnelReady,professionList,professionValue,endesAnemiaReady,endesAnemiaValue,endesAnemiaCsv,maternalReady,maternalValue,maternalCsv,endesCrossJoin,endesCrossCsv} from "../health-engine.mjs";
+import {registryReady,filterRecords,breakdown,stats,validPoint,csv,compareScenario,personnelReady,professionList,professionValue,endesAnemiaReady,endesAnemiaValue,endesAnemiaCsv,maternalReady,maternalValue,maternalCsv,endesCrossJoin,endesCrossCsv,investmentReady,investmentValue,investmentCsv} from "../health-engine.mjs";
 const input={target:"1000",baseline:"400",a_slots:"1000",a_util:"70",a_cost:"10000",b_slots:"300",b_util:"50",b_cost:"2000"};
 test("scenario clamps to unmet population and preserves sensitivity",()=>{const x=compareScenario(input);assert.equal(x.gap,600);assert.equal(x.a.additional,600);assert.equal(x.a.coverage,100);assert.equal(x.b.additional,150);assert.equal(x.b.low,120);assert.equal(x.b.high,180);});
 test("missing, invalid, or impossible assumptions are rejected",()=>{for(const v of [{target:""},{baseline:"1001"},{a_util:"101"},{a_slots:"2.5"},{b_cost:"-1"}])assert.throws(()=>compareScenario({...input,...v}));});
@@ -80,4 +80,28 @@ test("cross-ENDES joins exact departments, excludes national and split Lima, and
  assert.equal(csvText.split(/\r\n/).length,25);
  assert.match(csvText,/Departmental medians/);
  assert.match(csvText,/Lima Metropolitana and Lima resto excluded/);
+});
+
+test("MEF health investment snapshot validates UBIGEO aggregates and exports its limits",()=>{
+ const d=JSON.parse(readFileSync("data/inversion_salud_mef.json","utf8"));
+ assert.equal(investmentReady(d),true);
+ assert.equal(d.period,2026);
+ assert.equal(d.units.length,25);
+ assert.equal(d.coverage.health_project_rows,7888);
+ assert.equal(d.coverage.mapped_project_rows,7883);
+ assert.equal(d.coverage.unmapped_project_rows,5);
+ const huancavelica=d.units.find(u=>u.ubigeo==="09");
+ assert.equal(huancavelica.department,"HUANCAVELICA");
+ assert.equal(huancavelica.projects,299);
+ assert.equal(investmentValue(huancavelica,"pim_sum"),131848314);
+ assert.equal(investmentValue(huancavelica,"devengado_sum"),85658938.39);
+ assert.equal(investmentValue(huancavelica,"other"),null);
+ const csvText=investmentCsv(d);
+ assert.equal(csvText.split(/\r\n/).length,26);
+ assert.match(csvText,/PIM_ANIO_ACTUAL/);
+ assert.match(csvText,/dictionary_available/);
+ assert.match(csvText,/2026/);
+ assert.match(csvText,/ENDES measures 2025/);
+ assert.equal(investmentReady({...d,units:d.units.slice(1)}),false);
+ assert.equal(investmentReady({...d,source_sha256:"bad"}),false);
 });
