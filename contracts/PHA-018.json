@@ -45,6 +45,9 @@
     "bytes": 34650235,
     "sha256": "d3c9220633b8e0b712f6f490ac2e7b58b0ee15fdb530c15bf81a63a75b3a867b",
     "retrieved_at_utc": "2026-12-01T08:19:03.764Z",
-    "artifact_name": "pha018-endes-source"
+    "artifact_name": "pha018-endes-source",
+    "artifact_id": 15465423194,
+    "artifact_sha256": "4c8db5cae0d2e435e67a89da105fafbabedf1b7918c424cd42d441914955dae4",
+    "artifact_expires_at": "2026-12-31T08:19:04Z"
   }
 }
