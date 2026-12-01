@@ -50,20 +50,28 @@ def main():
     from pypdf import PdfReader
     workbook = load_workbook(xlsx, data_only=True)
     sheet = workbook["Cuadro 6.4"]
-    headers = [sheet.cell(2, col).value for col in range(1, sheet.max_column + 1)]
-    years = {}
-    for col, value in enumerate(headers, start=1):
-        match = re.search(r"20[0-9]{2}", str(value or "").strip())
-        if match and int(match.group(1)) in range(2007, 2023):
-            years[int(match.group(1))] = col
     target_years = list(range(2012, 2023))
+    header_row = None
+    years = {}
+    for row_no in range(1, sheet.max_row + 1):
+        candidate = {}
+        for col in range(1, sheet.max_column + 1):
+            value = sheet.cell(row_no, col).value
+            match = re.search(r"20[0-9]{2}", str(value or "").strip())
+            if match and int(match.group(1)) in range(2007, 2023):
+                candidate[int(match.group(1))] = col
+        if set(target_years).issubset(candidate):
+            header_row, years = row_no, candidate
+            break
+    if header_row is None:
+        raise RuntimeError("Could not identify a row containing all target year headers")
     if not set(target_years).issubset(years):
         raise RuntimeError("Workbook header row 2 is missing one or more target years")
 
     records, seen = {}, {}
     total = None
     source_note = []
-    for row_no in range(3, sheet.max_row + 1):
+    for row_no in range(header_row + 1, sheet.max_row + 1):
         label = sheet.cell(row_no, 1).value
         if label is None:
             continue
@@ -168,7 +176,7 @@ def main():
         },
         "workbook": {
             "sheet": sheet.title,
-            "header_row": 2,
+            "header_row": header_row,
             "years_available": sorted(years),
             "target_years": target_years,
             "territory_count": len(records),
