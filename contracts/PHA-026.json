@@ -12,7 +12,8 @@
   "attempt_budget": {
     "max_attempts": 1,
     "counting_rule": "One Chromium run to inspect this exact REUNIS report page and one explicit, labeled summarized-data export if offered. Do not revisit the exact route after this run.",
-    "completed_source_runs": 0
+    "completed_source_runs": 1,
+    "run_id": 46621751270
   },
   "acceptance": [
     "Capture response status, page title, visible report text, frame hosts, visible controls, links and any table dimensions/column labels.",
@@ -28,11 +29,25 @@
     "COVID/non-COVID units cannot be aggregated without validated definitions.",
     "Do not infer travel access or patient outcomes from bed counts."
   ],
-  "status": "pending-bounded-report-audit",
+  "status": "blocked-cloudflare-403-attempt-budget-exhausted",
   "implementation": {
     "probe": "scripts/audit_reunis_bed_report.cjs",
     "workflow_guard": "Only exact branch and commit message PHA026_single_reunis_bed_report_audit trigger source inspection.",
     "layer_enabled": false,
-    "no_repeat_rule": "One route execution; any later attempt requires a new materially distinct source/route and contract."
+    "no_repeat_rule": "Do not revisit this exact REUNIS beds URL under PHA-026; the one source run is exhausted."
+  },
+  "source_audit": {
+    "status": "blocked-before-report-render",
+    "run_id": 46621751270,
+    "artifact_id": 15472318777,
+    "artifact_sha256": "a7088de500d807ce2c519eb06cfbb1263c16df3319cce0a2419249a24a7c10d5",
+    "page_http_status": 403,
+    "page_title": "Access denied | www.minsa.gob.pe used Cloudflare to restrict access",
+    "final_url": "https://www.minsa.gob.pe/reunis/",
+    "bed_or_availability_terms_visible": false,
+    "data_file_downloaded": false,
+    "export_action_attempted": false,
+    "raw_rows_retained": false,
+    "finding": "The direct REUNIS beds report route was redirected to a Cloudflare denial before the report rendered. No bed data, controls, table or export was accessible. The single route attempt is exhausted; do not repeat."
   }
 }
