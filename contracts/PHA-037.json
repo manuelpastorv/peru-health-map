@@ -1,0 +1,28 @@
+{
+  "id": "PHA-037",
+  "runtime": "Agent Runtime Spec 1.3",
+  "parent_contract": "PHA-036",
+  "objective": "Allow journalists and citizens to download a map-first visual with its source, producer legend, license and limits, without fabricating an aggregated value.",
+  "interaction": {
+    "button": "Descargar mapa con fuentes",
+    "artifact": "HTML imprimible con MAP WMS GetMap image, official GetLegendGraphic, mode, current territory focus, capture date, WMS layer and bbox, source citation and caveats",
+    "print": "Artifact includes browser print/Save as PDF control",
+    "network": "Requires internet to display the official MAP WMS image/legend; file includes links and attribution"
+  },
+  "acceptance": [
+    "The export uses the exact currently selected Explorer WMS mode and current map extent.",
+    "The output includes producer legend, MAP product page, open-access policy CC BY 3.0, Weiss et al. 2020 DOI, model year/resolution, UBIGEO territory label and no-data/current-access caveats.",
+    "The exported HTML is safe for escaped territory text and opens without scripts or external dependencies except the official WMS imagery.",
+    "Do not label any map value as a district statistic, population average or observed travel time.",
+    "Print stylesheet supports saving a readable landscape PDF."
+  ],
+  "implementation": {
+    "files": [
+      "index.html",
+      "portal.mjs",
+      "tests/browser-health.cjs"
+    ],
+    "workflow": "GitHub Actions desktop/mobile browser acceptance"
+  },
+  "status": "implemented-pending-acceptance"
+}

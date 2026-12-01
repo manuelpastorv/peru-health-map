@@ -21,7 +21,7 @@
     "display": "Official WMS raster and legend",
     "territory": "Apply selected department/province/district boundary by exact UBIGEO; no territorial aggregation",
     "temporal": "No historical slider; single model product with establishment locations collected in 2019",
-    "exports": "CSV and SVG map export disabled for this raster; image export remains pending"
+    "exports": "Downloadable HTML map sheet with producer WMS image and legend, source citation, CC BY 3.0 attribution and limits; requires internet to load remote imagery."
   },
   "limits": [
     "Modelled time in minutes to nearest geolocated hospital/clinic; not observed trips or door-to-door current travel time.",
@@ -36,7 +36,8 @@
     "Sources, license, nominal year, resolution and modeled-data caveat are visible with the map.",
     "Selecting territory draws exact boundary when the geo service returns it; no name-based substitution or inferred numeric summary.",
     "WMS errors produce a visible failure message and don't claim values or readiness.",
-    "Raster export must remain disabled until a source-attributed image export path is implemented."
+    "Raster export must remain disabled until a source-attributed image export path is implemented.",
+    "PHA-037: a printable HTML map export includes the exact selected mode, map extent, source, license, legend and caveats."
   ],
   "implementation": {
     "files": [
@@ -47,5 +48,5 @@
     ],
     "workflow": "GitHub Actions browser acceptance and Pages publication"
   },
-  "status": "implemented-pending-publication-acceptance"
+  "status": "functional-published-pending-browser-acceptance"
 }
