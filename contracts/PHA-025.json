@@ -1,0 +1,55 @@
+{
+  "id": "PHA-025",
+  "runtime": "Agent Runtime Spec 1.3",
+  "parent_contract": "PHA-010",
+  "objective": "Determine whether the distinct official REUNIS report “EESS con disponibilidad >80%” exposes a reproducible summarized export that can support an honest medicines-availability view.",
+  "materially_distinct_from": "PHA-019 establishment availability export audit, PHA-024 jurisdictional availability report, and PHA-023 DIGEMID monthly 12-month report.",
+  "source": {
+    "publisher": "MINSA / REUNIS / SISMED",
+    "menu": "https://www.minsa.gob.pe/Reunis/?niv=5&op=3",
+    "report": "https://app.powerbi.com/view?r=eyJrIjoiYjZkMzFkN2ItZWNlOC00MGNkLTgyMDYtMDhiOTNlODdhMzczIiwidCI6Ijc5MDVjMWZjLTkzM2MtNDUyYS04YjgzLWIyZTU2NDU1ZDE2YSIsImMiOjR9",
+    "report_label": "EESS con disponibilidad >80%",
+    "publisher_context": "The thresholded report is a selected subset; it is not evidence that omitted facilities have low or zero availability."
+  },
+  "attempt_budget": {
+    "max_attempts": 1,
+    "counting_rule": "One Chromium run against this exact Power BI report. Inspect visible content and attempt one explicitly summarized-data export only. Do not repeat this report URL.",
+    "completed_source_runs": 1,
+    "run_id": 46619400241
+  },
+  "acceptance": [
+    "Record HTTP status, title, rendered frame metadata, facility/availability/threshold terms and visible export controls.",
+    "If a summarized file is offered, record bytes/hash and inspect fields, period, geography, denominators and threshold semantics; do not retain raw rows in artifacts.",
+    "Never infer low availability for facilities omitted from a >80% selected report.",
+    "Keep the medicines layer disabled unless the data cover the full reporting universe and provide a reproducible denominator, period, geography and completeness."
+  ],
+  "limits": [
+    "A thresholded >80% report may show only qualifying facilities; missing facilities are unknown, not below threshold.",
+    "A public Power BI report is not automatically a stable API or a complete census.",
+    "EESS identifiers and jurisdiction geography must map unambiguously to UBIGEO.",
+    "The report is not a patient-level guarantee of medicine access."
+  ],
+  "status": "blocked-no-export-and-no-complete-geographic-data-attempt-budget-exhausted",
+  "implementation": {
+    "probe": "scripts/audit_reunis_eess_over80_export.cjs",
+    "workflow_guard": "Only exact branch and commit message PHA025_single_eess_over80_audit trigger the source probe.",
+    "layer_enabled": false,
+    "no_repeat_rule": "One run; any later attempt requires materially new source access and a separate contract."
+  },
+  "source_audit": {
+    "status": "report-loads-with-partial-national-kpi-but-no-export",
+    "run_id": 46619400241,
+    "artifact_id": 15471178706,
+    "artifact_sha256": "0d02c7eaf1000c371addbfabd90328b993c53b5f1b1d6b4d16c3c62a161246b8",
+    "report_http_status": 200,
+    "report_title": "Microsoft Power BI",
+    "frame_host": "app.powerbi.com",
+    "visible_availability_jurisdiction_facility_and_threshold_terms": true,
+    "visible_export_terms": false,
+    "export_menu_opened": false,
+    "data_file_downloaded": false,
+    "raw_rows_retained": false,
+    "visible_kpi_snippet": "Durante el periodo Oct-26, a nivel PAÍS, el 79,67% (6.925 EE.SS.) tienen una disponibili…",
+    "finding": "The distinct report loads and exposes an incomplete country-level accessibility-availability card snippet for October 2026, but no summarized export or complete territorial table. The 79.67% and 6,925 facilities cannot safely be mapped or interpreted as a full denominator from the truncated accessible label. Because this is a >80% selected report, omitted establishments cannot be classified as having low availability. One source run is exhausted."
+  }
+}
