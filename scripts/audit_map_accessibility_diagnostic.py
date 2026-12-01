@@ -6,6 +6,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 BASE = "https://data.malariaatlas.org/geoserver/Accessibility/ows"
+CSW_BASE = "https://data.malariaatlas.org/geoserver/ows"
 MAX_METADATA_BYTES = 10 * 1024 * 1024
 MAX_TILE_BYTES = 5 * 1024 * 1024
 TIMEOUT = 90
@@ -31,11 +32,11 @@ def is_exception(payload):
             return node_text(node)[:2000] or "OGC exception document"
     return None
 
-def make_url(params):
-    return BASE + "?" + urllib.parse.urlencode(params)
+def make_url(params, base=BASE):
+    return base + "?" + urllib.parse.urlencode(params)
 
-def bounded_get(params, cap):
-    url=make_url(params); last_error=None
+def bounded_get(params, cap, base=BASE):
+    url=make_url(params,base); last_error=None
     for attempt in range(1,MAX_ATTEMPTS+1):
         req=urllib.request.Request(url,headers={"User-Agent":"PeruHealthMap-PHA-030/1.0"})
         try:
@@ -64,7 +65,7 @@ def summarize_csw(root, csw_id, coverage_id):
         if any(k.casefold() in {"href","url"} for k in attrs) or name.casefold() in {"linkage","onlineresource","url","anchor"}:
             refs.append({"element":name,"attributes":attrs,"text":value[:1000]})
     return {"root_local_name":local_name(root.tag),"root_namespace":root.tag[1:].split("}",1)[0] if root.tag.startswith("{") else "",
-      "requested_resource_id":csw_id,"exact_wcs_coverage_id_literal_present":coverage_id in joined,
+      "requested_resource_id":csw_id,"record_present":any(local_name(n.tag).casefold() in {"md_metadata","record","dataset","briefrecord"} for n in root.iter()),"exact_wcs_coverage_id_literal_present":coverage_id in joined,
       "text_fields":fields,"metadata_references":refs[:200],"record_text_excerpt":joined[:10000]}
 
 def quantile(values,fraction):
@@ -105,7 +106,7 @@ def main():
     OUT.mkdir(parents=True,exist_ok=True); reports=[]
     for item in CANDIDATES:
       mode=item["mode"]
-      csw=bounded_get([("service","CSW"),("version","2.0.1"),("request","GetRecordById"),("id",item["csw_id"]),("elementSetName","full")],MAX_METADATA_BYTES)
+      csw=bounded_get([("service","CSW"),("version","2.0.1"),("request","GetRecordById"),("id",item["csw_id"]),("elementSetName","full")],MAX_METADATA_BYTES,CSW_BASE)
       cr={k:csw[k] for k in ("url","attempts","http_status","content_type","bytes","sha256","error")}
       if csw["body"]:
         path=OUT/f"pha030_csw_{mode}.xml"; path.write_bytes(csw["body"]); cr["raw_xml_artifact"]=str(path)
