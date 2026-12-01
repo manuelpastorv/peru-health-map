@@ -33,3 +33,38 @@ export function professionValue(row, profession="") {
   if (profession) return Number.isSafeInteger(counts[profession]) ? counts[profession] : 0;
   return Object.values(counts).reduce((sum,n) => sum + (Number.isSafeInteger(n) && n > 0 ? n : 0),0);
 }
+
+export function endesAnemiaReady(s) {
+  return s?.schema_version === 1 &&
+    s.status === "validated" &&
+    s.geographic_level === "department" &&
+    Array.isArray(s.years) && s.years.join(",") === "2021,2022,2023,2024,2025" &&
+    Array.isArray(s.units) && s.units.length === 27 &&
+    new Set(s.units.map(r => r.ubigeo)).size === s.units.length &&
+    s.units.every(r => typeof r.ubigeo === "string" && /^[0-9]{2}(M|R)?$/.test(r.ubigeo) &&
+      typeof r.name === "string" && Array.isArray(r.years) && r.years.length === 5 &&
+      r.years.every(v => Number.isFinite(v) && v >= 0 && v <= 100) &&
+      Number.isFinite(r.ci95_lower) && Number.isFinite(r.ci95_upper) &&
+      r.ci95_lower >= 0 && r.ci95_upper <= 100 && r.ci95_lower <= r.ci95_upper &&
+      Number.isFinite(r.cv) && r.cv >= 0 && Number.isSafeInteger(r.n_unweighted) && r.n_unweighted > 0);
+}
+export function endesAnemiaValue(snapshot, ubigeo, year) {
+  if (!endesAnemiaReady(snapshot) || !snapshot.years.includes(Number(year))) return null;
+  const row = snapshot.units.find(r => r.ubigeo === String(ubigeo));
+  if (!row) return null;
+  const index = snapshot.years.indexOf(Number(year));
+  return { ...row, year: Number(year), value: row.years[index],
+    ci95_lower: Number(year) === 2025 ? row.ci95_lower : null,
+    ci95_upper: Number(year) === 2025 ? row.ci95_upper : null,
+    cv: Number(year) === 2025 ? row.cv : null,
+    n_unweighted: Number(year) === 2025 ? row.n_unweighted : null };
+}
+export function endesAnemiaCsv(snapshot, year, ubigeos = null) {
+  if (!endesAnemiaReady(snapshot) || !snapshot.years.includes(Number(year))) throw Error("ENDES anemia: año inválido");
+  const columns = ["ubigeo","territory","indicator","method","year","estimate_percent","ci95_lower","ci95_upper","cv_percent","n_unweighted","source","license","geographic_level"];
+  const units = ubigeos ? snapshot.units.filter(r => ubigeos.includes(r.ubigeo)) : snapshot.units;
+  return [columns.join(","), ...units.map(r => {
+    const v = endesAnemiaValue(snapshot, r.ubigeo, year);
+    return [r.ubigeo,r.name,snapshot.indicator,snapshot.method,year,v.value,v.ci95_lower??"",v.ci95_upper??"",v.cv??"",v.n_unweighted??"",snapshot.source_url,snapshot.license,snapshot.geographic_level].map(safeCell).join(",");
+  })].join("\r\n");
+}

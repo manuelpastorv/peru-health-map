@@ -30,8 +30,9 @@ jobs:
                curl --fail --silent --show-error --max-time 15 "$base/portal.mjs?verify=$GITHUB_SHA" -o /tmp/live-portal.mjs && cmp -s portal.mjs /tmp/live-portal.mjs &&
                curl --fail --silent --show-error --max-time 15 "$base/health-engine.mjs?verify=$GITHUB_SHA" -o /tmp/live-engine.mjs && cmp -s health-engine.mjs /tmp/live-engine.mjs &&
                curl --fail --silent --show-error --max-time 15 "$base/data/registry.json?verify=$GITHUB_SHA" -o /tmp/live-registry.json && cmp -s data/registry.json /tmp/live-registry.json &&
-               curl --fail --silent --show-error --max-time 15 "$base/data/personnel.json.gz?verify=$GITHUB_SHA" -o /tmp/live-personnel.json.gz && cmp -s data/personnel.json.gz /tmp/live-personnel.json.gz; then
-              echo "Verified exact public portal, engine, registry and personnel snapshot for $GITHUB_SHA"
+               curl --fail --silent --show-error --max-time 15 "$base/data/personnel.json.gz?verify=$GITHUB_SHA" -o /tmp/live-personnel.json.gz && cmp -s data/personnel.json.gz /tmp/live-personnel.json.gz &&
+               curl --fail --silent --show-error --max-time 15 "$base/data/anemia_endes.json?verify=$GITHUB_SHA" -o /tmp/live-anemia.json && cmp -s data/anemia_endes.json /tmp/live-anemia.json; then
+              echo "Verified exact public portal, engine, registry, personnel and ENDES snapshots for $GITHUB_SHA"
               exit 0
             fi
             sleep 10

@@ -2,7 +2,7 @@ const {chromium}=require("playwright");
 const assert=require("node:assert/strict");
 const {spawn}=require("node:child_process");
 const fs=require("node:fs");
-async function localMapAssets(page){await page.route("https://unpkg.com/**",r=>{const u=new URL(r.request().url()),p=u.pathname.replace(/^\/leaflet@1\.9\.4/,"/leaflet").replace(/^\/leaflet\.markercluster@1\.5\.3/,"/leaflet.markercluster");return r.fulfill({path:"node_modules"+p});});await page.route("https://*.tile.openstreetmap.org/**",r=>r.fulfill({status:204}));}
+async function localMapAssets(page){await page.route("https://unpkg.com/**",r=>{const u=new URL(r.request().url()),p=u.pathname.replace(/^\/leaflet@1\.9\.4/,"/leaflet").replace(/^\/leaflet\.markercluster@1\.5\.3/,"/leaflet.markercluster");return r.fulfill({path:"node_modules"+p});});await page.route("https://*.tile.openstreetmap.org/**",r=>r.fulfill({status:204}));const names=["AMAZONAS","ANCASH","APURIMAC","AREQUIPA","AYACUCHO","CAJAMARCA","CALLAO","CUSCO","HUANCAVELICA","HUANUCO","ICA","JUNIN","LA LIBERTAD","LAMBAYEQUE","LIMA","LORETO","MADRE DE DIOS","MOQUEGUA","PASCO","PIURA","PUNO","SAN MARTIN","TACNA","TUMBES","UCAYALI"];const features=names.map((name,i)=>{const x=-80+(i%5)*2.2,y=-2-Math.floor(i/5)*2;return {type:"Feature",properties:{IDDPTO:String(i+1).padStart(2,"0"),NOMBDEP:name},geometry:{type:"Polygon",coordinates:[[[x,y],[x+1,y],[x+1,y+1],[x,y+1],[x,y]]]}};});await page.route("https://geo.serfor.gob.pe/**",r=>r.fulfill({json:{type:"FeatureCollection",features}}));}
 (async()=>{
  const server=spawn("python3",["-m","http.server","8765","--bind","127.0.0.1"],{stdio:"ignore"});
  let browser;
@@ -24,14 +24,14 @@ async function localMapAssets(page){await page.route("https://unpkg.com/**",r=>{
    await page.locator("nav a[href='#atlas']").click();
    await page.waitForFunction(()=>document.getElementById("atlas-status").textContent.includes("no disponible"));await page.locator("#atlas-fallback").waitFor();assert.match(await page.locator("#atlas-status").innerText(),/no disponible/);
    assert.equal(await page.locator("#atlas-content").isVisible(),true);assert.equal(await page.locator("#export").isVisible(),false);assert.equal(await page.locator("#map").isVisible(),true);
-   assert.equal(await page.locator(".layer-option").count(),10);assert.equal(await page.locator(".layer-option:disabled").count(),8);await page.locator("#open-scenario").click();assert.equal(await page.locator("#laboratorio").isVisible(),true);
+   assert.equal(await page.locator(".layer-option").count(),10);await page.waitForFunction(()=>!document.getElementById("anemia-layer").disabled);assert.equal(await page.locator(".layer-option:disabled").count(),7);await page.locator("#anemia-layer").click();await page.waitForFunction(()=>document.getElementById("anemia-panel").hidden===false);assert.match(await page.locator("#anemia-layer-state").innerText(),/ENDES 2021–2025/);assert.match(await page.locator("#anemia-metrics").innerText(),/34[.,]9%/);await page.selectOption("#anemia-year-main","2021");assert.match(await page.locator("#anemia-metrics").innerText(),/28[.,]4%/);assert.match(await page.locator("#map-note").innerText(),/ENDES · 2021/);const [endDownload]=await Promise.all([page.waitForEvent("download"),page.locator("#export").click()]);assert.match(endDownload.suggestedFilename(),/endes-anemia-2021[.]csv/);await page.locator("#facilities-layer").click();await page.locator("#open-scenario").click();assert.equal(await page.locator("#laboratorio").isVisible(),true);
    const values={target:"1000",baseline:"400",a_slots:"1000",a_util:"70",a_cost:"10000",b_slots:"300",b_util:"50",b_cost:"2000"};
    for(const [name,value] of Object.entries(values))await page.locator('input[name="'+name+'"]').fill(value);
    await page.locator("#scenario-form button[type=submit]").click();await page.locator("#scenario-result").waitFor();
    assert.match(await page.locator("#scenario-metrics").innerText(),/600/);
    const [download]=await Promise.all([page.waitForEvent("download"),page.locator("#scenario-export").click()]);assert.equal(download.suggestedFilename(),"escenario-materno-infantil.json");
    await page.locator("#clear-scenario").click();assert.equal(await page.locator("#scenario-result").isVisible(),false);await page.locator("#close-scenario").click();assert.equal(await page.locator("#map").isVisible(),true);
-   await page.locator("nav a[href='#fuentes']").click();assert.equal(await page.locator("#source-list article").count(),6);
+   await page.locator("nav a[href='#fuentes']").click();assert.equal(await page.locator("#source-list article").count(),8);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
    assert.deepEqual(errors,[]);
    await page.close();
@@ -45,7 +45,7 @@ async function localMapAssets(page){await page.route("https://unpkg.com/**",r=>{
    const page=await browser.newPage({viewport:{width:390,height:844}});await localMapAssets(page);
    const errors=[];page.on("pageerror",e=>errors.push(e.message));
    await page.goto("http://127.0.0.1:8765/#atlas",{waitUntil:"domcontentloaded"});
-   await page.waitForFunction(()=>{const b=document.getElementById("personnel-layer");return b&&!b.disabled;},{timeout:30000});
+   await page.waitForFunction(()=>{const b=document.getElementById("personnel-layer");return b&&!b.disabled;},{timeout:30000});await page.waitForFunction(()=>!document.getElementById("anemia-layer").disabled);
    assert.match(await page.locator("#personnel-layer-state").innerText(),/HISMINSA/);
    await page.locator("#personnel-layer").click();
    await page.waitForFunction(()=>document.getElementById("map-note").textContent.includes("puntos para"));
