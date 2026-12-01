@@ -49,3 +49,10 @@ Las coordenadas ausentes o fuera de rango permanecen como null; en el corte revi
 ## PHA-012: auditoría de accesibilidad geográfica
 
 Se revisó el manual rural de ENAPRES 2024 y su catálogo documental. En el documento consultado no se identificó una variable de tiempo hasta el establecimiento de salud más cercano que permita construir un mapa nacional de minutos. El catálogo ENAPRES 2025 confirma disponibilidad de una encuesta y sus archivos, pero no acredita que contenga esa variable ni su dominio estadístico. La red vial nacional MTC 2022–2026-I aporta geometría y atributos viales; no basta para estimar viajes a IPRESS sin red local apta, puntos de origen poblacional, destinos y parámetros explícitos de modo y velocidad. La capa queda apagada. No se calculará tiempo desde distancia euclidiana ni se trasladarán promedios departamentales a distritos.
+
+
+## PHA-014: mapa de selección provincial y distrital
+
+El servicio SERFOR/INEI expone tres capas separadas: departamento (0), provincia (1) y distrito (2), con códigos `IDPROV` / `IDDIST`. Al elegir provincia o distrito en las capas de oferta y personal, Peru Health Map deriva el UBIGEO de seis dígitos de los registros seleccionados, consulta solo el polígono solicitado y acepta exclusivamente los polígonos cuyo código coincide exactamente. Si el código no está presente o no coincide, el producto informa que el límite no está disponible y no intenta asociar por nombre. El mapa muestra el borde con relleno transparente y la nota “geometría censal referencial 2024”; los límites no son legales. Los indicadores ENDES/MEF permanecen a escala departamental.
+
+Fuente: [SERFOR/INEI — Límites censales referenciales 2024](https://geo.serfor.gob.pe/geoservicios/rest/services/Visor/Limites_Politicos_Administrativos/MapServer).
