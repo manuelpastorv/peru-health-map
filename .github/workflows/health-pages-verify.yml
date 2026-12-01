@@ -16,10 +16,10 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
-      - name: Confirm exact deployed portal and JavaScript
+      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n      - name: Confirm exact deployed portal and JavaScript
         shell: bash
         run: |
           set -eu
@@ -40,3 +40,9 @@ jobs:
           done
           echo "::error::Public GitHub Pages did not return matching files"
           exit 1
+      - name: Install browser for live smoke test
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.52.0
+          npx playwright install --with-deps chromium
+      - name: Exercise published map against real public services
+        run: node tests/browser-published.cjs
