@@ -53,7 +53,7 @@ def main():
     headers = [sheet.cell(2, col).value for col in range(1, sheet.max_column + 1)]
     years = {}
     for col, value in enumerate(headers, start=1):
-        match = re.search(r"(?<!\\d)(20\\d{2})(?!\\d)", str(value or "").strip())
+        match = re.search(r"20[0-9]{2}", str(value or "").strip())
         if match and int(match.group(1)) in range(2007, 2023):
             years[int(match.group(1))] = col
     target_years = list(range(2012, 2023))
