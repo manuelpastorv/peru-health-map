@@ -70,6 +70,7 @@ test("ENDES chronic malnutrition validates official district domains and precisi
  assert.match(csv,/15\.9/);
  assert.equal(endesNutritionReady({...d,units:d.units.slice(1)}),false);
  assert.equal(endesNutritionReady({...d,units:d.units.map((u,i)=>i?u:{...u,referential_years:[2030]})}),false);
+ assert.equal(endesNutritionReady({...d,source_pdf_sha256:"bad"}),false);
 });
 
 test("ENDES maternal indicators validate 27 domains and return only published 2025 precision",()=>{
