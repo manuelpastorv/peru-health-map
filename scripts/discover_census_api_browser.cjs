@@ -37,12 +37,12 @@ const cleanUrl = (raw) => {
     const initial = await page.evaluate(() => ({
       title: document.title,
       base: document.querySelector('base')?.getAttribute('href') || null,
-      text: (document.body?.innerText || '').replace(/\\s+/g, ' ').slice(0, 1800),
+      text: (document.body?.innerText || '').replace(/\s+/g, ' ').slice(0, 1800),
       selects: [...document.querySelectorAll('select')].slice(0, 20).map((el, i) => ({
         index: i, label: (el.labels?.[0]?.innerText || el.getAttribute('aria-label') || el.name || el.id || '').slice(0, 160),
         options: [...el.options].slice(0, 80).map(o => ({ text: o.text.trim().slice(0, 120), value_present: Boolean(o.value), disabled: o.disabled }))
       })),
-      buttons: [...document.querySelectorAll('button,[role=button]')].slice(0, 60).map(el => (el.innerText || el.getAttribute('aria-label') || '').trim().replace(/\\s+/g, ' ').slice(0, 140)).filter(Boolean)
+      buttons: [...document.querySelectorAll('button,[role=button]')].slice(0, 60).map(el => (el.innerText || el.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ').slice(0, 140)).filter(Boolean)
     }));
     // Select the first real option in at most four native selectors to trigger
     // only the portal's own metadata requests, then record any resulting routes.
