@@ -1,0 +1,83 @@
+{
+  "id": "PHA-030",
+  "runtime": "Agent Runtime Spec 1.3",
+  "parent_contract": "PHA-029",
+  "objective": "Inspect MAP CSW records for both official healthcare travel-time downloads and validate one bounded diagnostic WCS tile per exact discovered mode, retaining no raster values or bytes.",
+  "question_real": "Do the walking-only and motorized WCS coverages match the official MAP products, have interpretable raster values, and carry traceable source and reuse information?",
+  "sources": [
+    {
+      "publisher": "Malaria Atlas Project",
+      "title": "Accessibility to Healthcare",
+      "url": "https://malariaatlas.org/project-resources/accessibility-to-healthcare/",
+      "finding": "Official page lists walking-only and motorized travel-time products, 2020 publication label, 1 km resolution, and download links; it does not establish WCS CoverageId mapping or reuse terms."
+    },
+    {
+      "publisher": "Google Earth Engine Data Catalog / MAP",
+      "title": "Accessibility to Healthcare 2019 (Walking Only)",
+      "url": "https://developers.google.com/earth-engine/datasets/catalog/projects_malariaatlasproject_assets_accessibility_accessibility_to_healthcare_2019_walking_only",
+      "finding": "The exact EE asset is modeled travel time in minutes to the nearest hospital/clinic, nominal 2019, 927.67 m, CC BY 4.0. Do not assume WCS equivalence."
+    },
+    {
+      "publisher": "Malaria Atlas Project WCS",
+      "url": "https://data.malariaatlas.org/geoserver/Accessibility/ows",
+      "protocol": "WCS 2.0.1",
+      "known_capabilities_sha256": "f52e9c66424eb1d971af1145ffaeaaa02f0a8b74ba3ad9a2b35541fc2734aaa9",
+      "walking_coverage_id": "Accessibility__202001_Global_Walking_Only_Travel_Time_To_Healthcare",
+      "motorized_coverage_id": "Accessibility__202001_Global_Motorized_Travel_Time_to_Healthcare",
+      "finding": "PHA-029 found both exact coverages and GeoTIFF support. DescribeCoverage reports EPSG:4326, axes Lat Long, a 1/120-degree grid, no titles/time/license/units, and a generic GRAY_INDEX with W.m-2.Sr-1, conflicting with travel-time semantics."
+    }
+  ],
+  "csw_resources": [
+    {
+      "id": "Explorer:2020_walking_only_travel_time_to_healthcare",
+      "mode": "walking_only"
+    },
+    {
+      "id": "Explorer:2020_motorized_travel_time_to_healthcare",
+      "mode": "motorized"
+    }
+  ],
+  "bounded_probe": {
+    "requests": [
+      "CSW 2.0.1 GetRecordById for each exact ResourceId linked from the MAP page.",
+      "WCS 2.0.1 GetCoverage for one 1x1-degree diagnostic tile per exact CoverageId, subsets Lat(-13,-12) and Long(-76,-75), image/tiff;application=geotiff."
+    ],
+    "max_attempts_per_request": 2,
+    "timeout_seconds_per_request": 90,
+    "metadata_response_cap_bytes": 10485760,
+    "tile_response_cap_bytes": 5242880,
+    "artifact_policy": "Retain CSW XML, JSON metadata, requests, response hashes and aggregate raster diagnostics only. Process TIFF bytes in memory; never write/upload raster bytes or cell arrays."
+  },
+  "acceptance": [
+    "Preserve each CSW XML with HTTP status/content type/bytes/SHA-256 and extract identifiers, title, abstract, dates, links, distribution, license constraints and units when present.",
+    "Report whether the literal WCS CoverageId appears in its CSW record; similar titles, release tokens or matching grids do not prove identity.",
+    "Use only PHA-029 axes Lat then Long, EPSG:4326 and exact discovered IDs.",
+    "Detect OGC exception XML even under HTTP 200; verify TIFF signature and open each response in memory with rasterio.",
+    "Record TIFF hash, CRS, bounds, grid, transform, pixel step, band/type, TIFF nodata, mask/finite/nonnegative counts and coarse quantiles; compare extent to half-cell tolerance and transform to 1/120 degree.",
+    "Compare tile alignment and masks; report pixel values as raw values until units are resolved.",
+    "Retain no TIFF and publish no pixel values, maps, district averages or population averages."
+  ],
+  "decision_gate": {
+    "activation_status": "blocked-until-exact-wcs-product-identity-units-and-terms-are-verified",
+    "must_resolve": [
+      "Literal CSW/producer linkage from each ResourceId to exact WCS CoverageId.",
+      "Why WCS range metadata says W.m-2.Sr-1 while MAP describes travel time.",
+      "Reuse/attribution terms for exact WCS data, without inheriting EE license.",
+      "Whether 2020 is product publication while raster is nominal 2019."
+    ],
+    "next_action_if_unresolved": "Keep layer off and seek documented clarification through an authorized MAP channel; raster magnitudes do not prove units or identity."
+  },
+  "limits": [
+    "Modeled travel scenarios, not observed individual journeys or current RENIPRESS access.",
+    "One Peruvian tile cannot validate national completeness or local route accuracy.",
+    "No population-weighted estimate.",
+    "No access-layer UI or data product enabled."
+  ],
+  "implementation": {
+    "workflow": ".github/workflows/audit-map-accessibility-diagnostic.yml",
+    "probe": "scripts/audit_map_accessibility_diagnostic.py",
+    "tests": "tests/test_map_accessibility_diagnostic.py",
+    "artifact": "pha030-map-accessibility-diagnostic"
+  },
+  "status": "prepared"
+}
