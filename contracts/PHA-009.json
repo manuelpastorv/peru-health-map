@@ -26,7 +26,7 @@
     "A one-year MEF budget snapshot cannot be presented as a historical time series.",
     "Health-sector classification and project-location coverage must come from explicit source fields and definitions."
   ],
-  "status": "implementation-awaiting-live-verification",
+  "status": "implemented-awaiting-live-verification",
   "source_audit": {
     "snapshot": "data/inversion_salud_mef.json",
     "source_last_modified": "Mon, 30 Nov 2026 19:02:01 GMT",
@@ -46,5 +46,13 @@
     "dictionary_note": "El CSV del diccionario enlazado por el catálogo y el endpoint de metadatos consultado devolvieron HTTP 404; no afirmar que el diccionario fue validado.",
     "geography_note": "Se agregan únicamente prefijos UBIGEO 01–25; cinco de 7,888 proyectos FUNCION=SALUD quedan fuera por ausencia o invalidez de prefijo. No se imputan.",
     "period_note": "El archivo financiero corresponde a 2026; no se cruza con ENDES 2025 por incompatibilidad temporal."
+  },
+  "verification": {
+    "implementation_commit": "47aeeac213ad7c92c53ce4e3f96cd402ddfbceb7",
+    "acceptance_runs": [
+      "https://github.com/manuelpastorv/peru-health-map/actions/runs/46587641652",
+      "https://github.com/manuelpastorv/peru-health-map/actions/runs/46587642743"
+    ],
+    "published_verification": "Pending exact-byte comparison and live Pages smoke on a main-branch deployment."
   }
 }
