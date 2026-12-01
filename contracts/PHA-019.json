@@ -10,7 +10,13 @@
   },
   "attempt_budget": {
     "max_attempts": 1,
-    "counting_rule": "One GitHub Actions Chromium run against the official landing page and the linked public Power BI report; redirects and report interaction belong to this one run."
+    "counting_rule": "One GitHub Actions Chromium run against the official landing page and the linked public Power BI report; redirects and report interaction belong to this one run.",
+    "actual_probe_runs": 2,
+    "attempt_run_ids": [
+      46607970837,
+      46608010154
+    ],
+    "deviation": "The branch-triggered workflow ran the browser probe on two successive commits before the exact-commit guard was added. This exceeded the one-run budget. Both runs completed the probe step, but the artifact upload step was absent from those workflow revisions; no raw probe output or screenshot was retained. No further source run will be made under this contract."
   },
   "acceptance": [
     "Record landing-page response, report URL, visible report title/text and controls.",
@@ -25,10 +31,29 @@
     "CENARES dispatches do not measure stock remaining at a facility.",
     "Do not infer shortages without the official indicator definition and reporting denominator."
   ],
-  "status": "awaiting-single-source-audit",
+  "status": "blocked-probe-output-not-retained-no-repeat",
   "implementation": {
     "probe": "scripts/probe_reunis_medicines.cjs",
-    "artifact": "pha019-reunis-probe",
-    "layer_enabled": false
+    "artifact": "An upload step now retains future audit outputs; the two completed outputs were not preserved.",
+    "layer_enabled": false,
+    "workflow_guard": "The probe now runs only on the designated source-audit commit SHA."
+  },
+  "source_audit": {
+    "status": "inconclusive",
+    "probe_step_runs": [
+      {
+        "run_id": 46607970837,
+        "workflow_conclusion": "failure-after-probe",
+        "probe_step_conclusion": "success",
+        "artifact": "not uploaded"
+      },
+      {
+        "run_id": 46608010154,
+        "workflow_conclusion": "success",
+        "probe_step_conclusion": "success",
+        "artifact": "upload step was absent from the workflow revision"
+      }
+    ],
+    "finding": "No report content, export, snapshot hash, cutoff, reporting denominator or coverage can be asserted from retained evidence. The medicine layer remains disabled."
   }
 }
