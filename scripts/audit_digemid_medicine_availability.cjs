@@ -21,17 +21,17 @@ const jurisdictionPattern = /amazonas|ancash|apur[ií]mac|arequipa|ayacucho|caja
       const row = a.closest('tr');
       const parent = a.closest('li, p, div');
       return {
-        text: (a.innerText || a.getAttribute('aria-label') || '').trim().replace(/\\s+/g, ' ').slice(0, 140),
+        text: (a.innerText || a.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ').slice(0, 140),
         href: a.href,
-        rowText: (row?.innerText || parent?.innerText || '').trim().replace(/\\s+/g, ' ').slice(0, 220)
+        rowText: (row?.innerText || parent?.innerText || '').trim().replace(/\s+/g, ' ').slice(0, 220)
       };
     }).filter(a => a.href));
     audit.bodyLinks = anchors.filter(a => {
       try {
         const u = new URL(a.href); u.hash = '';
         const same = u.href === pageUrl.href;
-        const official = /(^|\\.)digemid\\.minsa\\.gob\\.pe$|(^|\\.)repositorio-digemid\\.minsa\\.gob\\.pe$/i.test(u.hostname);
-        const file = /\\.(xlsx?|csv|zip|pdf)(?:[?#]|$)/i.test(a.href) || /\\/(?:download|files?|descarga)(?:\\/|$)/i.test(u.pathname);
+        const official = /(^|\.)digemid\.minsa\.gob\.pe$|(^|\.)repositorio-digemid\.minsa\.gob\.pe$/i.test(u.hostname);
+        const file = /\.(xlsx?|csv|zip|pdf)(?:[?#]|$)/i.test(a.href) || /\/(?:download|files?|descarga)(?:\/|$)/i.test(u.pathname);
         const named = jurisdictionPattern.test(a.text + ' ' + a.rowText + ' ' + u.pathname);
         return !same && official && (file || named);
       } catch { return false; }
@@ -46,21 +46,21 @@ const jurisdictionPattern = /amazonas|ancash|apur[ií]mac|arequipa|ayacucho|caja
       const contentType = headers['content-type'] || '';
       const disposition = headers['content-disposition'] || '';
       const item = { text: link.text, row: link.rowText, url: link.href, status: fileResponse.status(), finalUrl: fileResponse.url(), contentType, contentDisposition: disposition };
-      if (!fileResponse.ok() || /text\\/html|application\\/json/i.test(contentType)) {
+      if (!fileResponse.ok() || /text\/html|application\/json/i.test(contentType)) {
         item.downloaded = false;
         audit.files.push(item);
         continue;
       }
       const bytes = await fileResponse.body();
-      const isPdf = /application\\/pdf/i.test(contentType) || bytes.subarray(0, 5).toString() === '%PDF-';
-      const isZip = /spreadsheetml|application\\/zip|ms-excel/i.test(contentType) || bytes.subarray(0, 2).toString() === 'PK';
-      const isCsv = /text\\/csv|application\\/csv/i.test(contentType) || /\\.csv(?:[?#]|$)/i.test(link.href);
+      const isPdf = /application\/pdf/i.test(contentType) || bytes.subarray(0, 5).toString() === '%PDF-';
+      const isZip = /spreadsheetml|application\/zip|ms-excel/i.test(contentType) || bytes.subarray(0, 2).toString() === 'PK';
+      const isCsv = /text\/csv|application\/csv/i.test(contentType) || /\.csv(?:[?#]|$)/i.test(link.href);
       if (!isPdf && !isZip && !isCsv) {
         item.downloaded = false; item.unsupportedType = true;
         audit.files.push(item); continue;
       }
-      const ext = isPdf ? 'pdf' : /\\.xlsx/i.test(disposition + link.href) || /spreadsheetml/i.test(contentType) ? 'xlsx' :
-        /\\.xls/i.test(disposition + link.href) || /ms-excel/i.test(contentType) ? 'xls' :
+      const ext = isPdf ? 'pdf' : /\.xlsx/i.test(disposition + link.href) || /spreadsheetml/i.test(contentType) ? 'xlsx' :
+        /\.xls/i.test(disposition + link.href) || /ms-excel/i.test(contentType) ? 'xls' :
         isCsv ? 'csv' : 'zip';
       const jurisdiction = (link.rowText || link.text || 'file').match(jurisdictionPattern)?.[0] || 'jurisdiction-' + (i + 1);
       const safe = jurisdiction.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
