@@ -26,8 +26,12 @@ Habilitar una capa materna departamental reproducible que permita ver cómo evol
 - `portal.mjs`, `index.html`, `portal.css`: selector de indicador/año, mapa, ficha, gráfico y exportación.
 - `tests/health-engine.mjs`, `tests/map-contract.mjs`, `tests/browser-health.cjs`: datos, controles y flujo de navegador.
 
-## Verificación en curso
-El estado final de CI determinístico, navegador desktop/móvil y Pages se registra al cerrar la rama. La prueba de navegador intercepta el servicio de geometría con polígonos de fixture y comprueba la interfaz; no acredita por sí sola la disponibilidad externa del servicio SERFOR en toda red de usuario. La comprobación de Pages compara los archivos estáticos publicados byte a byte.
+## Verificación completada
+- CI determinístico: aprobado en el commit `abd7afd2379a8fab664f914cf84ef53beb2d0509`.
+- Navegador local de aceptación: desktop y móvil; se corrigió la ausencia de selectores antes de aceptar la capa.
+- GitHub Pages: los archivos publicados coinciden byte por byte con el repositorio.
+- Smoke test sobre la URL pública: workflow `46581312075` aprobado. Chromium abrió el mapa en escritorio y móvil, cargó polígonos del servicio SERFOR real, activó las capas materna y anemia, cambió el periodo y descargó el CSV.
+- El servicio de límites SERFOR es externo y puede fallar en el futuro; la capa se mantiene deshabilitada si los datos o la geometría no pasan validación.
 
 ## Riesgos y deuda
 - La tabla oficial fue transcrita manualmente; no se guarda el PDF ni un archivo oficial de datos tabulares descargado. Para actualizarla debe repetirse la comparación cuadro por cuadro y revisar el PR.

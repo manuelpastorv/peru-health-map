@@ -22,7 +22,7 @@ La simulación usa únicamente supuestos que ingresa la persona usuaria. No calc
 - [Contrato de personal HISMINSA PHA-005](contracts/PHA-005.json)
 - [Contrato de salud materna ENDES PHA-007](contracts/PHA-007.json)
 - [Método, fuentes y límites](docs/METODO.md)
-- [Recibos PHA-004](docs/EXECUTION_RECEIPT_PHA-004.md) y [PHA-005](docs/EXECUTION_RECEIPT_PHA-005.md) y [PHA-007](docs/EXECUTION_RECEIPT_PHA-007.md) y PHA-006/PHA-007 (recibos en preparación)
+- Recibos: [PHA-004](docs/EXECUTION_RECEIPT_PHA-004.md), [PHA-005](docs/EXECUTION_RECEIPT_PHA-005.md), [PHA-006](docs/EXECUTION_RECEIPT_PHA-006.md) y [PHA-007](docs/EXECUTION_RECEIPT_PHA-007.md)
 - [Demo histórica de 152 registros](demo.html), rotulada como ilustrativa y separada del registro oficial.
 
 ## Reproducir

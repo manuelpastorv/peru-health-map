@@ -41,5 +41,11 @@
     "CSV incluye indicador, definición, periodo, geografía, unidad, fuente, método, licencia y límites.",
     "CI determinístico, browser desktop/móvil y verificación exacta de GitHub Pages pasan."
   ],
-  "status": "implementation-branch-awaiting-ci-and-pages-verification"
+  "status": "complete-deployed-and-live-verified",
+  "completed_at": "2026-12-01",
+  "verification": {
+    "acceptance_commit": "abd7afd2379a8fab664f914cf84ef53beb2d0509",
+    "live_pages_workflow_run": 46581312075,
+    "result": "passed exact file comparison and Chromium smoke test against the public SERFOR geometry service on desktop and mobile"
+  }
 }
