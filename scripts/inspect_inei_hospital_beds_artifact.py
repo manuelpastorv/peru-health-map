@@ -129,16 +129,35 @@ def main():
         lines = pages[page_no - 1].splitlines()
         context.append({"page": page_no, "text": "\n".join(lines[:45])[:10000]})
 
-    # Reconcile PDF table rows only when extraction preserves row labels and the full 16-year line.
+    # Use the actual year-column positions from the table heading; thousands are spaced in PDF layout.
     pdf_rows = {}
+    pdf_total = None
+    pdf_header_positions = None
     for page_no in relevant:
-        for line in pages[page_no - 1].splitlines():
-            key = fold(line)
-            for alias, code in {**CANONICAL, **ALIASES}.items():
-                if key.startswith(alias + " ") or key == alias:
-                    nums = [int(token.replace(",", "")) for token in re.findall(r"(?<![A-Z])\d{1,3}(?:,\d{3})*(?![A-Z])", line)]
-                    if len(nums) >= 16:
-                        pdf_rows[code] = nums[-16:]
+        lines = pages[page_no - 1].splitlines()
+        header_line = next((line for line in lines
+                            if "DEPARTAMENTO" in fold(line) and
+                            all(str(year) in line for year in target_years)), None)
+        if header_line:
+            pdf_header_positions = [header_line.find(str(year)) for year in target_years]
+            break
+    if pdf_header_positions and all(pos >= 0 for pos in pdf_header_positions):
+        aliases = sorted({**CANONICAL, **ALIASES}.items(), key=lambda item: len(item[0]), reverse=True)
+        for page_no in relevant:
+            for line in pages[page_no - 1].splitlines():
+                key = fold(line)
+                values = []
+                for index, start in enumerate(pdf_header_positions):
+                    end = pdf_header_positions[index + 1] if index + 1 < len(pdf_header_positions) else None
+                    digits = re.sub(r"[^0-9]", "", line[start:end] if end else line[start:])
+                    values.append(int(digits) if digits else None)
+                if key.startswith("TOTAL"):
+                    pdf_total = values
+                    continue
+                for alias, code in aliases:
+                    if key.startswith(alias + " ") or key == alias:
+                        pdf_rows[code] = values
+                        break
     pdf_cell_checks = []
     for code in sorted(records):
         observed = pdf_rows.get(code)
@@ -147,15 +166,21 @@ def main():
                                     "status": "not-parsed-from-layout-pdf"})
             continue
         mismatches = []
-        for year in target_years:
-            index = year - 2007
+        for index, year in enumerate(target_years):
             xlsx_value = records[code]["values"][str(year)]
-            if index >= len(observed) or int(xlsx_value) != observed[index]:
+            if index >= len(observed) or observed[index] is None or int(xlsx_value) != observed[index]:
                 mismatches.append({"year": year, "xlsx": xlsx_value,
                                    "pdf": observed[index] if index < len(observed) else None})
         pdf_cell_checks.append({"ubigeo_department": code, "label": records[code]["label"],
                                 "status": "match" if not mismatches else "mismatch",
                                 "compared_cells": len(target_years), "mismatches": mismatches})
+    pdf_total_checks = []
+    if pdf_total:
+        for index, year in enumerate(target_years):
+            xlsx_value = total[year]
+            pdf_value = pdf_total[index] if index < len(pdf_total) else None
+            pdf_total_checks.append({"year": year, "xlsx": xlsx_value, "pdf": pdf_value,
+                                     "status": "match" if pdf_value == xlsx_value else "mismatch"})
 
     normalized_all = fold(text_all)
     rights_terms = ["LICENCIA", "DERECHOS", "REPRODUCCION", "CITAR LA FUENTE",
@@ -190,7 +215,7 @@ def main():
             "page_count": len(reader.pages),
             "candidate_pages": relevant,
             "layout_text_evidence": context,
-            "parsed_department_rows": len(pdf_rows),
+            "parsed_department_rows": len(pdf_rows),\n            "year_header_column_positions": pdf_header_positions,\n            "national_total_checks": pdf_total_checks,
             "cell_checks": pdf_cell_checks,
             "all_275_cells_match": len(pdf_cell_checks) == 25 and
                 all(x.get("status") == "match" and x.get("compared_cells") == 11 for x in pdf_cell_checks),
