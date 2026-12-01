@@ -1,8 +1,8 @@
-# Salud Abierta Perú
+# Peru Health Map · Salud Abierta Perú
 
 Una plataforma pública, independiente y estática de inteligencia sanitaria, alojada en [GitHub Pages](https://manuelpastorv.github.io/peru-health-map/). Sin cuentas, servidores permanentes ni claves de IA.
 
-**Estado de la primera entrega:** el navegador ciudadano, evidencia contextual, atlas del registro y laboratorio de escenarios son independientes del estado de descarga de RENIPRESS. El archivo oficial no ha sido verificado todavía; el portal declara esa ausencia y no sustituye el registro con la muestra de 152 entradas. No se ha medido acceso efectivo.
+**Estado de la primera entrega:** el mapa interactivo es la portada, con capa oficial cuando exista un corte aceptado y, en su ausencia, una capa de muestra claramente rotulada. El navegador ciudadano, evidencia contextual y laboratorio siguen disponibles. El archivo oficial no ha sido verificado todavía; el portal declara esa ausencia y muestra la capa histórica de 152 entradas como ilustración separada, nunca como registro oficial. No se ha medido acceso efectivo.
 
 - [Contrato PHA-001](docs/CONTRATO_SALUD_ABIERTA.md) / [TaskContract](contracts/PHA-001.json)
 - [Método, datos y límites](docs/METODO.md)

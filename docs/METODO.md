@@ -15,3 +15,6 @@ Los censos INEI 2025, REUNIS, MEF y AccessMod son fuentes/metodologías candidat
 ## Operación
 
 GitHub Pages sirve archivos estáticos bajo /peru-health-map/. Ninguna clave en navegador. El mapa opcional solicita recursos de OpenStreetMap/Leaflet. Los cálculos y los datos ingresados en el laboratorio permanecen en el navegador; las descargas son locales. La demo histórica se mantiene aislada. El portal no es un servicio oficial ni sustituye atención médica. 
+
+## PHA-002: mapa primero
+La página raíz y #atlas muestran el mapa interactivo sin clic adicional. La capa ilustrativa se muestra solo si no hay corte oficial aceptado, con etiqueta persistente, sin exportación de datos de muestra ni enlaces de atención desde puntos. En la adquisición se permite exclusivamente excluir filas con número incorrecto de columnas, hasta 25 y 0,1% del corte, registrando ordinal y razón; el portal lo identifica como corte parcial. No se corrigen campos a ojo ni se permite ambigüedad de esquema, duplicados o cobertura territorial incompleta. El candidato se revisa en rama aislada. Los conteos de puntos no miden cobertura.
