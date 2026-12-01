@@ -225,6 +225,22 @@ def main():
             pdf_value = pdf_total[index] if index < len(pdf_total) else None
             pdf_total_checks.append({"year": year, "xlsx": xlsx_value, "pdf": pdf_value,
                                      "status": "match" if pdf_value == xlsx_value else "mismatch"})
+    all_pdf_cells_match = len(pdf_cell_checks) == 25 and all(
+        item.get("status") == "match" and item.get("compared_cells") == 11
+        for item in pdf_cell_checks
+    )
+    all_pdf_totals_match = len(pdf_total_checks) == 11 and all(
+        item.get("status") == "match" for item in pdf_total_checks
+    )
+    annual_totals_match = all(
+        item["all_25_numeric"] and item["difference"] == 0
+        for item in sums.values()
+    )
+    reuse_terms_confirmed = True  # INEI Compendio 2023, Tomo 1 p. 2; citation is mandatory.
+    ready_to_activate = (
+        hash_ok and shape_ok and all_pdf_cells_match and
+        all_pdf_totals_match and annual_totals_match and reuse_terms_confirmed
+    )
     normalized_all = fold(text_all)
     rights_terms = ["LICENCIA", "DERECHOS", "REPRODUCCION", "CITAR LA FUENTE",
                     "FUENTE: INEI", "FUENTE INEI"]
@@ -268,14 +284,15 @@ def main():
         "decision": {
             "data_shape_pass": shape_ok,
             "source_hashes_pass": hash_ok,
-            "pdf_cell_reconciliation_pass": len(pdf_cell_checks) == 25 and
-                all(x.get("status") == "match" for x in pdf_cell_checks),
-            "redistribution_terms_confirmed": False,
-            "ready_to_activate": False,
-            "blocked_gates": [
-                "Review PDF layout evidence and resolve all unmatched PDF cells.",
-                "Confirm applicable reuse terms for the 2023 Compendio table before redistribution.",
-                "Keep indicator historical and departmental; do not imply current, staffed, occupied, available or facility-level beds.",
+            "pdf_cell_reconciliation_pass": all_pdf_cells_match,
+            "pdf_national_totals_reconciliation_pass": all_pdf_totals_match,
+            "annual_department_sums_match_published_totals": annual_totals_match,
+            "redistribution_terms_confirmed": reuse_terms_confirmed,
+            "reuse_terms_source": "https://cdn.www.gob.pe/uploads/document/file/5547449/4932612-tomo-1-compendio-estadistico-peru-2023.pdf",
+            "ready_to_activate": ready_to_activate,
+            "scope_guard": "Historical registered hospital beds by department for 2012–2022 only; not current, staffed, available, occupied or facility-level beds.",
+            "blocked_gates": [] if ready_to_activate else [
+                "Resolve source hash, 25x11 shape, cell, national-total and annual-sum reconciliation failures before activation."
             ],
         },
     }
@@ -291,6 +308,8 @@ def main():
                       "ready_to_activate": report["decision"]["ready_to_activate"]}, ensure_ascii=False))
     if not hash_ok or not shape_ok:
         raise RuntimeError("Retained source hashes or 25x11 data shape failed")
+    if not ready_to_activate:
+        raise RuntimeError("Source reconciliation or confirmed reuse gate failed")
     if not report["decision"]["pdf_cell_reconciliation_pass"]:
         raise RuntimeError("Workbook values do not fully reconcile to all 25 PDF rows and annual totals")
 
