@@ -15,7 +15,7 @@ Mapa nacional para explorar evidencia sanitaria territorial en una sola experien
 
 **Salud materna · ENDES:** tres estimaciones departamentales 2021–2025: primer control prenatal en el primer trimestre (cuadro 32A), seis o más controles prenatales (33A) y parto institucional (27A). Los selectores de indicador y año actualizan mapa, ficha, serie y CSV. Para 2025 se muestran IC95%, CV y casos sin ponderar. Lima Metropolitana y Lima resto se mantienen separados; estas cifras no miden disponibilidad por IPRESS ni acceso geográfico.
 
-Las capas de accesibilidad, capacidad, medicamentos y vulnerabilidad se mantienen bloqueadas hasta contar con fuentes y métodos reproducibles compatibles. Inversión MEF está disponible solo como agregado departamental 2026 y separado de las necesidades ENDES 2025. Las otras capas no heredan el selector temporal ENDES. No se ha habilitado todavía el cruce estadístico de ENDES con oferta o personal por UBIGEO.
+Las capas de accesibilidad y vulnerabilidad siguen bloqueadas. Capacidad (SUSALUD F500.2) y medicamentos (REUNIS/SISMED) tienen fuentes oficiales candidatas, pero sus descargas/cobertura no se han auditado de forma reproducible; F500.2 separa zonas COVID/no COVID y CENARES 2024 informa distribución, no stock actual. Se muestran en Fuentes con sus límites y siguen desactivadas. Inversión MEF está disponible solo como agregado departamental 2026 y separado de las necesidades ENDES 2025. Las otras capas no heredan el selector temporal ENDES. No se ha habilitado todavía el cruce estadístico de ENDES con oferta o personal por UBIGEO.
 
 La simulación usa únicamente supuestos que ingresa la persona usuaria. No calcula resultados observados, acceso geográfico ni recomendaciones clínicas.
 
@@ -26,9 +26,10 @@ La simulación usa únicamente supuestos que ingresa la persona usuaria. No calc
 - [Contrato de personal HISMINSA PHA-005](contracts/PHA-005.json)
 - [Contrato de salud materna ENDES PHA-007](contracts/PHA-007.json)
 - [Contrato de cruce ENDES PHA-008](contracts/PHA-008.json)
+- [Auditoría de fuentes candidatas para capacidad y medicamentos PHA-010](contracts/PHA-010.json)
 - [Candidato de auditoría de inversión pública MEF PHA-009](contracts/PHA-009.json)
 - [Método, fuentes y límites](docs/METODO.md)
-- Recibos: [PHA-004](docs/EXECUTION_RECEIPT_PHA-004.md), [PHA-005](docs/EXECUTION_RECEIPT_PHA-005.md), [PHA-006](docs/EXECUTION_RECEIPT_PHA-006.md) y [PHA-007](docs/EXECUTION_RECEIPT_PHA-007.md) y [PHA-008](docs/EXECUTION_RECEIPT_PHA-008.md)
+- Recibos: [PHA-004](docs/EXECUTION_RECEIPT_PHA-004.md), [PHA-005](docs/EXECUTION_RECEIPT_PHA-005.md), [PHA-006](docs/EXECUTION_RECEIPT_PHA-006.md) y [PHA-007](docs/EXECUTION_RECEIPT_PHA-007.md) y [PHA-008](docs/EXECUTION_RECEIPT_PHA-008.md) y [PHA-010](docs/EXECUTION_RECEIPT_PHA-010.md)
 - [Demo histórica de 152 registros](demo.html), rotulada como ilustrativa y separada del registro oficial.
 
 ## Reproducir
