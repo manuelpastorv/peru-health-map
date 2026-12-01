@@ -20,7 +20,7 @@ MAX_BYTES = 100 * 1024 * 1024
 def clean(value):
     if value is None:
         return None
-    text = re.sub(r"\\s+", " ", str(value)).strip()
+    text = re.sub(r"\s+", " ", str(value)).strip()
     return text[:160] if text else None
 
 
@@ -45,8 +45,9 @@ def download(url: str, destination: Path) -> tuple[str, int, str]:
             out.write(chunk)
     if size == 0:
         raise RuntimeError("Downloaded source is empty")
-    if not destination.read_bytes()[:2] == b"PK":
-        raise RuntimeError("Downloaded source does not have an XLSX/ZIP signature")
+    with destination.open("rb") as stream:
+        if stream.read(2) != b"PK":
+            raise RuntimeError("Downloaded source does not have an XLSX/ZIP signature")
     return digest.hexdigest(), size, content_type
 
 
@@ -98,7 +99,7 @@ def main() -> None:
         "decision": "source-discovery-only; no values integrated",
     }
     (out_dir / "pha015_source_audit.json").write_text(
-        json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8"
+        json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     print(json.dumps({
         "source_url": args.url,
