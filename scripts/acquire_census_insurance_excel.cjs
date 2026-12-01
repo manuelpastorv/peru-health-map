@@ -8,7 +8,16 @@ const OUT = 'candidate/inei_cpv2025_insurance_district.xlsx';
 const DIAG = 'candidate/pha017_browser_probe.json';
 const SHOT = 'candidate/pha017_browser_probe.png';
 
-async function clickVisibleText(page, text) {
+async function chooseControl(page, text) {
+  const selects = page.locator('select');
+  for (let i = 0; i < await selects.count(); i++) {
+    const select = selects.nth(i);
+    const options = await select.locator('option').allTextContents().catch(() => []);
+    if (options.some(option => option.replace(/\\s+/g, ' ').trim() === text)) {
+      await select.selectOption({ label: text }, { timeout: 7000 });
+      return;
+    }
+  }
   const matches = page.getByText(text, { exact: true });
   const count = await matches.count();
   for (let i = 0; i < count; i++) {
@@ -18,7 +27,7 @@ async function clickVisibleText(page, text) {
       return;
     }
   }
-  throw new Error('Visible control not found: ' + text);
+  throw new Error('Control or select option not found: ' + text);
 }
 
 async function inspect(page, status) {
@@ -70,10 +79,9 @@ async function inspect(page, status) {
     };
     fs.writeFileSync(DIAG, JSON.stringify(probe,null,2)+'\n');
     await page.screenshot({ path:SHOT, fullPage:true }).catch(() => {});
-    const text = initial.visible_text_excerpt;
+    console.log('PHA017_INITIAL_DIAGNOSTIC=' + JSON.stringify(probe));
     for (const label of ['Distrital','Población','Tipo de seguro de salud','Generar cuadro']) {
-      if (!text.includes(label)) throw new Error('Expected control label absent from visible page text: ' + label);
-      await clickVisibleText(page,label);
+      await chooseControl(page,label);
       await page.waitForTimeout(1200);
     }
     await page.waitForFunction(() => {
@@ -83,7 +91,7 @@ async function inspect(page, status) {
     const resultEvidence = await inspect(page,responseStatus);
     if (!resultEvidence.tables.some(t => t.rows > 1)) throw new Error('Generated result has no visible table rows.');
     const downloadPromise = page.waitForEvent('download',{timeout:30000});
-    await clickVisibleText(page,'Descargar Excel');
+    await chooseControl(page,'Descargar Excel');
     const download = await downloadPromise;
     await download.saveAs(OUT);
     if (!fs.existsSync(OUT) || fs.statSync(OUT).size===0) throw new Error('Downloaded workbook is empty.');
