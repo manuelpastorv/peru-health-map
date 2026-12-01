@@ -38,6 +38,12 @@
       "url": "https://www.datosabiertos.gob.pe/dataset/data-hist%C3%B3rica-del-registro-de-camas-diarias-disponibles-y-ocupadas-del-formato-f5002-v2",
       "license": "Open Data Commons Attribution License",
       "finding": "Official search index exposes the V.2 dataset and links an operational-definitions PDF and data dictionary. PHA-020's bounded Chromium attempt (run 46609551241) was redirected to the generic dataset search page; the package_show response exposed zero resources. No observations file, cutoff, coverage, or hash was retrieved. Do not enable a capacity layer."
+    },
+    {
+      "publisher": "SUSALUD / Plataforma Nacional de Datos Abiertos",
+      "title": "F500.2 V.2 catalog search API",
+      "url": "https://www.datosabiertos.gob.pe/api/3/action/package_search?q=F500.2&rows=100",
+      "finding": "PHA-021 used one attempt to resolve the canonical dataset package by official catalog search. The official host redirected the action to `/F500.2?rows=100` and returned HTTP 404; no resource or file was obtained. The retry corrected artifact ordering and preserved evidence (run 46611629701; artifact 15469301331). The catalog route is exhausted."
     }
   ],
   "method_gates": [
@@ -64,7 +70,7 @@
       "contracts/PRODUCT_STATUS.md",
       "README.md"
     ],
-    "next_gate": "A new, materially different official source route must yield the raw bed resource and definitions; measure observation dates, coverage and reporting completeness before considering integration."
+    "next_gate": "The F500.2 capacity layer remains off. Only a materially different official resource route, with raw data and verifiable dates/coverage, may reopen the source question."
   },
   "status": "source-audit-complete-layer-blocked",
   "source_audit": {
@@ -72,6 +78,8 @@
     "pha020_status": "blocked-no-resource-resolved",
     "source_artifact_id": 15467078853,
     "exact_path_exhausted": true,
-    "note": "A different official resource route would require a new contract; do not retry the same dataset-page/package_show path."
+    "note": "A different official resource route would require a new contract; do not retry the same dataset-page/package_show path.",
+    "pha021_run_id": 46611629701,
+    "pha021_status": "blocked-catalog-search-endpoint-404-attempt-budget-exhausted"
   }
 }
