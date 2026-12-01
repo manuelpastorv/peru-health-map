@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {registryReady,filterRecords,breakdown,stats,validPoint,csv,compareScenario,personnelReady,professionList,professionValue,endesAnemiaReady,endesAnemiaValue,endesAnemiaCsv} from "../health-engine.mjs";
+import {registryReady,filterRecords,breakdown,stats,validPoint,csv,compareScenario,personnelReady,professionList,professionValue,endesAnemiaReady,endesAnemiaValue,endesAnemiaCsv,maternalReady,maternalValue,maternalCsv} from "../health-engine.mjs";
 const input={target:"1000",baseline:"400",a_slots:"1000",a_util:"70",a_cost:"10000",b_slots:"300",b_util:"50",b_cost:"2000"};
 test("scenario clamps to unmet population and preserves sensitivity",()=>{const x=compareScenario(input);assert.equal(x.gap,600);assert.equal(x.a.additional,600);assert.equal(x.a.coverage,100);assert.equal(x.b.additional,150);assert.equal(x.b.low,120);assert.equal(x.b.high,180);});
 test("missing, invalid, or impossible assumptions are rejected",()=>{for(const v of [{target:""},{baseline:"1001"},{a_util:"101"},{a_slots:"2.5"},{b_cost:"-1"}])assert.throws(()=>compareScenario({...input,...v}));});
@@ -49,4 +49,20 @@ test("ENDES export records source and leaves earlier-year uncertainty blank",()=
  assert.match(csv,/15M/);
  assert.equal(csv.split("\r\n").length,28);
  assert.equal(endesAnemiaValue(d,"09",2024).ci95_lower,null);
+});
+
+test("ENDES maternal indicators validate 27 domains and return only published 2025 precision",()=>{
+ const d=JSON.parse(readFileSync("data/salud_materna_endes.json","utf8"));
+ assert.equal(maternalReady(d),true);
+ for(const key of ["prenatal_first","prenatal_6plus","institutional_birth"])assert.equal(d.indicators[key].units.length,27);
+ assert.equal(maternalValue(d,"prenatal_6plus","09",2025).value,92.5);
+ assert.equal(maternalValue(d,"prenatal_6plus","09",2025).ci95_lower,90.5);
+ assert.equal(maternalValue(d,"prenatal_6plus","09",2024).ci95_lower,null);
+ assert.equal(maternalValue(d,"institutional_birth","15",2025),null);
+ assert.equal(maternalValue(d,"institutional_birth","15M",2025).value,99.0);
+ assert.equal(maternalReady({...d,indicators:{...d.indicators,prenatal_first:{...d.indicators.prenatal_first,units:d.indicators.prenatal_first.units.slice(1)}}}),false);
+ const output=maternalCsv(d,"institutional_birth",2025,["09"]);
+ assert.equal(output.split("\\r\\n").length,2);
+ assert.match(output,/Huancavelica/);
+ assert.match(output,/27A/);
 });
