@@ -63,5 +63,12 @@
     "Sin granularidad provincial o distrital; los dos dominios de Lima no se asignan al polígono departamental único.",
     "No es un ranking, prioridad de inversión ni recomendación sanitaria."
   ],
-  "status": "implementation-branch-awaiting-ci-and-pages-verification"
+  "status": "complete-deployed-and-live-verified",
+  "verification": {
+    "main_commit": "c87d26e0c6795cf192d5c8cd96932ec7509405cd",
+    "acceptance_run": "https://github.com/manuelpastorv/peru-health-map/actions/runs/46583110584",
+    "pages_smoke_run": "https://github.com/manuelpastorv/peru-health-map/actions/runs/46583110566",
+    "pages_deployment_run": "https://github.com/manuelpastorv/peru-health-map/actions/runs/46583108517",
+    "result": "All deterministic, deployed-file identity, live public services, browser flow, map interaction and CSV download checks passed."
+  }
 }
