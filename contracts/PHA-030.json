@@ -79,5 +79,16 @@
     "tests": "tests/test_map_accessibility_diagnostic.py",
     "artifact": "pha030-map-accessibility-diagnostic"
   },
-  "status": "prepared"
+  "status": "diagnostic-tile-complete-csw-record-followup-pending",
+  "csw_metadata_probe_correction": {
+    "finding": "The first PHA-030 run accidentally sent CSW GetRecordById requests to the Accessibility workspace WCS endpoint; both HTTP 200 responses contained an empty GetRecordByIdResponse and therefore no metadata record.",
+    "evidence": {
+      "run_id": 46660280953,
+      "artifact_id": 15493368996,
+      "walking_response_sha256": "a91fefcb050d0c2a57bfc2a34974091485336c152a9d34f0a314bf7b3fc63a2e",
+      "motorized_response_sha256": "a91fefcb050d0c2a57bfc2a34974091485336c152a9d34f0a314bf7b3fc63a2e"
+    },
+    "corrected_endpoint": "https://data.malariaatlas.org/geoserver/ows",
+    "remaining_budget": "One corrected CSW GetRecordById request per exact CSW ResourceId; no repeat of the WCS tile requests."
+  }
 }
