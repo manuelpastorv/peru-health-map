@@ -11,8 +11,13 @@
     "license": "Open Data Commons Attribution License per official catalog"
   },
   "attempt_budget": {
-    "max_attempts": 1,
-    "counting_rule": "One official catalog API search, resolving package metadata, and one attempt to fetch the matching F500.2 V.2 resource in the same Actions run."
+    "max_attempts": 2,
+    "counting_rule": "One official catalog API search, resolving package metadata, and one attempt to fetch the matching F500.2 V.2 resource in the same Actions run.",
+    "completed_source_runs": 1,
+    "run_ids": [
+      46611023585
+    ],
+    "deviation": "The first source step completed, but the artifact-upload step was placed before it and uploaded no result. One bounded retry is authorized within this contract after moving the upload and sanitized data-inspection steps after acquisition. No further run will be made."
   },
   "acceptance": [
     "Record package_search status, canonical package name, matching resource metadata and direct URL.",
@@ -27,10 +32,12 @@
     "The public dataset may contain responsible-person/contact fields; never publish those fields or row-level personal data.",
     "Layer remains disabled until the source data, dates, coverage and indicator meaning pass audit."
   ],
-  "status": "awaiting-single-catalog-search-audit",
+  "status": "awaiting-one-bounded-retry-after-retention-fix",
   "implementation": {
     "probe": "scripts/resolve_susalud_f5002_catalog_search.cjs",
     "artifact": "pha021-susalud-catalog-search",
-    "layer_enabled": false
+    "layer_enabled": false,
+    "inspector": "scripts/inspect_susalud_f5002_download.py",
+    "artifact_order": "On retry, run the source probe, inspect downloaded bytes without retaining row values, print the sanitized audit JSON to logs, then upload only metadata/summary (not the raw source file)."
   }
 }
