@@ -1,0 +1,34 @@
+{
+  "id": "PHA-019",
+  "runtime": "Agent Runtime Spec 1.3",
+  "parent_contract": "PHA-010",
+  "objective": "Make one instrumented public-browser attempt to discover whether MINSA/REUNIS exposes a reproducible public export for medicine availability by IPRESS; keep the layer disabled unless raw data, date, reporting coverage and definitions can be verified.",
+  "source": {
+    "publisher": "MINSA / REUNIS",
+    "landing_page": "https://www.minsa.gob.pe/Reunis/?niv=5&op=3",
+    "expected_report": "Disponibilidad de medicamentos por EESS"
+  },
+  "attempt_budget": {
+    "max_attempts": 1,
+    "counting_rule": "One GitHub Actions Chromium run against the official landing page and the linked public Power BI report; redirects and report interaction belong to this one run."
+  },
+  "acceptance": [
+    "Record landing-page response, report URL, visible report title/text and controls.",
+    "Record sanitized Power BI request host/path only; do not preserve tokens or query strings.",
+    "Attempt public export only when a visible export control is offered; retain no credentials or personal data.",
+    "If a file is available, record SHA-256, bytes, schema, source cutoff, facility/product coverage and definitions before considering implementation.",
+    "If no reproducible file or adequate metadata is available, record the concrete blocker and keep medicine layer disabled."
+  ],
+  "limits": [
+    "A report page or visual does not establish stock availability at every facility.",
+    "Missing or late SISMED reports must never be coded as zero stock.",
+    "CENARES dispatches do not measure stock remaining at a facility.",
+    "Do not infer shortages without the official indicator definition and reporting denominator."
+  ],
+  "status": "awaiting-single-source-audit",
+  "implementation": {
+    "probe": "scripts/probe_reunis_medicines.cjs",
+    "artifact": "pha019-reunis-probe",
+    "layer_enabled": false
+  }
+}
