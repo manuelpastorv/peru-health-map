@@ -62,7 +62,8 @@ export function endesAnemiaValue(snapshot, ubigeo, year) {
 export function endesAnemiaCsv(snapshot, year, ubigeos = null) {
   if (!endesAnemiaReady(snapshot) || !snapshot.years.includes(Number(year))) throw Error("ENDES anemia: año inválido");
   const columns = ["ubigeo","territory","indicator","method","year","estimate_percent","ci95_lower","ci95_upper","cv_percent","n_unweighted","source","license","geographic_level"];
-  const units = ubigeos ? snapshot.units.filter(r => ubigeos.includes(r.ubigeo)) : snapshot.units;\n  return [columns.join(","), ...units.map(r => {
+  const units = ubigeos ? snapshot.units.filter(r => ubigeos.includes(r.ubigeo)) : snapshot.units;
+  return [columns.join(","), ...units.map(r => {
     const v = endesAnemiaValue(snapshot, r.ubigeo, year);
     return [r.ubigeo,r.name,snapshot.indicator,snapshot.method,year,v.value,v.ci95_lower??"",v.ci95_upper??"",v.cv??"",v.n_unweighted??"",snapshot.source_url,snapshot.license,snapshot.geographic_level].map(safeCell).join(",");
   })].join("\r\n");
