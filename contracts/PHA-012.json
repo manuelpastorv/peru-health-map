@@ -1,0 +1,57 @@
+{
+  "id": "PHA-012",
+  "runtime": "Agent Runtime Spec 1.3",
+  "objective": "Audit official datasets and method prerequisites for an honest geographic accessibility layer. Keep it disabled unless travel-time estimates can be reproduced from compatible origin population, facility destinations, routable network and explicit transport assumptions.",
+  "question_real": "How long does the population need to travel to receive care, by territory, without presenting unsupported straight-line distances or survey context as observed travel time?",
+  "sources": [
+    {
+      "publisher": "INEI",
+      "title": "ENAPRES 2024 rural questionnaire and enumerator manual",
+      "url": "https://proyectos.inei.gob.pe/iinei/srienaho/Descarga/DocumentosMetodologicos/2024-18/24_Manual_01B_Rural.pdf",
+      "finding": "Manual reviewed. No variable for time to the nearest health establishment was identified in this source. This negative finding is scoped to the reviewed document, not all national surveys."
+    },
+    {
+      "publisher": "INEI",
+      "title": "ENAPRES 2025 catalog",
+      "url": "https://www.datosabiertos.gob.pe/dataset/encuesta-nacional-de-programas-presupuestales-enapres-2025-instituto-nacional-de-estad%C3%ADstica",
+      "finding": "Public data, questionnaire/dictionary downloads, and ODbL are listed; the catalog alone does not validate a health travel-time variable or statistical domain."
+    },
+    {
+      "publisher": "MTC",
+      "title": "Red vial nacional del SINAC 2022–2026-I semestre",
+      "url": "https://www.datosabiertos.gob.pe/dataset/red-vial-nacional-del-sistema-nacional-de-carreteras-2022-2026-i-semestre-ministerio-de",
+      "finding": "Official national road-network geometry and attributes are available. This does not by itself represent all local paths, population origins, facility destinations, mode or speed."
+    },
+    {
+      "publisher": "WHO",
+      "title": "AccessMod",
+      "url": "https://www.accessmod.org/",
+      "finding": "Methodological reference; no reproducible Peru Health Map travel-time pipeline or validated national inputs integrated in this wave."
+    }
+  ],
+  "method_gates": [
+    "Use a dated, hashable population surface or census-origin geography with documented resolution and coverage.",
+    "Use geocoded care destinations with explicit facility status and relevant service scope.",
+    "Build a routable network with documented local-path coverage, mode, speed, barriers and seasonal assumptions.",
+    "Publish reproducible travel-time algorithm, parameters, licenses, missing-data treatment, and sensitivity analysis.",
+    "Validate sampled routes and access outputs against local knowledge or field evidence before interpretation.",
+    "Run deterministic, desktop/mobile browser and published Pages identity checks before enabling the layer."
+  ],
+  "limits": [
+    "National road centerlines alone do not establish travel time or door-to-door access.",
+    "An absence of a question in the reviewed ENAPRES rural manual does not prove all surveys lack such data.",
+    "Straight-line distance is not travel time.",
+    "No district-level modeled values are produced in this wave."
+  ],
+  "implementation": {
+    "state": "source-audit-complete-layer-blocked",
+    "files": [
+      "portal.mjs",
+      "contracts/PRODUCT_STATUS.md",
+      "README.md",
+      "docs/METODO.md"
+    ],
+    "next_gate": "Acquire and validate compatible population origins, service destinations and routable local network; then produce and validate travel-time estimates."
+  },
+  "status": "source-audit-complete-layer-blocked"
+}

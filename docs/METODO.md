@@ -44,3 +44,8 @@ Las coordenadas ausentes o fuera de rango permanecen como null; en el corte revi
 - La capa significa exclusivamente “personal que la fuente MINSA reporta brindando atención en consulta externa”. No es el total de trabajadores, vacantes, disponibilidad por turno, capacidad efectiva ni suficiencia frente a población. Una IPRESS sin fila no se interpreta como cero personal.
 - Hay un solo corte (03/11/2026). No se ofrece evolución histórica ni razón por población. El filtro por profesión y territorio cambia el conjunto del mapa, la ficha y el CSV; el tamaño de círculo representa el conteo reportado con escala de raíz cuadrada, no una brecha.
 - La página de descarga y el ZIP no declaran licencia de reutilización explícita. El portal mantiene atribución y enlaza al origen, y muestra esta limitación. La atribución no debe confundirse con una licencia abierta confirmada; retirar o impugnar el origen exige desactivar la capa y revisar el uso.
+
+
+## PHA-012: auditoría de accesibilidad geográfica
+
+Se revisó el manual rural de ENAPRES 2024 y su catálogo documental. En el documento consultado no se identificó una variable de tiempo hasta el establecimiento de salud más cercano que permita construir un mapa nacional de minutos. El catálogo ENAPRES 2025 confirma disponibilidad de una encuesta y sus archivos, pero no acredita que contenga esa variable ni su dominio estadístico. La red vial nacional MTC 2022–2026-I aporta geometría y atributos viales; no basta para estimar viajes a IPRESS sin red local apta, puntos de origen poblacional, destinos y parámetros explícitos de modo y velocidad. La capa queda apagada. No se calculará tiempo desde distancia euclidiana ni se trasladarán promedios departamentales a distritos.
