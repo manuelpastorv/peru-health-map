@@ -7,7 +7,11 @@ Mapa nacional para explorar evidencia sanitaria territorial en una sola experien
 - **Oferta registrada:** SUSALUD RENIPRESS, corte mensual validado con código IPRESS, territorio, categoría, estado y coordenadas publicadas. El registro no prueba que una IPRESS esté operativa ni que tenga citas, personal, servicios o capacidad disponible.
 - **Personal reportado en consulta externa:** MINSA / REUNIS / HISMINSA, corte 3 de noviembre de 2026. Agregado por código IPRESS y profesión, cruzado con RENIPRESS. La fuente informa 230.067 filas y 474.649 reportes de profesionales en 9.426 códigos; 9.408 IPRESS se enlazan con RENIPRESS y 9.187 tienen coordenadas válidas. No es una medición de vacantes, dotación total, disponibilidad ni brecha frente a población. La descarga no declara licencia explícita.
 
-**Anemia infantil · ENDES:** capa departamental activa con prevalencia 2021–2025 según el cuadro 06.1A del INEI, nueva directriz OMS 2024 / RM 251-2024-MINSA. El año cambia mapa, ficha y CSV. Para 2025 se muestran IC95%, coeficiente de variación y n sin ponderar; esos valores no se inventan para años anteriores. ENDES no ofrece esta estimación por provincia o distrito. Lima Metropolitana y el departamento de Lima se mantienen separados; no se combinan ni se pinta el único polígono de Lima con una estimación parcial. La geometría censal de SERFOR 2024 es referencial. No se muestra desnutrición en esta capa.\n\nLas capas de accesibilidad, capacidad, salud materno-infantil, medicamentos, vulnerabilidad e inversión se mantienen bloqueadas hasta contar con fuente y método reproducibles compatibles. Las otras capas no heredan el selector temporal ENDES. No se ha habilitado todavía el cruce estadístico de ENDES con oferta o personal por UBIGEO.
+**Anemia infantil · ENDES:** capa departamental activa con prevalencia 2021–2025 según el cuadro 06.1A del INEI, nueva directriz OMS 2024 / RM 251-2024-MINSA. El año cambia mapa, ficha y CSV. Para 2025 se muestran IC95%, coeficiente de variación y n sin ponderar; esos valores no se inventan para años anteriores. ENDES no ofrece esta estimación por provincia o distrito. Lima Metropolitana y el departamento de Lima se mantienen separados; no se combinan ni se pinta el único polígono de Lima con una estimación parcial. La geometría censal de SERFOR 2024 es referencial. No se muestra desnutrición en esta capa.
+
+**Salud materna · ENDES:** tres estimaciones departamentales 2021–2025: primer control prenatal en el primer trimestre (cuadro 32A), seis o más controles prenatales (33A) y parto institucional (27A). Los selectores de indicador y año actualizan mapa, ficha, serie y CSV. Para 2025 se muestran IC95%, CV y casos sin ponderar. Lima Metropolitana y Lima resto se mantienen separados; estas cifras no miden disponibilidad por IPRESS ni acceso geográfico.
+
+Las capas de accesibilidad, capacidad, medicamentos, vulnerabilidad e inversión se mantienen bloqueadas hasta contar con fuente y método reproducibles compatibles. Las otras capas no heredan el selector temporal ENDES. No se ha habilitado todavía el cruce estadístico de ENDES con oferta o personal por UBIGEO.
 
 La simulación usa únicamente supuestos que ingresa la persona usuaria. No calcula resultados observados, acceso geográfico ni recomendaciones clínicas.
 
@@ -16,8 +20,9 @@ La simulación usa únicamente supuestos que ingresa la persona usuaria. No calc
 - [Contrato rector PHA-001](contracts/PHA-001.json)
 - [Matriz honesta de cumplimiento del contrato rector](contracts/PRODUCT_STATUS.md)
 - [Contrato de personal HISMINSA PHA-005](contracts/PHA-005.json)
+- [Contrato de salud materna ENDES PHA-007](contracts/PHA-007.json)
 - [Método, fuentes y límites](docs/METODO.md)
-- [Recibos PHA-004](docs/EXECUTION_RECEIPT_PHA-004.md) y [PHA-005](docs/EXECUTION_RECEIPT_PHA-005.md)
+- [Recibos PHA-004](docs/EXECUTION_RECEIPT_PHA-004.md) y [PHA-005](docs/EXECUTION_RECEIPT_PHA-005.md) y [PHA-007](docs/EXECUTION_RECEIPT_PHA-007.md) y PHA-006/PHA-007 (recibos en preparación)
 - [Demo histórica de 152 registros](demo.html), rotulada como ilustrativa y separada del registro oficial.
 
 ## Reproducir
