@@ -349,10 +349,10 @@ def run() -> int:
         "mentions_2020": "2020" in metadata_text or "2020" in coverage_id,
         "mentions_healthcare_destination": bool(re.search(r"health|hospital|clinic", metadata_text, re.I)),
         "mentions_travel_or_access": bool(re.search(r"access|travel|friction", metadata_text, re.I)),
-        "mentions_minutes": bool(re.search(r"\\bminute|min\\b", metadata_text, re.I)),
+        "mentions_minutes": bool(re.search(r"\bminute|min\b", metadata_text, re.I)),
         "mentions_walking_or_motorized_mode": bool(re.search(r"walk|motor|vehicle|driv", metadata_text, re.I)),
-        "mentions_license": bool(re.search(r"CC\\s*BY|Creative Commons|license|licence", metadata_text, re.I)),
-        "wcs_license_text": next((match.group(0) for match in [re.search(r"CC\\s*BY\\s*\\d(?:\\.\\d)?", metadata_text, re.I)] if match), None),
+        "mentions_license": bool(re.search(r"CC\s*BY|Creative Commons|license|licence", metadata_text, re.I)),
+        "wcs_license_text": next((match.group(0) for match in [re.search(r"CC\s*BY\s*\d(?:\.\d)?", metadata_text, re.I)] if match), None),
         "axis_labels": axes,
         "metadata_preview": metadata_text[:12000],
     }
