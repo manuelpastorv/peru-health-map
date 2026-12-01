@@ -56,7 +56,7 @@ async function localMapAssets(page){await page.route("https://unpkg.com/**",r=>{
    await page.selectOption("#profession",profession);
    assert.match(await page.locator("#territory-source").innerText(),/HISMINSA/);
    const [download]=await Promise.all([page.waitForEvent("download"),page.locator("#export").click()]);
-   assert.match(download.suggestedFilename(),/^personal-consulta-externa-2026-11-03\\.csv$/);
+   assert.match(download.suggestedFilename(),/^personal-consulta-externa-2026-11-03[.]csv$/);
    assert.deepEqual(errors,[]);
    await page.close();
   }
