@@ -26,7 +26,7 @@
     "max_attempts_per_unit": 3,
     "paid_services": 0
   },
-  "status": "source-acquisition-blocked-attempts-exhausted",
+  "status": "source-acquisition-blocked-attempts-exhausted-with-recorded-trigger-deviation",
   "closed_at": "2026-12-01",
   "attempts": [
     {
@@ -53,5 +53,12 @@
     "values_committed": false,
     "reason": "The official UI is blocked for the authorized browser runner. No source workbook was acquired, so schema, UBIGEO coverage, totals, and reuse terms could not be audited.",
     "retry_policy": "Do not repeat PHA-017. Any future acquisition route must be a separately scoped unit with a materially different source path and must preserve the same data/license gates."
+  },
+  "unintended_additional_execution": {
+    "run_id": 46605309909,
+    "after_declared_closeout": true,
+    "triggered_by": "A workflow expression replacement broadened the PHA-017 acquisition condition to include the PHA-018 feature branch.",
+    "result": "Same official INEI page returned HTTP 500 WAF block (Attack ID 20000051); no workbook or values.",
+    "disposition": "Not treated as a new authorized attempt; workflow condition has been narrowed to the exact PHA-017 final branch. This is a recorded budget deviation and will not be repeated."
   }
 }
