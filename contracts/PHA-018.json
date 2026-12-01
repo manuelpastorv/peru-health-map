@@ -34,10 +34,17 @@
     "Parenthesized published values are referential when CV > 15%; preserve those flags.",
     "Do not combine Lima Metropolitana and Lima resto; no causal claims from changes."
   ],
-  "status": "implementation-pending-source-checksum-and-live-verification",
+  "status": "source-verified-awaiting-acceptance-and-live-verification",
   "source_audit": {
-    "attempts": 0,
+    "attempts": 1,
     "max_attempts": 1,
-    "raw_pdf_sha256": null
+    "status": "passed",
+    "run_id": 46605775404,
+    "http_status": 200,
+    "content_type": "application/pdf",
+    "bytes": 34650235,
+    "sha256": "d3c9220633b8e0b712f6f490ac2e7b58b0ee15fdb530c15bf81a63a75b3a867b",
+    "retrieved_at_utc": "2026-12-01T08:19:03.764Z",
+    "artifact_name": "pha018-endes-source"
   }
 }
