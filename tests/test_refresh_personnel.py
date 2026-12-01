@@ -6,7 +6,7 @@ import zipfile
 import unittest
 from pathlib import Path
 
-spec = importlib.util.spec_from_file_location("personnel", Path(__file__).resolve().parent / "refresh_personnel.py")
+spec = importlib.util.spec_from_file_location("personnel", Path(__file__).resolve().parents[1] / "scripts" / "refresh_personnel.py")
 m = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(m)
 
