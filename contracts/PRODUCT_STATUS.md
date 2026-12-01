@@ -4,7 +4,7 @@ Estado a 2026-12-01. Este archivo distingue funciones desplegadas, datos candida
 
 ## Resultado honesto
 
-El contrato rector continúa **parcialmente implementado**. Están integradas la oferta RENIPRESS, el personal reportado por HISMINSA en consulta externa, una capa ENDES departamental de anemia infantil y tres indicadores maternos ENDES, todos con serie 2021–2025. ENDES no aporta resolución provincial/distrital para estos estimadores. El simulador continúa usando supuestos ingresados por la persona. Aún no existen análisis nacionales confiables de accesibilidad, suficiencia sanitaria, inversión vinculada a necesidad o cruces multicapas.
+El contrato rector continúa **parcialmente implementado**. Están integradas la oferta RENIPRESS, el personal reportado por HISMINSA en consulta externa, una capa ENDES departamental de anemia infantil y tres indicadores maternos ENDES, todos con serie 2021–2025. ENDES no aporta resolución provincial/distrital para estos estimadores. El simulador continúa usando supuestos ingresados por la persona. El cruce ENDES anemia × salud materna ya está disponible a nivel departamental mediante medianas descriptivas. Aún no existen análisis confiables de accesibilidad geográfica, capacidad operativa, disponibilidad de medicamentos ni inversión vinculada a necesidad.
 
 ## Diez capas objetivo
 
@@ -26,9 +26,9 @@ El contrato rector continúa **parcialmente implementado**. Están integradas la
 - **Mapa principal:** cumplido como interfaz y capa de oferta, pero todavía no integra todas las capacidades del norte.
 - **Búsqueda territorial y establecimiento:** funcional para RENIPRESS; la capa HISMINSA acompaña filtros territoriales.
 - **Fuentes y método:** visibles para capas desplegadas. ENDES indica la nueva directriz OMS 2024 / RM 251-2024-MINSA, escala departamental y precisión muestral; límites censales son referenciales. Cada capa adicional requiere ficha, corte, cobertura, diccionario y limitaciones.
-- **Cruce por UBIGEO:** no habilitado. Solo existe enlace IPRESS↔RENIPRESS para personal. ENDES se muestra en escala departamental, pero no se ha habilitado un cruce analítico por UBIGEO con oferta u otras necesidades.
-- **Historia:** parcial. La selección 2021–2025 actualiza las capas ENDES de anemia y salud materna; el periodo y la variable cambian mapa, ficha y CSV. No existe un selector global para capas incompatibles; HISMINSA mantiene un único corte. No concatenar periodos con definiciones distintas.
-- **Exportación:** CSV para establecimientos, personal, anemia ENDES y los tres indicadores maternos ENDES, con procedencia y limitaciones. Falta descargar el gráfico compuesto con sus fuentes en un único artefacto.
+- **Cruce territorial:** PHA-008 habilita un cruce de anemia ENDES × indicador materno por el código departamental compartido y el mismo año (24 unidades territoriales (23 departamentos y Callao)). Medianas simples y cuatro grupos descriptivos recalculados por indicador/año; Lima Metropolitana y Lima resto excluidos de la geometría y total Perú excluido. No es un cruce de seis dígitos UBIGEO ni enlaza ENDES con IPRESS/oferta.
+- **Historia:** parcial. La selección 2021–2025 actualiza las capas ENDES de anemia, salud materna y el cruce bivariado; el periodo y la variable cambian mapa, ficha, grupos y CSV. No existe un selector global para capas incompatibles; HISMINSA mantiene un único corte. No concatenar periodos con definiciones distintas.
+- **Exportación:** CSV para establecimientos, personal, anemia ENDES, salud materna ENDES y cruce bivariado, con procedencia, puntos medianos y limitaciones. Falta descargar el gráfico compuesto con sus fuentes en un único artefacto.
 - **Umbral de 30 segundos, móviles y accesibilidad:** pruebas de navegador cubren el flujo técnico, no sustituyen un estudio con usuarios ni validación móvil/tecnologías de asistencia.
 - **Infraestructura:** GitHub Pages y GitHub Actions; no backend ni claves.
 

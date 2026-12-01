@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {registryReady,filterRecords,breakdown,stats,validPoint,csv,compareScenario,personnelReady,professionList,professionValue,endesAnemiaReady,endesAnemiaValue,endesAnemiaCsv,maternalReady,maternalValue,maternalCsv} from "../health-engine.mjs";
+import {registryReady,filterRecords,breakdown,stats,validPoint,csv,compareScenario,personnelReady,professionList,professionValue,endesAnemiaReady,endesAnemiaValue,endesAnemiaCsv,maternalReady,maternalValue,maternalCsv,endesCrossJoin,endesCrossCsv} from "../health-engine.mjs";
 const input={target:"1000",baseline:"400",a_slots:"1000",a_util:"70",a_cost:"10000",b_slots:"300",b_util:"50",b_cost:"2000"};
 test("scenario clamps to unmet population and preserves sensitivity",()=>{const x=compareScenario(input);assert.equal(x.gap,600);assert.equal(x.a.additional,600);assert.equal(x.a.coverage,100);assert.equal(x.b.additional,150);assert.equal(x.b.low,120);assert.equal(x.b.high,180);});
 test("missing, invalid, or impossible assumptions are rejected",()=>{for(const v of [{target:""},{baseline:"1001"},{a_util:"101"},{a_slots:"2.5"},{b_cost:"-1"}])assert.throws(()=>compareScenario({...input,...v}));});
@@ -65,4 +65,19 @@ test("ENDES maternal indicators validate 27 domains and return only published 20
  assert.equal(output.split(/\r\n/).length,2);
  assert.match(output,/Huancavelica/);
  assert.match(output,/27A/);
+});
+
+test("cross-ENDES joins exact departments, excludes national and split Lima, and exports transparent groups",()=>{
+ const anemia=JSON.parse(readFileSync("data/anemia_endes.json","utf8"));
+ const maternal=JSON.parse(readFileSync("data/salud_materna_endes.json","utf8"));
+ const result=endesCrossJoin(anemia,maternal,"prenatal_6plus",2025);
+ assert.equal(result.unitCount,24);
+ assert.equal(result.rows.some(row=>row.ubigeo==="00"||row.ubigeo==="15"||row.ubigeo==="15M"||row.ubigeo==="15R"),false);
+ assert.equal(result.rows.find(row=>row.ubigeo==="09").territory,"Huancavelica");
+ assert.equal(result.rows.every(row=>["both","anemia","maternal","neither"].includes(row.group)),true);
+ assert.throws(()=>endesCrossJoin(anemia,maternal,"missing",2025));
+ const csvText=endesCrossCsv(anemia,maternal,"prenatal_6plus",result);
+ assert.equal(csvText.split(/\r\n/).length,25);
+ assert.match(csvText,/Departmental medians/);
+ assert.match(csvText,/Lima Metropolitana and Lima resto excluded/);
 });

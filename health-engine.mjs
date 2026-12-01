@@ -108,3 +108,48 @@ export function maternalCsv(snapshot, indicator, year, ubigeos = null) {
     return [row.ubigeo,row.name,metric.label,metric.definition,year,value.value,value.ci95_lower??"",value.ci95_upper??"",value.cv??"",value.n_unweighted??"",snapshot.source_url,snapshot.license,row.geographic_level??"department_domain",metric.table].map(safeCell).join(",");
   })].join("\r\n");
 }
+
+function median(values) {
+  const sorted = [...values].sort((a,b)=>a-b);
+  const mid = Math.floor(sorted.length / 2);
+  return sorted.length % 2 ? sorted[mid] : (sorted[mid-1] + sorted[mid]) / 2;
+}
+export function endesCrossJoin(anemia, maternal, maternalIndicator, year) {
+  const y = Number(year);
+  if (!endesAnemiaReady(anemia) || !maternalReady(maternal) ||
+      !anemia.years.includes(y) || !maternal.years.includes(y) ||
+      !maternal.indicators[maternalIndicator]) throw Error("Cruce ENDES: selección o fuente inválida");
+  // Perú is a national estimate; Lima has two ENDES domains and no single department estimate.
+  const candidates = anemia.units.filter(row => /^[0-9]{2}$/.test(row.ubigeo) && row.ubigeo !== "00" && row.ubigeo !== "15")
+    .map(a => {
+      const m = maternal.indicators[maternalIndicator].units.find(row => row.ubigeo === a.ubigeo);
+      if (!m) return null;
+      const av = endesAnemiaValue(anemia,a.ubigeo,y), mv = maternalValue(maternal,maternalIndicator,m.ubigeo,y);
+      if (!av || !mv) return null;
+      return {ubigeo:a.ubigeo,territory:a.name,anemia:av.value,maternal:mv.value};
+    }).filter(Boolean);
+  if (candidates.length < 20) throw Error("Cruce ENDES: cobertura departamental insuficiente");
+  const anemiaMedian = median(candidates.map(row=>row.anemia));
+  const maternalMedian = median(candidates.map(row=>row.maternal));
+  const rows = candidates.map(row => {
+    const anemiaHigh = row.anemia > anemiaMedian;
+    const maternalLow = row.maternal < maternalMedian;
+    const group = anemiaHigh && maternalLow ? "both"
+      : anemiaHigh ? "anemia" : maternalLow ? "maternal" : "neither";
+    return {...row, anemiaHigh, maternalLow, group};
+  });
+  return {year:y,maternalIndicator,anemiaMedian,maternalMedian,geographicLevel:"department",unitCount:rows.length,rows};
+}
+export function endesCrossCsv(anemia, maternal, maternalIndicator, result) {
+  const expected = endesCrossJoin(anemia,maternal,maternalIndicator,result?.year);
+  if (!result || expected.unitCount !== result.unitCount || expected.anemiaMedian !== result.anemiaMedian ||
+      expected.maternalMedian !== result.maternalMedian) throw Error("Cruce ENDES: resultado no coincide con las fuentes");
+  const columns=["ubigeo","territory","year","anemia_indicator","anemia_percent","anemia_median_percent","maternal_indicator","maternal_percent","maternal_median_percent","descriptive_group","source_level","anemia_source","maternal_source","classification_method","limitations"];
+  return [columns.join(","),...expected.rows.map(row=>[
+    row.ubigeo,row.territory,result.year,anemia.indicator,row.anemia,result.anemiaMedian,
+    maternal.indicators[maternalIndicator].label,row.maternal,result.maternalMedian,row.group,
+    "department",anemia.source_url,maternal.source_url,
+    "Departmental medians for the selected year; anemia high means value > median; maternal low means value < median.",
+    "Descriptive survey comparison; not a policy threshold, causal effect, clinical outcome, or provincial/district estimate. Lima Metropolitana and Lima resto excluded from polygons."
+  ].map(safeCell).join(","))].join("\r\n");
+}

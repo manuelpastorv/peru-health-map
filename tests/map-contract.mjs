@@ -7,3 +7,5 @@ test("unsupported thematic layers stay gated and ENDES years are available",()=>
 test("search and geographic selectors stay inside map workspace",()=>{for(const id of ["map","search","department","province","district","territory-title","territory-description","territory-source"])assert.match(html,new RegExp('id="'+id+'"'));});
 test("legacy public sections and non-clinical disclosure remain reachable",()=>{for(const path of ["#atencion","#fuentes","No es un portal gubernamental"])assert.ok(html.includes(path));});
 
+
+test("ENDES crossing is a map-linked analysis with transparent controls and Lima caveat",()=>{for(const id of ["open-cross","cross-controls","cross-maternal-indicator","cross-year","cross-panel","cross-chart","cross-rows"])assert.match(html,new RegExp('id="'+id+'"'));assert.match(html,/medianas simples/i);assert.match(html,/Lima Metropolitana y Lima resto/);});
