@@ -34,7 +34,7 @@
     "Parenthesized published values are referential when CV > 15%; preserve those flags.",
     "Do not combine Lima Metropolitana and Lima resto; no causal claims from changes."
   ],
-  "status": "source-verified-awaiting-acceptance-and-live-verification",
+  "status": "complete-deployed-and-live-verified",
   "source_audit": {
     "attempts": 1,
     "max_attempts": 1,
@@ -49,5 +49,17 @@
     "artifact_id": 15465423194,
     "artifact_sha256": "4c8db5cae0d2e435e67a89da105fafbabedf1b7918c424cd42d441914955dae4",
     "artifact_expires_at": "2026-12-31T08:19:04Z"
+  },
+  "acceptance_evidence": {
+    "feature_pr": 46,
+    "feature_acceptance_run": 46607402800,
+    "published_deployment_run": 46607649077,
+    "published_verification_run": 46607652186,
+    "published_verification_conclusion": "success",
+    "verified_commit": "ac4f7de0d8e7ef898fbe4965f2e979591f90ec05",
+    "checks": [
+      "exact published app and data/desnutricion_endes.json match the tested repository bytes",
+      "public browser smoke selects chronic malnutrition for 2025, reads national estimate 12.1%, and downloads the dated CSV"
+    ]
   }
 }
