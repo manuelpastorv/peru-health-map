@@ -38,7 +38,7 @@ def parse_pdf_row_values(line):
     if not match:
         return None, []
     label, data = match.group(1).strip(), match.group(2)
-    tokens = re.findall(r"\\d+", data)
+    tokens = re.findall(r"\d+", data)
     values = []
     index = 0
     while index < len(tokens):
@@ -269,6 +269,8 @@ def main():
                       "ready_to_activate": report["decision"]["ready_to_activate"]}, ensure_ascii=False))
     if not hash_ok or not shape_ok:
         raise RuntimeError("Retained source hashes or 25x11 data shape failed")
+    if not report["decision"]["pdf_cell_reconciliation_pass"]:
+        raise RuntimeError("Workbook values do not fully reconcile to all 25 PDF rows and annual totals")
 
 if __name__ == "__main__":
     main()
