@@ -91,13 +91,13 @@ $("more").addEventListener("click",renderFacilities);function exportMapFigure(){
   circle.setAttribute("cx",x);circle.setAttribute("cy",y);circle.setAttribute("r",cluster?16:5);circle.setAttribute("fill",cluster?"#176a53":"#ae4e35");circle.setAttribute("stroke","#fff");circle.setAttribute("stroke-width","2");root.append(circle);
   if(cluster&&icon.textContent.trim()){const label=document.createElementNS(ns,"text");label.setAttribute("x",x);label.setAttribute("y",y+4);label.setAttribute("text-anchor","middle");label.setAttribute("class","small");label.setAttribute("fill","#fff");label.textContent=icon.textContent.trim();root.append(label);}
  }
- const visibleLegend=[...document.querySelectorAll("#facilities-legend,#personnel-legend,#investment-legend,.anemia-legend")].filter(x=>!x.hidden&&getComputedStyle(x).display!=="none").map(x=>x.innerText.replace(/\\s+/g," ").trim()).filter(Boolean).join(" · ");
+ const visibleLegend=[...document.querySelectorAll("#facilities-legend,#personnel-legend,#investment-legend,.anemia-legend")].filter(x=>!x.hidden&&getComputedStyle(x).display!=="none").map(x=>x.innerText.replace(/\s+/g," ").trim()).filter(Boolean).join(" · ");
  addText(660,"Leyenda · "+(visibleLegend||"Las formas y colores representan la capa activa"),"small");
- const note=[$("territory-description")?.textContent,$("map-note")?.textContent].filter(Boolean).join(" · ").replace(/\\s+/g," ").trim();
+ const note=[$("territory-description")?.textContent,$("map-note")?.textContent].filter(Boolean).join(" · ").replace(/\s+/g," ").trim();
  const source=$("territory-source")?.textContent?.trim()||$("facilities-layer-state")?.textContent||"Fuente indicada en la ficha de la capa.";
  const disclaimer="Lectura descriptiva. El mapa no demuestra causalidad, disponibilidad de atención ni impacto territorial.";
  const footer=[note,source,disclaimer];
- let y=692;for(const line of footer.flatMap(t=>{const words=t.split(/\\s+/),rows=[];let row="";for(const word of words){if((row+" "+word).trim().length>155){rows.push(row);row=word;}else row=(row+" "+word).trim();}if(row)rows.push(row);return rows;})){addText(y,line,"small");y+=22;}
+ let y=692;for(const line of footer.flatMap(t=>{const words=t.split(/\s+/),rows=[];let row="";for(const word of words){if((row+" "+word).trim().length>155){rows.push(row);row=word;}else row=(row+" "+word).trim();}if(row)rows.push(row);return rows;})){addText(y,line,"small");y+=22;}
  const svg=new XMLSerializer().serializeToString(root),slug=territory.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"peru";
  download("peru-health-map-"+slug+"-"+activeLayer+(year?"-"+year:"")+".svg","image/svg+xml;charset=utf-8",svg);
 }
