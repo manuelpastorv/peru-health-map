@@ -57,7 +57,7 @@ jobs:
         if: github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-018-endes-malnutrition-source'
         run: node scripts/audit_endes_nutrition_source.cjs
       - name: Audit official SUSALUD F500.2 V.2 dataset
-        if: github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-020-susalud-capacity-source' && github.event.head_commit.message == 'PHA020_probe_source'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-020-susalud-capacity-source' && github.event.head_commit.message == 'PHA020_single_source_audit'
         run: |
           mkdir -p candidate
           npm install --no-save --ignore-scripts playwright@1.52.0
