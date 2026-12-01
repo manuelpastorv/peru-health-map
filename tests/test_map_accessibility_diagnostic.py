@@ -1,9 +1,12 @@
 import unittest
 import xml.etree.ElementTree as ET
 from urllib.parse import parse_qs,urlsplit
-from scripts.audit_map_accessibility_diagnostic import CANDIDATES,is_exception,make_url,summarize_csw
+from scripts.audit_map_accessibility_diagnostic import CANDIDATES,CSW_BASE,is_exception,make_url,summarize_csw
 
 class AccessibilityDiagnosticTests(unittest.TestCase):
+ def test_csw_query_uses_catalog_root_not_workspace_wcs(self):
+  url=make_url([("request","GetRecordById")],CSW_BASE)
+  self.assertEqual(urlsplit(url).path,"/geoserver/ows")
  def test_exact_resource_and_coverage_ids(self):
   self.assertEqual(CANDIDATES[0]["csw_id"],"Explorer:2020_walking_only_travel_time_to_healthcare")
   self.assertEqual(CANDIDATES[0]["coverage_id"],"Accessibility__202001_Global_Walking_Only_Travel_Time_To_Healthcare")
