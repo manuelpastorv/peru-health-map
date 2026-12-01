@@ -1,0 +1,39 @@
+{
+  "id": "PHA-024",
+  "runtime": "Agent Runtime Spec 1.3",
+  "parent_contract": "PHA-010",
+  "objective": "Test whether MINSA REUNIS's separate jurisdiction-level medicine-availability Power BI report exposes a reproducible summarized export suitable for transparent territorial analysis.",
+  "materially_distinct_from": "PHA-019 selected the public REUNIS report for availability by health establishment. PHA-024 opens only the separate report for Disponibilidad de Medicamentos – Ámbito Jurisdiccional, identified as a different Power BI report ID in the official REUNIS menu.",
+  "source": {
+    "publisher": "MINSA / REUNIS / DIGEMID SISMED",
+    "menu": "https://www.minsa.gob.pe/Reunis/?niv=5&op=3",
+    "report": "https://app.powerbi.com/view?r=eyJrIjoiOTQ4NThjODYtMmVlYS00OWNkLTg2ZTUtY2UwNzMxZDAwYjViIiwidCI6Ijc5MDVjMWZjLTkzM2MtNDUyYS04YjgzLWIyZTU2NDU1ZDE2YSIsImMiOjR9",
+    "report_label": "Disponibilidad de Medicamentos – Ámbito Jurisdiccional"
+  },
+  "attempt_budget": {
+    "max_attempts": 1,
+    "counting_rule": "One Chromium run against the exact jurisdictional Power BI report. It may inspect the page and perform one explicit summarized-data export. Do not visit the EESS report used in PHA-019 or the DIGEMID October 2026 page blocked in PHA-023."
+  },
+  "acceptance": [
+    "Record the report response status, title, report frame host/path, visible export controls and file download outcome.",
+    "If a summarized data file is explicitly offered, record its bytes, content type and SHA-256, then inspect field names, date period and jurisdiction coverage without retaining row values.",
+    "Never export underlying transaction-level or personal data.",
+    "Document any jurisdiction geography that cannot be linked unambiguously to UBIGEO.",
+    "Keep the medicine layer disabled unless the denominator, reporting period, geography and completeness are independently validated."
+  ],
+  "limits": [
+    "A public Power BI report is not automatically a stable data API or a complete census.",
+    "Missing jurisdictions and products are unknown, not zero.",
+    "Jurisdiction-level availability does not identify stock at every IPRESS or pharmacy.",
+    "A single availability percentage is not a patient-level guarantee of access.",
+    "No unsupported data or threshold may be inferred from an inaccessible or non-exportable visual."
+  ],
+  "status": "pending-single-jurisdiction-report-audit",
+  "implementation": {
+    "probe": "scripts/audit_reunis_jurisdictional_medicine_export.cjs",
+    "inspector": "scripts/inspect_reunis_jurisdictional_export.py",
+    "workflow_guard": "Source work runs only for the exact trigger commit message PHA024_single_jurisdiction_report_audit.",
+    "layer_enabled": false,
+    "no_repeat_rule": "Do not repeat this report URL if the one run fails or yields no summarized export. A later reporting period or materially different report requires a new bounded contract."
+  }
+}
