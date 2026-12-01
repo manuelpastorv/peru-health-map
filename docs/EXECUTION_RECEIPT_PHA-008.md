@@ -25,7 +25,13 @@ Los datos son estimaciones de encuesta y tienen incertidumbre muestral. La vista
 - `tests/health-engine.mjs`, `tests/browser-health.cjs`: pruebas del método y de interfaz.
 
 ## Estado de verificación
-Implementación en rama. Se completa al pasar CI, el navegador público y la comparación exacta de GitHub Pages. El humo de Pages debe comprobar el cruce sobre la geometría SERFOR real.
+**Completado y verificado en producción.** PHA-008 está en `main` en `c87d26e0c6795cf192d5c8cd96932ec7509405cd`. Pasaron las pruebas determinísticas, la identidad exacta de los archivos desplegados y el smoke test con Chromium sobre la URL pública y la geometría SERFOR real. El flujo publicado comprobó 24 unidades, el selector de periodo, la interacción del mapa y la descarga CSV.
+
+- [Aceptación determinística y de producto](https://github.com/manuelpastorv/peru-health-map/actions/runs/46583110584)
+- [Smoke test de GitHub Pages](https://github.com/manuelpastorv/peru-health-map/actions/runs/46583110566)
+- [Build y despliegue de Pages](https://github.com/manuelpastorv/peru-health-map/actions/runs/46583108517)
+
+El alcance sigue siendo descriptivo, departamental y no causal, con Lima excluida del polígono único. No equivale a completar las diez capas del contrato rector.
 
 ## Punto de retorno
 Base PHA-008: main tras cierre de PHA-007, commit `13475fd71c0edb4ce70e94c7d9049509cad344ee`.
