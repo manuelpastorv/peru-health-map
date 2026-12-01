@@ -28,7 +28,8 @@ test("personnel snapshot validates provenance, match quality, and aggregate shap
 test("ENDES anemia source data validates 25 departments plus separate Lima domains",()=>{
  const d=JSON.parse(readFileSync("data/anemia_endes.json","utf8"));
  assert.equal(endesAnemiaReady(d),true);
- assert.equal(d.units.length,26);
+ assert.equal(d.units.length,27);
+ assert.equal(endesAnemiaValue(d,"00",2025).value,34.9);
  assert.equal(endesAnemiaValue(d,"09",2025).value,38.6);
  assert.equal(endesAnemiaValue(d,"09",2025).ci95_lower,32.0);
  assert.equal(endesAnemiaValue(d,"09",2024).ci95_lower,null);
