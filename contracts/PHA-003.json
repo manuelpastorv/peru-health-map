@@ -1,0 +1,27 @@
+{
+  "id": "PHA-003",
+  "runtime": "Agent Runtime Spec 1.3 (2026-10-15)",
+  "perfil": "estandar",
+  "pregunta_real": "¿Puede cualquier persona explorar la evidencia sanitaria disponible mediante una sola interfaz geográfica y distinguir con claridad qué permite afirmar cada dato?",
+  "objetivo": "Hacer de Peru Health Map la experiencia principal para explorar el sistema sanitario por territorio, con la evidencia disponible contextualizada y las capas sin sustento verificable explícitamente bloqueadas.",
+  "north_star": "Convertir Peru Health Map en la representación visual abierta más útil, confiable y comprensible del sistema sanitario peruano y sus desigualdades territoriales.",
+  "alcance": {
+    "incluye": ["Experiencia cartográfica principal responsive", "Catálogo visible de las diez capas objetivo y estado de evidencia por capa", "Búsqueda de establecimientos, departamento, provincia y distrito con los campos ya integrados", "Ficha contextual de registros, fecha y fuente para el territorio seleccionado", "Controles de evolución y cruce desactivados hasta contar con datos geográficos y temporales compatibles", "Simulador de escenarios dentro de un panel del mapa, usando únicamente supuestos ingresados por la persona", "Mantener GitHub Pages, URL y arquitectura estática"],
+    "no_incluye": ["Inventar o adquirir indicadores no verificados", "Publicar la muestra histórica de 152 registros como actual u oficial", "Afirmar tiempos de viaje, disponibilidad, capacidad, cobertura o impacto", "Tratar una interfaz como sustituto de validación independiente de datos"]
+  },
+  "limites": ["Misma URL, repositorio y GitHub Pages", "Sin backend, rastreo, datos clínicos, claves ni APIs de pago", "Conservar secciones públicas existentes y linaje de datos oficiales descargables", "No activar una capa temática sin fuente, fecha, unidad territorial, método y comprobación reproducible", "Mantener la muestra visiblemente ilustrativa y sin exportación", "El simulador permanece hipotético y no se conecta a datos territoriales no validados"],
+  "permisos": ["Leer repositorio y fuentes públicas", "Crear rama aislada y PR", "Fusionar y publicar el cambio reversible en el sitio existente solo después de que los criterios de aceptación y CI pasen"],
+  "riesgo": {"datos":"publicos", "efecto":"publicacion reversible de interfaz", "salud":"informativo no clinico", "coste":"sin servicios de pago", "alcance":"repositorio designado"},
+  "done_when": [
+    {"id":"G1", "check":"La raíz abre el mapa interactivo como superficie principal; búsqueda y filtros territoriales están integrados en el espacio del mapa y no requieren ir a otra página.", "evidence":"Navegación de navegador y comprobación DOM."},
+    {"id":"G2", "check":"Aparecen las diez capacidades objetivo; las ocho capas temáticas sin datos comparables y los cuatro periodos históricos permanecen desactivados con explicación. El simulador abre dentro de un panel y solo usa supuestos explícitos de la persona.", "evidence":"Pruebas estáticas y estado del navegador."},
+    {"id":"G3", "check":"Al seleccionar un territorio, la ficha muestra registros, fuente y fecha sin inferir acceso, cobertura o disponibilidad.", "evidence":"Inspección determinista del flujo y selección de navegador."},
+    {"id":"G4", "check":"La muestra sigue rotulada como histórica e ilustrativa, no se exporta y no genera afirmaciones de disponibilidad.", "evidence":"Pruebas de regresión y estado visible."},
+    {"id":"G5", "check":"En móvil, el mapa y la búsqueda siguen utilizables y las rutas ciudadanas, de fuentes y herramientas previas continúan accesibles.", "evidence":"Navegación responsive y regresión de rutas."},
+    {"id":"G6", "check":"La versión revisada queda publicada en la URL GitHub Pages existente y el contenido público corresponde al commit aceptado.", "evidence":"Checks de Actions y verificación del sitio publicado."}
+  ],
+  "escalate_when": ["Se requiere cambiar reglas de aceptación de datos o permisos", "Falla repetidamente CI o el navegador sin evidencia nueva", "Hay conflicto entre requisitos", "No se puede verificar una fuente o método", "Un resultado sugeriría acceso, cobertura o calidad sanitaria sin evidencia"],
+  "presupuesto": {"max_intentos_por_unidad":3, "servicios_pagados":0},
+  "rollback": "b3cb5d1652e12e6ab10ec0840f817068287e3478",
+  "aceptacion_humana": "La solicitud del usuario autoriza este cambio en la página existente; la publicación se condiciona a CI y verificación del sitio. Validación sanitaria, impacto real y adopción externa quedan fuera de esta ejecución."
+}
