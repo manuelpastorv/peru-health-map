@@ -1,0 +1,40 @@
+name: PHA-031 MAP accessibility product identity comparison
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'contracts/PHA-031.json'
+      - 'contracts/PHA-030.json'
+      - 'scripts/audit_map_accessibility_identity.py'
+      - 'tests/test_map_accessibility_identity.py'
+      - 'contracts/PRODUCT_STATUS.md'
+      - 'README.md'
+      - 'docs/METODO.md'
+      - '.github/workflows/audit-map-accessibility-identity.yml'
+permissions:
+  contents: read
+jobs:
+  identity:
+    if: contains(github.event.head_commit.message, 'PHA-031')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install bounded in-memory GeoTIFF reader
+        run: python -m pip install --disable-pip-version-check rasterio==1.4.3
+      - name: Discover exact Explorer WCS IDs and compare bounded tiles
+        run: python scripts/audit_map_accessibility_identity.py
+      - name: Retain source metadata and comparison summary only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pha031-map-accessibility-identity
+          path: |
+            candidate/pha031_identity_comparison.json
+            candidate/pha031_root_capabilities.xml
+            candidate/pha031_describe_*.xml
+          if-no-files-found: error
+          retention-days: 14
