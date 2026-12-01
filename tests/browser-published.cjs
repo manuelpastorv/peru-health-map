@@ -1,0 +1,32 @@
+const {chromium}=require("playwright");
+const assert=require("node:assert/strict");
+(async()=>{
+ const browser=await chromium.launch({headless:true});
+ try{
+  for(const viewport of [{width:1366,height:900},{width:390,height:844}]){
+   const page=await browser.newPage({viewport});const errors=[];
+   page.on("pageerror",e=>errors.push(e.message));
+   await page.goto("https://manuelpastorv.github.io/peru-health-map/#atlas",{waitUntil:"domcontentloaded"});
+   await page.locator("#map.leaflet-container").waitFor({timeout:60000});
+   await page.waitForFunction(()=>document.getElementById("maternal-layer")&&!document.getElementById("maternal-layer").disabled,{timeout:60000});
+   await page.waitForFunction(()=>document.getElementById("anemia-layer")&&!document.getElementById("anemia-layer").disabled,{timeout:60000});
+   await page.locator("#maternal-layer").click();
+   await page.waitForFunction(()=>document.getElementById("maternal-panel").hidden===false);
+   await page.waitForFunction(()=>document.querySelectorAll("#map svg path").length>=25);
+   assert.match(await page.locator("#maternal-layer-state").innerText(),/3 indicadores/);
+   assert.match(await page.locator("#maternal-metrics").innerText(),/81,7%|81.7%/);
+   await page.selectOption("#maternal-year-main","2021");
+   assert.match(await page.locator("#map-note").innerText(),/2021/);
+   const [download]=await Promise.all([page.waitForEvent("download"),page.locator("#export").click()]);
+   assert.match(download.suggestedFilename(),/endes-salud-materna-prenatal_first-2021[.]csv/);
+   await page.locator("#anemia-layer").click();
+   await page.waitForFunction(()=>document.getElementById("anemia-panel").hidden===false);
+   await page.waitForFunction(()=>document.querySelectorAll("#map svg path").length>=25);
+   assert.match(await page.locator("#anemia-metrics").innerText(),/28[.,]4%|34[.,]9%/);
+   assert.deepEqual(errors,[]);
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
+   await page.close();
+  }
+  console.log("Published map smoke: maternal and anemia layers, live departmental geometry, time selector, CSV, desktop and mobile passed.");
+ }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});
