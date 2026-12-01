@@ -4,7 +4,7 @@ Estado a 2026-12-01. Este archivo distingue funciones desplegadas, datos candida
 
 ## Resultado honesto
 
-El contrato rector está **parcialmente implementado**. En producción están la oferta RENIPRESS y el personal reportado por HISMINSA en consulta externa. El simulador solo permite explorar supuestos escritos por la persona. Aún no existen análisis nacionales confiables de accesibilidad, suficiencia sanitaria, inversión vinculada a necesidad o cruces multicapas. Tampoco hay una serie territorial compatible para animar el mapa en el tiempo.
+El contrato rector continúa **parcialmente implementado**. Están integradas la oferta RENIPRESS, el personal reportado por HISMINSA en consulta externa y una capa ENDES de prevalencia departamental de anemia infantil con serie 2021–2025. La serie solo habilita evolución para ese indicador y esa unidad territorial. El simulador continúa usando supuestos ingresados por la persona. Aún no existen análisis nacionales confiables de accesibilidad, suficiencia sanitaria, inversión vinculada a necesidad o cruces multicapas.
 
 ## Diez capas objetivo
 
@@ -25,10 +25,10 @@ El contrato rector está **parcialmente implementado**. En producción están la
 
 - **Mapa principal:** cumplido como interfaz y capa de oferta, pero todavía no integra todas las capacidades del norte.
 - **Búsqueda territorial y establecimiento:** funcional para RENIPRESS; la capa HISMINSA acompaña filtros territoriales.
-- **Fuentes y método:** visibles para las capas desplegadas; cada capa adicional requiere ficha, corte, cobertura, diccionario y limitaciones.
-- **Cruce por UBIGEO:** no habilitado. Solo existe enlace IPRESS↔RENIPRESS para personal; no es aún un cruce de indicadores de necesidades.
-- **Historia:** bloqueada; no concatenar cortes con definiciones distintas ni sustituir años por muestras.
-- **Exportación:** CSV para selección de establecimientos y personal, con procedencia. Falta exportar gráficos compuestos/fuentes en un único artefacto.
+- **Fuentes y método:** visibles para capas desplegadas. ENDES indica la nueva directriz OMS 2024 / RM 251-2024-MINSA, escala departamental y precisión muestral; límites censales son referenciales. Cada capa adicional requiere ficha, corte, cobertura, diccionario y limitaciones.
+- **Cruce por UBIGEO:** no habilitado. Solo existe enlace IPRESS↔RENIPRESS para personal. ENDES se muestra en escala departamental, pero no se ha habilitado un cruce analítico por UBIGEO con oferta u otras necesidades.
+- **Historia:** parcial. La selección 2021–2025 actualiza la capa ENDES de anemia departamental. No existe un selector global que cambie todas las capas; HISMINSA mantiene un único corte. No concatenar periodos con definiciones distintas.
+- **Exportación:** CSV para establecimientos, personal y selección ENDES de anemia, con procedencia. Falta descargar el gráfico compuesto con sus fuentes en un único artefacto.
 - **Umbral de 30 segundos, móviles y accesibilidad:** pruebas de navegador cubren el flujo técnico, no sustituyen un estudio con usuarios ni validación móvil/tecnologías de asistencia.
 - **Infraestructura:** GitHub Pages y GitHub Actions; no backend ni claves.
 
