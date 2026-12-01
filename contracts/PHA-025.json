@@ -14,7 +14,8 @@
   "attempt_budget": {
     "max_attempts": 1,
     "counting_rule": "One Chromium run against this exact Power BI report. Inspect visible content and attempt one explicitly summarized-data export only. Do not repeat this report URL.",
-    "completed_source_runs": 0
+    "completed_source_runs": 1,
+    "run_id": 46619400241
   },
   "acceptance": [
     "Record HTTP status, title, rendered frame metadata, facility/availability/threshold terms and visible export controls.",
@@ -28,11 +29,27 @@
     "EESS identifiers and jurisdiction geography must map unambiguously to UBIGEO.",
     "The report is not a patient-level guarantee of medicine access."
   ],
-  "status": "pending-bounded-source-audit",
+  "status": "blocked-no-export-and-no-complete-geographic-data-attempt-budget-exhausted",
   "implementation": {
     "probe": "scripts/audit_reunis_eess_over80_export.cjs",
     "workflow_guard": "Only exact branch and commit message PHA025_single_eess_over80_audit trigger the source probe.",
     "layer_enabled": false,
     "no_repeat_rule": "One run; any later attempt requires materially new source access and a separate contract."
+  },
+  "source_audit": {
+    "status": "report-loads-with-partial-national-kpi-but-no-export",
+    "run_id": 46619400241,
+    "artifact_id": 15471178706,
+    "artifact_sha256": "0d02c7eaf1000c371addbfabd90328b993c53b5f1b1d6b4d16c3c62a161246b8",
+    "report_http_status": 200,
+    "report_title": "Microsoft Power BI",
+    "frame_host": "app.powerbi.com",
+    "visible_availability_jurisdiction_facility_and_threshold_terms": true,
+    "visible_export_terms": false,
+    "export_menu_opened": false,
+    "data_file_downloaded": false,
+    "raw_rows_retained": false,
+    "visible_kpi_snippet": "Durante el periodo Oct-26, a nivel PAÍS, el 79,67% (6.925 EE.SS.) tienen una disponibili…",
+    "finding": "The distinct report loads and exposes an incomplete country-level accessibility-availability card snippet for October 2026, but no summarized export or complete territorial table. The 79.67% and 6,925 facilities cannot safely be mapped or interpreted as a full denominator from the truncated accessible label. Because this is a >80% selected report, omitted establishments cannot be classified as having low availability. One source run is exhausted."
   }
 }
