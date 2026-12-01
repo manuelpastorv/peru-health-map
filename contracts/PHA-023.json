@@ -30,7 +30,7 @@
     "A reporting jurisdiction label is not an UBIGEO unless its geographic correspondence is verified.",
     "Availability percentages do not alone establish whether a specific patient can obtain a medicine."
   ],
-  "status": "pending-single-DIGEMID-report-audit",
+  "status": "single-DIGEMID-report-audit-triggered",
   "implementation": {
     "probe": "scripts/audit_digemid_medicine_availability.cjs",
     "inspector": "scripts/inspect_digemid_medicine_report.py",
