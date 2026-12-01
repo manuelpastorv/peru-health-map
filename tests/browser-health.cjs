@@ -31,7 +31,7 @@ async function localMapAssets(page){await page.route("https://unpkg.com/**",r=>{
    assert.match(await page.locator("#scenario-metrics").innerText(),/600/);
    const [download]=await Promise.all([page.waitForEvent("download"),page.locator("#scenario-export").click()]);assert.equal(download.suggestedFilename(),"escenario-materno-infantil.json");
    await page.locator("#clear-scenario").click();assert.equal(await page.locator("#scenario-result").isVisible(),false);await page.locator("#close-scenario").click();assert.equal(await page.locator("#map").isVisible(),true);
-   await page.locator("nav a[href='#fuentes']").click();assert.equal(await page.locator("#source-list article").count(),6);
+   await page.locator("nav a[href='#fuentes']").click();assert.equal(await page.locator("#source-list article").count(),7);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
    assert.deepEqual(errors,[]);
    await page.close();
@@ -41,7 +41,26 @@ async function localMapAssets(page){await page.route("https://unpkg.com/**",r=>{
   const rows=Array.from({length:1000},(_,i)=>({id:String(i+1),name:"Fixture "+i,department:i<500?"LIMA":"PUNO",province:"PRUEBA",district:"PRUEBA",state:"ACTIVO",category:"I-3",lat:-12.1+(i%10)/100,lng:-77.1+(i%10)/100}));
   await page.route("**/data/registry.json",r=>r.fulfill({json:{schema_version:1,status:"validated",snapshot_date:"2026-11-30",publisher:"TEST ONLY",raw_sha256:"a".repeat(64),quality:{records:1000},records:rows}}));
   await page.goto("http://127.0.0.1:8765/#atlas");await page.locator("#atlas-content").waitFor();await page.locator("#map.leaflet-container").waitFor();await page.waitForFunction(()=>document.getElementById("map-note").textContent.replace(/[^0-9]/g,"").startsWith("1000"));await page.selectOption("#department","PUNO");assert.match(await page.locator("#result-count").innerText(),/500/);assert.equal(await page.locator("#territory-title").innerText(),"PUNO");await page.locator("#search").fill("Fixture 999");assert.match(await page.locator("#result-count").innerText(),/1 de 1/);await page.close();
-  console.log("Browser checks: desktop, mobile, official-unavailable and test-only atlas branches passed.");
+  if(fs.existsSync("data/personnel.json")){
+   const page=await browser.newPage({viewport:{width:390,height:844}});await localMapAssets(page);
+   const errors=[];page.on("pageerror",e=>errors.push(e.message));
+   await page.goto("http://127.0.0.1:8765/#atlas",{waitUntil:"domcontentloaded"});
+   await page.waitForFunction(()=>{const b=document.getElementById("personnel-layer");return b&&!b.disabled;},{timeout:30000});
+   assert.match(await page.locator("#personnel-layer-state").innerText(),/HISMINSA/);
+   await page.locator("#personnel-layer").click();
+   await page.waitForFunction(()=>document.getElementById("map-note").textContent.includes("puntos para"));
+   assert.equal(await page.locator("#personnel-controls").isVisible(),true);
+   assert.match(await page.locator("#territory-description").innerText(),/no muestra vacantes/);
+   assert.match(await page.locator("#personnel-source-note").innerText(),/no cruzaron con RENIPRESS/);
+   const profession=await page.locator("#profession option").nth(1).getAttribute("value");
+   await page.selectOption("#profession",profession);
+   assert.match(await page.locator("#territory-source").innerText(),/HISMINSA/);
+   const [download]=await Promise.all([page.waitForEvent("download"),page.locator("#export").click()]);
+   assert.match(download.suggestedFilename(),/^personal-consulta-externa-2026-11-03\\.csv$/);
+   assert.deepEqual(errors,[]);
+   await page.close();
+  }
+  console.log("Browser checks: desktop, mobile, official-unavailable, test-only atlas, and official personnel layer passed.");
  }finally{if(browser)await browser.close();server.kill();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
 
