@@ -11,3 +11,16 @@ test("filters accent-insensitive search and preserves unmapped records",()=>{ass
 test("unavailable and fabricated incomplete registry never activate",()=>{assert.equal(registryReady({schema_version:1,status:"unavailable",records:[]}),false);assert.equal(registryReady({schema_version:1,status:"validated",records:rows}),false);});
 test("CSV formula injection is neutralized and lineage included",()=>{const x=csv([{...rows[0],name:"=1+1"}],{snapshot_date:"2026-11-30",source:"https://example.org",raw_sha256:"abc"});assert.match(x,/"'=1\+1"/);assert.match(x,/raw_sha256/);assert.match(x,/2026-11-30/);});
 test("no broken internal paths or removed legacy tools",()=>{const html=readFileSync("index.html","utf8");for(const p of ["portal.css","portal.mjs","health-engine.mjs","demo.html","tools/serviceflow/index.html","tools/budget-lab/index.html","tools/credito-claro/index.html"])assert.ok(readFileSync(p).length);assert.match(html,/No es un portal gubernamental/);});
+
+test("personnel snapshot validates provenance, match quality, and aggregate shape",()=>{
+ const records=Array.from({length:8000},(_,i)=>({id:String(i+1).padStart(8,"0"),profession_counts:{"MEDICO GENERAL":i===0?3:1}}));
+ const data={schema_version:1,status:"validated",snapshot_date:"2026-11-03",raw_sha256:"a".repeat(64),csv_sha256:"b".repeat(64),quality:{source_rows:230067,matched_row_rate:.999122,departments:25,profession_categories:59,linked_facilities:8000,unlinked_facilities:1},records,unmatched:[{}]};
+ assert.equal(personnelReady(data),true);
+ assert.deepEqual(professionList(data),["MEDICO GENERAL"]);
+ assert.equal(professionValue(records[0]),3);
+ assert.equal(professionValue(records[0],"MEDICO GENERAL"),3);
+ assert.equal(professionValue(records[0],"OBSTETRA"),0);
+ assert.equal(personnelReady({...data,raw_sha256:"bad"}),false);
+ assert.equal(personnelReady({...data,quality:{...data.quality,matched_row_rate:.9}}),false);
+ assert.equal(personnelReady({...data,records:[...records,{...records[0]}]}),false);
+});
