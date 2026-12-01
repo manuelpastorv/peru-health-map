@@ -6,7 +6,7 @@
   "candidate_source": {
     "publisher": "Ministerio de Economía y Finanzas (MEF)",
     "dataset": "Detalle de inversiones · información general 2001–2026",
-    "direct_url": "https://datosabiertos.mef.gob.pe/datasetfiles/DETALLE_INVERSIONES.csv",
+    "direct_url": "https://fs.datosabiertos.mef.gob.pe/datastorefiles/DETALLE_INVERSIONES.csv",
     "catalog_url": "https://datosabiertos.mef.gob.pe/dataset/detalle-de-inversiones",
     "license": "Open Data Commons Attribution License (ODC-By), per MEF catalog"
   },
