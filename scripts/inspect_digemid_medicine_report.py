@@ -56,7 +56,7 @@ def inspect_rows(rows, sheet_name, file_item):
         "source_jurisdiction_label": file_item.get("row")
     }
 
-source_files = [p for p in root.glob("pha023_digemid_*.*") if p.is_file()]
+source_files = [p for p in root.glob("pha023_digemid_*.*") if p.is_file() and p.name not in {"pha023_digemid_report_audit.json", "pha023_digemid_summary.json"}]
 for f in source_files:
     item = next((x for x in meta.get("files", []) if x.get("fileName") == str(f)), {})
     entry = {"name": f.name, "bytes": f.stat().st_size, "sha256": item.get("sha256"), "contentType": item.get("contentType"), "sheets": []}
