@@ -58,8 +58,8 @@ def main():
         for col in range(1, sheet.max_column + 1):
             value = sheet.cell(row_no, col).value
             match = re.search(r"20[0-9]{2}", str(value or "").strip())
-            if match and int(match.group(1)) in range(2007, 2023):
-                candidate[int(match.group(1))] = col
+            if match and int(match.group(0)) in range(2007, 2023):
+                candidate[int(match.group(0))] = col
         if set(target_years).issubset(candidate):
             header_row, years = row_no, candidate
             break
