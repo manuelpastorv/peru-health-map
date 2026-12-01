@@ -32,3 +32,32 @@ jobs:
       - run: npm install --no-save --ignore-scripts playwright@1.52.0 leaflet@1.9.4 leaflet.markercluster@1.5.3
       - run: npx playwright install --with-deps chromium
       - run: node tests/browser-health.cjs
+      - name: Verify deployed PHA-009 and PHA-011 assets
+        if: github.event_name == 'pull_request' && github.head_ref == 'health-intelligence/pha-011-live-verification'
+        shell: bash
+        run: |
+          set -eu
+          base=https://manuelpastorv.github.io/peru-health-map
+          paths='index.html portal.mjs portal.css health-engine.mjs data/registry.json data/personnel.json.gz data/anemia_endes.json data/salud_materna_endes.json data/inversion_salud_mef.json'
+          for attempt in $(seq 1 12); do
+            ok=1
+            for path in $paths; do
+              live="/tmp/live-$(echo "$path" | tr '/.' '--')"
+              if ! curl --fail --silent --show-error --max-time 15 "$base/$path?verify=$GITHUB_SHA" -o "$live" || ! cmp -s "$path" "$live"; then
+                ok=0
+                break
+              fi
+            done
+            if [ "$ok" -eq 1 ]; then
+              echo "Published app and official snapshots match this tested main-based branch."
+              break
+            fi
+            if [ "$attempt" -eq 12 ]; then
+              echo "::error::GitHub Pages assets do not match the tested source."
+              exit 1
+            fi
+            sleep 10
+          done
+      - name: Exercise published map desktop and mobile
+        if: github.event_name == 'pull_request' && github.head_ref == 'health-intelligence/pha-011-live-verification'
+        run: node tests/browser-published.cjs
