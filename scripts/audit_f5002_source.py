@@ -105,7 +105,7 @@ def read_table(payload, resource_name, content_type):
                 return read_xlsx(zf.read(chosen))
             data = zf.read(chosen)
             return read_csv(data)
-    if payload[:2] == b"\\x1f\\x8b":
+    if payload[:2] == b"\x1f\x8b":
         import gzip
         return read_csv(gzip.decompress(payload))
     if payload[:2] == b"PK" and resource_name.lower().endswith(".xlsx"):
@@ -176,7 +176,7 @@ def main():
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
         json.dump(summary, f, ensure_ascii=False, indent=2)
-        f.write("\\n")
+        f.write("\n")
     print(json.dumps(summary, ensure_ascii=False, indent=2))
 
 if __name__ == "__main__":
