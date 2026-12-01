@@ -142,14 +142,18 @@ def main():
             pdf_header_positions = [header_line.find(str(year)) for year in target_years]
             break
     if pdf_header_positions and all(pos >= 0 for pos in pdf_header_positions):
+        centers = [pos + 2 for pos in pdf_header_positions]
+        boundaries = [round(centers[0] - (centers[1] - centers[0]) / 2)]
+        boundaries.extend(round((left + right) / 2) for left, right in zip(centers, centers[1:]))
+        boundaries.append(round(centers[-1] + (centers[-1] - centers[-2]) / 2))
         aliases = sorted({**CANONICAL, **ALIASES}.items(), key=lambda item: len(item[0]), reverse=True)
         for page_no in relevant:
             for line in pages[page_no - 1].splitlines():
                 key = fold(line)
                 values = []
-                for index, start in enumerate(pdf_header_positions):
-                    end = pdf_header_positions[index + 1] if index + 1 < len(pdf_header_positions) else None
-                    digits = re.sub(r"[^0-9]", "", line[start:end] if end else line[start:])
+                for index in range(len(target_years)):
+                    raw = line[boundaries[index]:boundaries[index + 1]]
+                    digits = re.sub(r"[^0-9]", "", raw)
                     values.append(int(digits) if digits else None)
                 if key.startswith("TOTAL"):
                     pdf_total = values
