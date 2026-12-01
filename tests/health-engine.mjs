@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {registryReady,filterRecords,breakdown,stats,validPoint,csv,compareScenario,personnelReady,professionList,professionValue,endesAnemiaReady,endesAnemiaValue,endesAnemiaCsv,maternalReady,maternalValue,maternalCsv,endesCrossJoin,endesCrossCsv,investmentReady,investmentValue,investmentCsv} from "../health-engine.mjs";
+import {registryReady,filterRecords,breakdown,stats,validPoint,csv,compareScenario,personnelReady,professionList,professionValue,endesAnemiaReady,endesAnemiaValue,endesAnemiaCsv,endesNutritionReady,endesNutritionValue,endesNutritionCsv,maternalReady,maternalValue,maternalCsv,endesCrossJoin,endesCrossCsv,investmentReady,investmentValue,investmentCsv} from "../health-engine.mjs";
 const input={target:"1000",baseline:"400",a_slots:"1000",a_util:"70",a_cost:"10000",b_slots:"300",b_util:"50",b_cost:"2000"};
 test("scenario clamps to unmet population and preserves sensitivity",()=>{const x=compareScenario(input);assert.equal(x.gap,600);assert.equal(x.a.additional,600);assert.equal(x.a.coverage,100);assert.equal(x.b.additional,150);assert.equal(x.b.low,120);assert.equal(x.b.high,180);});
 test("missing, invalid, or impossible assumptions are rejected",()=>{for(const v of [{target:""},{baseline:"1001"},{a_util:"101"},{a_slots:"2.5"},{b_cost:"-1"}])assert.throws(()=>compareScenario({...input,...v}));});
@@ -49,6 +49,27 @@ test("ENDES export records source and leaves earlier-year uncertainty blank",()=
  assert.match(csv,/15M/);
  assert.equal(csv.split("\r\n").length,28);
  assert.equal(endesAnemiaValue(d,"09",2024).ci95_lower,null);
+});
+
+test("ENDES chronic malnutrition validates official district domains and precision flags",()=>{
+ const d=JSON.parse(readFileSync("data/desnutricion_endes.json","utf8"));
+ assert.equal(endesNutritionReady(d),true);
+ assert.equal(d.units.length,27);
+ assert.equal(endesNutritionValue(d,"00",2025).value,12.1);
+ assert.equal(endesNutritionValue(d,"09",2025).value,20.3);
+ assert.equal(endesNutritionValue(d,"09",2025).ci95_lower,15.9);
+ assert.equal(endesNutritionValue(d,"09",2024).ci95_lower,null);
+ assert.equal(endesNutritionValue(d,"04",2025).referential,true);
+ assert.equal(endesNutritionValue(d,"01",2025).referential,false);
+ assert.equal(endesNutritionValue(d,"15M",2025).name,"Lima Metropolitana");
+ assert.equal(endesNutritionValue(d,"15R",2025).name,"Departamento de Lima (excluye Lima Metropolitana)");
+ assert.equal(endesNutritionValue(d,"15",2025),null);
+ const csv=endesNutritionCsv(d,2025,["09"]);
+ assert.match(csv,/referential_estimate/);
+ assert.match(csv,/desnutrición crónica/);
+ assert.match(csv,/15\.9/);
+ assert.equal(endesNutritionReady({...d,units:d.units.slice(1)}),false);
+ assert.equal(endesNutritionReady({...d,units:d.units.map((u,i)=>i?u:{...u,referential_years:[2030]})}),false);
 });
 
 test("ENDES maternal indicators validate 27 domains and return only published 2025 precision",()=>{
