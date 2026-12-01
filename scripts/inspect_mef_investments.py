@@ -11,7 +11,7 @@ from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
-DEFAULT_URL = "https://datosabiertos.mef.gob.pe/datasetfiles/DETALLE_INVERSIONES.csv"
+DEFAULT_URL = "https://fs.datosabiertos.mef.gob.pe/datastorefiles/DETALLE_INVERSIONES.csv"
 RELEVANT = re.compile(r"SECTOR|FUNCION|DEPARTAMENTO|PROVINCIA|DISTRITO|UBIGEO|LATITUD|LONGITUD|COSTO|PIM|DEVEN|CODIGO_UN|CUI|NOMBRE_IN", re.I)
 FUNCTION = re.compile(r"FUNCION|FUNCIÓN|NOMBRE_FUNCION|DES_FUNCION", re.I)
 GEO = re.compile(r"UBIGEO|DEPARTAMENTO|PROVINCIA|DISTRITO|LATITUD|LONGITUD", re.I)
@@ -26,7 +26,7 @@ def main():
     with urllib.request.urlopen(request,timeout=120) as response:
         content_type=response.headers.get("Content-Type","")
         raw=response.read()
-    if len(raw)<1024 or raw.lstrip().startswith(b"<!DOCTYPE html") or raw.lstrip().startswith(b"<html"):
+    if len(raw)<1024 or raw.lstrip()[:1024].lower().startswith((b"<!doctype html", b"<html")):
         raise SystemExit(f"Source did not return a CSV: content-type={content_type}, bytes={len(raw)}")
     digest=hashlib.sha256(raw).hexdigest()
     text=raw.decode("utf-8-sig",errors="replace")
