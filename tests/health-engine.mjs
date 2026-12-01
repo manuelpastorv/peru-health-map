@@ -1,0 +1,13 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {registryReady,filterRecords,breakdown,stats,validPoint,csv,compareScenario} from "../health-engine.mjs";
+const input={target:"1000",baseline:"400",a_slots:"1000",a_util:"70",a_cost:"10000",b_slots:"300",b_util:"50",b_cost:"2000"};
+test("scenario clamps to unmet population and preserves sensitivity",()=>{const x=compareScenario(input);assert.equal(x.gap,600);assert.equal(x.a.additional,600);assert.equal(x.a.coverage,100);assert.equal(x.b.additional,150);assert.equal(x.b.low,120);assert.equal(x.b.high,180);});
+test("missing, invalid, or impossible assumptions are rejected",()=>{for(const v of [{target:""},{baseline:"1001"},{a_util:"101"},{a_slots:"2.5"},{b_cost:"-1"}])assert.throws(()=>compareScenario({...input,...v}));});
+test("zero increment does not divide by zero",()=>{assert.equal(compareScenario({...input,baseline:"1000"}).a.costPer,null);});
+const rows=[{id:"01",name:"Clínica A",department:"LIMA",province:"LIMA",district:"LINCE",state:"ACTIVO",category:"I-3",lat:-12.1,lng:-77.1},{id:"02",name:"Puesto B",department:"PUNO",state:"",lat:null,lng:null}];
+test("filters accent-insensitive search and preserves unmapped records",()=>{assert.equal(filterRecords(rows,{search:"clinica"}).length,1);assert.equal(filterRecords(rows,{department:"PUNO"}).length,1);assert.deepEqual(stats(rows),{records:2,mapped:1,active:1,unknown:1});assert.equal(validPoint(rows[1]),false);assert.equal(breakdown(rows).reduce((a,b)=>a+b.count,0),2);});
+test("unavailable and fabricated incomplete registry never activate",()=>{assert.equal(registryReady(JSON.parse(readFileSync("data/registry.json","utf8"))),false);assert.equal(registryReady({schema_version:1,status:"validated",records:rows}),false);});
+test("CSV formula injection is neutralized and lineage included",()=>{const x=csv([{...rows[0],name:"=1+1"}],{snapshot_date:"2026-11-30",source:"https://example.org",raw_sha256:"abc"});assert.match(x,/"'=1\+1"/);assert.match(x,/raw_sha256/);assert.match(x,/2026-11-30/);});
+test("no broken internal paths or removed legacy tools",()=>{const html=readFileSync("index.html","utf8");for(const p of ["portal.css","portal.mjs","health-engine.mjs","demo.html","tools/serviceflow/index.html","tools/budget-lab/index.html","tools/credito-claro/index.html"])assert.ok(readFileSync(p).length);assert.match(html,/No es un portal gubernamental/);});

@@ -1,0 +1,42 @@
+import importlib.util
+import unittest
+from pathlib import Path
+
+spec = importlib.util.spec_from_file_location("refresh", Path(__file__).resolve().parents[1] / "scripts" / "refresh_registry.py")
+m = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(m)
+
+HEADER = "COD_IPRESS;NOMBRE;DEPARTAMENTO;PROVINCIA;DISTRITO;ESTADO;CATEGORIA;LATITUD;LONGITUD\n"
+ROW = "000001;Establecimiento prueba;LIMA;LIMA;LINCE;ACTIVO;I-3;-12.1;-77.1\n"
+
+class RegistryTests(unittest.TestCase):
+    def normalize(self, data):
+        return m.normalize(data.encode(), "https://www.datosabiertos.gob.pe/sites/default/files/RENIPRESS_30-11-2026.csv", "2026-11-30", minimum=1, required_departments={"LIMA"})
+    def test_success(self):
+        x = self.normalize(HEADER + ROW)
+        self.assertEqual(x["records"][0]["id"], "000001")
+        self.assertEqual(x["quality"]["valid_coordinates"], 1)
+        self.assertEqual(len(x["raw_sha256"]), 64)
+    def test_duplicate_rejected(self):
+        with self.assertRaises(ValueError):
+            self.normalize(HEADER + ROW + ROW.replace("000001", "1"))
+    def test_invalid_point_preserved(self):
+        x = self.normalize(HEADER + ROW.replace("-12.1", "999"))
+        self.assertIsNone(x["records"][0]["lat"])
+        self.assertEqual(x["quality"]["missing_or_invalid_coordinates"], 1)
+    def test_schema_fail_closed(self):
+        with self.assertRaises(ValueError):
+            self.normalize((HEADER + ROW).replace("COD_IPRESS", "UNKNOWN"))
+    def test_small_snapshot_rejected(self):
+        with self.assertRaises(ValueError):
+            m.normalize((HEADER + ROW).encode(), m.CATALOG, "2026-11-30")
+    def test_allowlist_and_date(self):
+        with self.assertRaises(ValueError):
+            m.trusted("https://evil.example/RENIPRESS_30-11-2026.csv")
+        self.assertEqual(m.date_from_url("https://www.datosabiertos.gob.pe/sites/default/files/RENIPRESS_30-11-2026.csv"), "2026-11-30")
+    def test_missing_territory_rejected(self):
+        with self.assertRaises(ValueError):
+            self.normalize(HEADER + ROW.replace(";LINCE;", ";;"))
+
+if __name__ == "__main__":
+    unittest.main()
