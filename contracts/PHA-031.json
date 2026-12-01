@@ -1,0 +1,84 @@
+{
+  "id": "PHA-031",
+  "runtime": "Agent Runtime Spec 1.3",
+  "parent_contract": "PHA-030",
+  "objective": "Discover the official Explorer WCS resources linked by the two MAP CSW records, then compare them pixel-for-pixel with the Accessibility WCS coverages in two distant Peruvian 1-degree windows for each mode.",
+  "question_real": "Are the CSW-described Explorer product and the similarly named Accessibility WCS layer the same raster product, and is there an explicit metadata bridge that explains the generic WCS range unit?",
+  "evidence_from_pha030": {
+    "csw_followup_run": 46660899340,
+    "artifact_id": 15493738375,
+    "walking": {
+      "resource_id": "Explorer:2020_walking_only_travel_time_to_healthcare",
+      "sha256": "4f1197756201ae5c3899234e6dc19f34cbef054164c438351b498347cd042f1e",
+      "title": "Walking-only travel time to healthcare map without access to motorized transport",
+      "abstract_confirms": "Estimated travel time in minutes, nearest geolocated hospitals/clinics, facilities collected mid-2019; walking model assumes 5 km/h on roads and 1 km/h on water.",
+      "exact_accessibility_wcs_id_present": false
+    },
+    "motorized": {
+      "resource_id": "Explorer:2020_motorized_travel_time_to_healthcare",
+      "sha256": "3d4253c305c0ce8826313f6b84504f8e159e3cf408833a28835bd44953783b7a",
+      "title": "Global travel time to healthcare map with access to motorized transport",
+      "abstract_confirms": "Estimated travel time in minutes to nearest geolocated hospitals/clinics, facilities collected mid-2019; optimal motorized movement-rate assumptions.",
+      "exact_accessibility_wcs_id_present": false
+    },
+    "csw_license": "No explicit reuse license or rights constraint found in the parsed exact records.",
+    "accessibility_wcs_discrepancy": "DescribeCoverage declares band GRAY_INDEX with unit W.m-2.Sr-1, not minutes.",
+    "prior_tile_checks": "The PHA-030 diagnostic tile succeeded for both modes: 120x120, EPSG:4326, exact 1/120 degree grid/bounds, 14,400 finite nonnegative cells each; TIFF hashes walking 5dd536bd1a5099e1562d669ceff41db064e7b142272a9302d7d2fcf40ca9ff06 and motorized 5ab154ea6327458f48ae465517e9b21fa98049294bb949d39b87f9273c1ff8ff."
+  },
+  "sources": [
+    {
+      "publisher": "Malaria Atlas Project",
+      "title": "Accessibility to Healthcare",
+      "url": "https://malariaatlas.org/project-resources/accessibility-to-healthcare/",
+      "finding": "Official page links its 2020 walking-only and motorized products, 1 km resolution and download records. WCS identity and terms remain to verify."
+    },
+    {
+      "publisher": "Malaria Atlas Project GeoServer CSW",
+      "url": "https://data.malariaatlas.org/geoserver/ows",
+      "finding": "Exact CSW GetRecordById records returned titles, methodology abstracts, a WMS Explorer layer, direct GeoTIFF download references and subsubcategory accessibility_(2019), but not the literal Accessibility WCS CoverageId."
+    },
+    {
+      "publisher": "Malaria Atlas Project WCS Accessibility",
+      "url": "https://data.malariaatlas.org/geoserver/Accessibility/ows",
+      "finding": "Exact layer ids from PHA-028/029. Generic WCS range metadata conflicts with product description."
+    }
+  ],
+  "bounded_probe": {
+    "requests": [
+      "One root WCS 2.0.1 GetCapabilities against the official GeoServer root; preserve complete inventory and hash.",
+      "DescribeCoverage only for exact Explorer CoverageIds actually present in that inventory; never convert or invent IDs.",
+      "For each mode, retrieve one 1-degree tile from the exact Explorer coverage and its Accessibility coverage in each of two windows: Lima area lon[-76,-75],lat[-13,-12], and Amazon region lon[-74,-73],lat[-4,-3]. Total ceiling 8 raster requests."
+    ],
+    "max_attempts_per_request": 2,
+    "timeout_seconds": 90,
+    "max_metadata_response_bytes": 10485760,
+    "max_tile_response_bytes": 5242880,
+    "artifact_policy": "Retain raw capabilities and exact DescribeCoverage XML plus JSON summaries, hashes and pixel-comparison statistics. Process all rasters in memory only; do not write/upload TIFFs, arrays or value tables."
+  },
+  "acceptance": [
+    "Discover Explorer identifiers only from root GetCapabilities and require a unique exact candidate per mode before any DescribeCoverage/tile call.",
+    "Compare Explorer and Accessibility windows for exact CRS, dimensions, transform, bounds, masks/nodata and all valid pixel values; report equality fraction, maximum/median absolute difference, hashes and dtype.",
+    "Use DescribeCoverage-declared axis labels and CRS for subsets; fail closed when axes are absent or do not identify latitude/longitude.",
+    "Retain exact CSW/WMS/WCS identifiers and metadata links; state whether a producer document links them literally.",
+    "Do not treat matching samples as proof of global identity, license, population weighting, or observed journeys.",
+    "Keep accessibility disabled unless source identity, units and specific reuse terms are resolved for the exact data served."
+  ],
+  "decision_gate": {
+    "activation_status": "blocked-until-exact-identity-units-and-terms-are-verified",
+    "if_pixel_identity": "Two distant matching windows support empirical equivalence but do not prove global identity or transfer a license; use only if an official manifest explicitly links these layers.",
+    "if_no_explorer_coverage": "Record no exact Explorer WCS match; do not convert punctuation or infer alias from similar title.",
+    "if_unit_conflict_persists": "Keep both modes disabled and request source-author clarification through an authorized channel."
+  },
+  "limits": [
+    "Two 1-degree windows are diagnostic, not national coverage validation.",
+    "Matching pixel samples do not establish a compatible population raster or population-weighted summaries.",
+    "Official product documentation describes modeled times, not observed journeys or current RENIPRESS access."
+  ],
+  "implementation": {
+    "workflow": ".github/workflows/audit-map-accessibility-identity.yml",
+    "probe": "scripts/audit_map_accessibility_identity.py",
+    "tests": "tests/test_map_accessibility_identity.py",
+    "artifact": "pha031-map-accessibility-identity"
+  },
+  "status": "prepared"
+}

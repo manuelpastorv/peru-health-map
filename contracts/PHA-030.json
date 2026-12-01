@@ -79,7 +79,7 @@
     "tests": "tests/test_map_accessibility_diagnostic.py",
     "artifact": "pha030-map-accessibility-diagnostic"
   },
-  "status": "diagnostic-tile-complete-csw-record-followup-pending",
+  "status": "diagnostic-complete-product-identity-and-terms-blocked",
   "csw_metadata_probe_correction": {
     "finding": "The first PHA-030 run accidentally sent CSW GetRecordById requests to the Accessibility workspace WCS endpoint; both HTTP 200 responses contained an empty GetRecordByIdResponse and therefore no metadata record.",
     "evidence": {
@@ -90,5 +90,59 @@
     },
     "corrected_endpoint": "https://data.malariaatlas.org/geoserver/ows",
     "remaining_budget": "One corrected CSW GetRecordById request per exact CSW ResourceId; no repeat of the WCS tile requests."
+  },
+  "execution_results": {
+    "first_run": {
+      "run_id": 46660280953,
+      "artifact_id": 15493368996,
+      "status": "success-but-csw-empty",
+      "finding": "The CSW request mistakenly targeted the Accessibility workspace endpoint; both HTTP 200 responses were empty GetRecordByIdResponse documents. Both diagnostic tiles nevertheless validated."
+    },
+    "corrected_run": {
+      "run_id": 46660899340,
+      "artifact_id": 15493738375,
+      "status": "success",
+      "csw_endpoint": "https://data.malariaatlas.org/geoserver/ows",
+      "csw": [
+        {
+          "mode": "walking_only",
+          "resource_id": "Explorer:2020_walking_only_travel_time_to_healthcare",
+          "bytes": 4122,
+          "sha256": "4f1197756201ae5c3899234e6dc19f34cbef054164c438351b498347cd042f1e",
+          "record_present": true,
+          "exact_accessibility_wcs_id_present": false,
+          "title": "Walking-only travel time to healthcare map without access to motorized transport",
+          "finding": "Estimated travel time in minutes to nearest geolocated hospitals/clinics; facilities were collected mid-2019; walking speeds assume 5 km/h on roads and 1 km/h on water."
+        },
+        {
+          "mode": "motorized",
+          "resource_id": "Explorer:2020_motorized_travel_time_to_healthcare",
+          "bytes": 4032,
+          "sha256": "3d4253c305c0ce8826313f6b84504f8e159e3cf408833a28835bd44953783b7a",
+          "record_present": true,
+          "exact_accessibility_wcs_id_present": false,
+          "title": "Global travel time to healthcare map with access to motorized transport",
+          "finding": "Estimated travel time in minutes to nearest geolocated hospitals/clinics; facilities were collected mid-2019 and motorized speeds are assumptions."
+        }
+      ],
+      "tiles": [
+        {
+          "mode": "walking_only",
+          "bytes": 65940,
+          "sha256": "5dd536bd1a5099e1562d669ceff41db064e7b142272a9302d7d2fcf40ca9ff06",
+          "crs": "EPSG:4326",
+          "grid": "120x120; 1/120-degree; requested bounds exact; 14,400 finite/nonnegative cells; GeoTIFF NoData -9999."
+        },
+        {
+          "mode": "motorized",
+          "bytes": 65940,
+          "sha256": "5ab154ea6327458f48ae465517e9b21fa98049294bb949d39b87f9273c1ff8ff",
+          "crs": "EPSG:4326",
+          "grid": "120x120; 1/120-degree; requested bounds exact; 14,400 finite/nonnegative cells; GeoTIFF NoData -9999."
+        }
+      ],
+      "exact_layer_reuse_terms": "No explicit license/use constraint found in either CSW response. Earth Engine CC BY 4.0 does not transfer without a proven link.",
+      "duplicate_request_note": "The corrected run re-executed both diagnostic tile requests because the workflow reruns the complete script when the CSW endpoint is corrected. Resulting TIFF hashes exactly match the first run, so the two-request per mode limit was consumed; no more PHA-030 tile requests are allowed."
+    }
   }
 }
