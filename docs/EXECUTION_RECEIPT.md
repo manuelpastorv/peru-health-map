@@ -12,3 +12,6 @@
 
 ## Iteración 1
 [Run 46561588240](https://github.com/manuelpastorv/peru-health-map/actions/runs/46561588240): determinístico SUCCESS (sintaxis, Node y Python); navegador FAILURE antes de ejecutar tests, por Ubuntu 26.04 incompatible con Playwright 1.52.0. Corrección: fijar Ubuntu 24.04, separar fixture de estado no disponible del snapshot real y validar redirecciones antes de acceder a un host. Nueva ejecución requerida.
+
+## Iteración 2
+[Run 46561721102](https://github.com/manuelpastorv/peru-health-map/actions/runs/46561721102), commit ec352f7a87c01a85057405b16425058d5de29fb1: ambos jobs SUCCESS; 10/10 Node + 7/7 Python, navegador Chromium en escritorio y móvil, navegación, simulación, exportación, fallback y atlas con fixture interceptado. Se agrega un intento de adquisición independiente en la rama y una comprobación HTTP post-merge de GitHub Pages; la evidencia de ese intento y publicación se mantiene en Actions/PR. No se cambia el contrato ni se declara disponible el registro hasta validar el archivo real.

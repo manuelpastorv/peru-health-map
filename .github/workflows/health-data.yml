@@ -1,5 +1,7 @@
 name: Acquire RENIPRESS candidate
 on:
+  push:
+    branches: ['health-intelligence/**']
   workflow_dispatch:
     inputs:
       csv_url:
@@ -15,7 +17,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   acquire:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
