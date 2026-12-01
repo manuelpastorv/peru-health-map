@@ -14,7 +14,7 @@ from pathlib import Path
 
 DEFAULT_URL = "https://fs.datosabiertos.mef.gob.pe/datastorefiles/DETALLE_INVERSIONES.csv"
 DEFAULT_DICTIONARY_URL = "https://fs.datosabiertos.mef.gob.pe/datastorefiles/Detalle_Inversiones_Diccionario.csv"
-DICTIONARY_API_URL = "https://www.datosabiertos.gob.pe/api/action/datastore/search.json?resource_id=f36f4080-334f-4c57-acbf-d62931cc8d77&limit=1000"
+DICTIONARY_API_URL = "https://www.datosabiertos.gob.pe/api/1/metastore/schemas/dataset/items/f33a5e73-a444-40d8-906e-0fb156e1af78?show-reference-ids"
 RELEVANT = re.compile(r"SECTOR|FUNCION|DEPARTAMENTO|PROVINCIA|DISTRITO|UBIGEO|LATITUD|LONGITUD|COSTO|PIM|DEV|CODIGO_UN|CUI|NOMBRE_IN|ANIO_PROCESO", re.I)
 FUNCTION = re.compile(r"FUNCION|FUNCIÓN|NOMBRE_FUNCION|DES_FUNCION", re.I)
 GEO = re.compile(r"UBIGEO|DEPARTAMENTO|PROVINCIA|DISTRITO|LATITUD|LONGITUD", re.I)
@@ -85,12 +85,13 @@ def main():
         try:
             api_raw, api_meta = download(DICTIONARY_API_URL)
             api_payload = json.loads(api_raw.decode("utf-8"))
-            if not api_payload.get("success") or not isinstance(api_payload.get("result", {}).get("records"), list):
-                raise ValueError("Official DKAN datastore API returned no dictionary records")
-            dictionary_reader = api_payload["result"]["records"]
-            dictionary_headers = sorted({key for row in dictionary_reader for key in row})
-            dictionary_raw = api_raw
-            dictionary_source = {**api_meta, "format": "official DKAN JSON API", "resource_id": "f36f4080-334f-4c57-acbf-d62931cc8d77"}
+            distributions = api_payload.get("distribution", [])
+            dist = next((item for item in distributions if "diccionario" in (item.get("title", "") + " " + item.get("downloadURL", "")).casefold()), None)
+            if not dist or not dist.get("downloadURL"):
+                raise ValueError("Official DKAN metadata has no downloadable dictionary distribution")
+            dictionary_raw, dictionary_file_meta = download(dist["downloadURL"])
+            dictionary_reader, dictionary_headers, dictionary_dialect = read_csv(dictionary_raw, "data dictionary")
+            dictionary_source = {"metadata_api": api_meta, "distribution": dist, "file": dictionary_file_meta}
             dictionary_error = None
         except Exception as api_exc:
             dictionary_raw = b""
@@ -214,7 +215,7 @@ def main():
         "health_department_aggregates": aggregates,
         "dictionary_headers": dictionary_headers,
         "dictionary_sample_rows": dictionary_rows,
-        "dictionary_definition_method": "Downloaded CSV dictionary or official DKAN datastore API records; unavailable blocks layer activation.",
+        "dictionary_definition_method": "Downloaded CSV linked from official DKAN dataset metadata; unavailable blocks layer activation.",
         "acceptance_gates": gates
     }
     path = Path(args.output)
