@@ -1,0 +1,67 @@
+{
+  "id": "PHA-008",
+  "runtime": "Agent Runtime Spec 1.3",
+  "objective": "Habilitar un cruce territorial reproducible de anemia infantil y un indicador materno ENDES en un mismo mapa, conservando la comparación histórica y mostrando exactamente cómo se forman los grupos descriptivos.",
+  "question_real": "¿Qué departamentos combinan prevalencia de anemia infantil relativamente alta y valores relativamente bajos del indicador materno seleccionado en el mismo año ENDES?",
+  "inputs": {
+    "anemia": "data/anemia_endes.json",
+    "maternal": "data/salud_materna_endes.json",
+    "years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "indicators": [
+      "prenatal_first",
+      "prenatal_6plus",
+      "institutional_birth"
+    ],
+    "geographic_key": "código departamental de 2 dígitos compartido por ambos snapshots"
+  },
+  "method": {
+    "join": "Unión exacta por código departamental ENDES; no se agregan ni imputan registros.",
+    "population": "24 dominios comparables: 23 departamentos distintos de Lima más Callao; el total Perú no se mezcla con estimaciones subnacionales.",
+    "lima": "Se excluyen 15M y 15R del mapa bivariado y de sus medianas; ambas estimaciones se mantienen separadas en sus capas originales.",
+    "thresholds": "Para el año elegido, se calcula la mediana simple entre los 24 valores departamentales válidos de cada indicador. Anemia alta significa estrictamente mayor que su mediana; indicador materno bajo significa estrictamente menor que su mediana.",
+    "groups": [
+      "both",
+      "anemia",
+      "maternal",
+      "neither"
+    ]
+  },
+  "sources": [
+    {
+      "publisher": "INEI",
+      "dataset": "ENDES 2025 · anemia infantil, cuadro 06.1A",
+      "url": "https://proyectos.inei.gob.pe/endes/2025/ppr/Informe_Indicadores_de_Resultados_de_los_Programas_Presupuestales_ENDES_2025.pdf",
+      "catalog": "https://www.datosabiertos.gob.pe/dataset/encuesta-demogr%C3%A1fica-y-de-salud-familiar-endes-2025-instituto-nacional-de-estad%C3%ADstica-e-5",
+      "license": "ODbL según ficha ENDES 2025"
+    },
+    {
+      "publisher": "INEI",
+      "dataset": "ENDES 2025 · salud materna, cuadros 27A, 32A y 33A",
+      "url": "https://proyectos.inei.gob.pe/endes/2025/ppr/Informe_Indicadores_de_Resultados_de_los_Programas_Presupuestales_ENDES_2025.pdf",
+      "catalog": "https://www.datosabiertos.gob.pe/dataset/encuesta-demogr%C3%A1fica-y-de-salud-familiar-endes-2025-instituto-nacional-de-estad%C3%ADstica-e-5",
+      "license": "ODbL según ficha ENDES 2025"
+    }
+  ],
+  "done_when": [
+    "Motor valida fuentes, indicadores y años, une solo códigos exactos y excluye total Perú y ambos dominios Lima.",
+    "Selector de indicador materno y año actualiza mapa, cuadrantes, tabla y resumen.",
+    "Mapa pinta los cuatro grupos con leyenda y popups que exponen valores y periodo; territorios sin par compatible quedan grises.",
+    "Gráfico de dispersión y tabla muestran los mismos 24 departamentos y los valores sin redondear en la descarga.",
+    "CSV contiene códigos, ambos valores, puntos medianos, grupo, periodo, enlaces de fuente, unidad geográfica y límites.",
+    "La interfaz declara que las medianas son descriptivas, no umbrales de política, evidencia causal ni clasificación clínica.",
+    "CI determinístico, browser desktop/móvil y Pages exactos pasan; el smoke publicado ejercita el cruce real."
+  ],
+  "limits": [
+    "Las dos estimaciones son muestrales; no se combina su incertidumbre en una nueva estimación ni se infiere causalidad.",
+    "La clasificación depende del conjunto de departamentos y del año seleccionados; cambiar indicador o año cambia los puntos medianos.",
+    "Sin granularidad provincial o distrital; los dos dominios de Lima no se asignan al polígono departamental único.",
+    "No es un ranking, prioridad de inversión ni recomendación sanitaria."
+  ],
+  "status": "implementation-branch-awaiting-ci-and-pages-verification"
+}
