@@ -1,0 +1,26 @@
+{
+  "id": "PHA-004",
+  "runtime": "Agent Runtime Spec 1.3 (2026-10-15)",
+  "perfil": "estandar",
+  "pregunta_real": "¿Puede Peru Health Map dejar de depender de la muestra ilustrativa y mostrar un corte oficial RENIPRESS validado sin ocultar defectos del origen?",
+  "objetivo": "Integrar el corte oficial mensual de SUSALUD en la capa geográfica de oferta, mantener linaje reproducible y conservar los registros cuyo nombre o coordenadas falten de forma explícita.",
+  "north_star": "Convertir Peru Health Map en la representación visual abierta más útil, confiable y comprensible del sistema sanitario peruano y sus desigualdades territoriales.",
+  "alcance": {
+    "incluye": ["Descarga HTTPS desde el catálogo oficial de datos abiertos", "Normalización del CSV RENIPRESS publicado por SUSALUD", "Conservación de filas con identidad y geografía administrativa válidas aunque el nombre venga vacío", "Etiqueta generada explícita para nombres vacíos", "Cuarentena auditada de filas con número de columnas incorrecto dentro del límite vigente", "Uso del corte validado en GitHub Pages y actualización de búsqueda/filtros/mapa", "Conteo visible de registros sin coordenadas y fecha de corte"],
+    "no_incluye": ["Inferir coordenadas ausentes", "Afirmar que una IPRESS está atendiendo, tiene cupos, servicios o disponibilidad", "Activar indicadores de accesibilidad, personal, capacidad, salud materna, anemia, medicamentos, vulnerabilidad o inversión sin integración reproducible", "Sustituir validación territorial independiente"]
+  },
+  "limites": ["Mantener URL, GitHub Pages y repositorio actual", "Sin claves ni APIs pagadas", "Descargar solo de HTTPS del catálogo SUSALUD/PNDA", "No publicar teléfono ni fotografías", "No eliminar registros territorialmente identificables por nombre vacío", "No cambiar ni reescribir el historial de ramas existentes"],
+  "permisos": ["Leer y descargar fuentes públicas", "Crear una rama aislada y PR", "Fusionar y publicar después de pasar CI y verificar la página"],
+  "riesgo": {"datos":"registro público de establecimientos", "efecto":"cambio de la capa pública de oferta", "salud":"informativo, no clínico", "coste":"sin servicios de pago", "alcance":"repositorio peru-health-map"},
+  "done_when": [
+    {"id":"G1","check":"El validador acepta el CSV RENIPRESS del catálogo oficial de noviembre de 2026 sin descartar registros por nombre vacío; la etiqueta generada se identifica en el registro y metadatos.","evidence":"Descarga manual de 20.025.579 bytes y validación local reproducible."},
+    {"id":"G2","check":"El corte conserva todos los códigos y geografía administrativa válidos, cubre los 25 departamentos y reporta las filas en cuarentena y coordenadas faltantes.","evidence":"Manifest de datos, test unitario y controles del workflow."},
+    {"id":"G3","check":"La búsqueda y filtros del mapa funcionan con el corte oficial; las coordenadas faltantes no generan puntos falsos y siguen visibles en la tabla.","evidence":"CI determinístico y prueba de navegador."},
+    {"id":"G4","check":"El origen, fecha, URL, licencia y SHA-256 quedan registrados y el corte solo llega a main tras PR verde.","evidence":"data/registry.json y ejecución de Actions."},
+    {"id":"G5","check":"La página publicada en la URL existente muestra el corte oficial aceptado y no la muestra de 152 registros.","evidence":"Verificación del sitio publicado tras fusión."}
+  ],
+  "escalate_when": ["Cambia el esquema oficial o faltan identificadores/territorios", "La cobertura de los 25 departamentos no se puede verificar", "Las filas malformadas superan la tolerancia vigente", "CI o publicación no pasan", "La UI sugiere disponibilidad clínica a partir del estado administrativo"],
+  "presupuesto": {"max_intentos_por_unidad":3, "servicios_pagados":0},
+  "rollback": "3ae6d22d7143cc535effb4b82761d47e1bce179e",
+  "aceptacion_humana": "El usuario pidió integrar y activar los datos faltantes. La solicitud autoriza publicar este corte público después de los criterios de aceptación, CI y PR; no autoriza inventar indicadores ni afirmar capacidad de atención."
+}

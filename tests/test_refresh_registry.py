@@ -17,6 +17,13 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(x["records"][0]["id"], "000001")
         self.assertEqual(x["quality"]["valid_coordinates"], 1)
         self.assertEqual(len(x["raw_sha256"]), 64)
+    def test_blank_name_is_kept_with_explicit_fallback(self):
+        x = self.normalize(HEADER + ROW.replace("Establecimiento prueba", ""))
+        record = x["records"][0]
+        self.assertEqual(record["id"], "000001")
+        self.assertEqual(record["name"], "IPRESS sin nombre publicado (000001)")
+        self.assertTrue(record["name_is_generated"])
+        self.assertEqual(x["quality"]["generated_name_labels"], 1)
     def test_explicit_coordinate_axis_variant(self):
         x = self.normalize((HEADER + ROW).replace("LATITUD;", "COORDENADA LATITUD (Y);").replace("LONGITUD\n", "COORDENADA LONGITUD (X)\n"))
         self.assertEqual(x["records"][0]["lat"], -12.1)
