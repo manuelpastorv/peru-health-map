@@ -53,10 +53,9 @@ def main():
     headers = [sheet.cell(2, col).value for col in range(1, sheet.max_column + 1)]
     years = {}
     for col, value in enumerate(headers, start=1):
-        if isinstance(value, (int, float)) and int(value) in range(2007, 2023):
-            years[int(value)] = col
-        elif isinstance(value, str) and value.strip().isdigit() and int(value) in range(2007, 2023):
-            years[int(value.strip())] = col
+        match = re.search(r"(?<!\\d)(20\\d{2})(?!\\d)", str(value or "").strip())
+        if match and int(match.group(1)) in range(2007, 2023):
+            years[int(match.group(1))] = col
     target_years = list(range(2012, 2023))
     if not set(target_years).issubset(years):
         raise RuntimeError("Workbook header row 2 is missing one or more target years")
