@@ -4,7 +4,6 @@ from __future__ import annotations
 import hashlib,json,struct,urllib.parse,urllib.request,xml.etree.ElementTree as ET
 from pathlib import Path
 from io import BytesIO
-from PIL import Image
 WMS="https://data.malariaatlas.org/geoserver/wms"
 CAP=5*1024*1024
 PNG_CAP=2*1024*1024
@@ -39,6 +38,7 @@ def layer_styles(payload):
  return out
 def png_summary(payload):
  if not payload.startswith(b"\x89PNG\r\n\x1a\n"): raise ValueError("response is not PNG")
+ from PIL import Image
  with Image.open(BytesIO(payload)) as image:
   image.load()
   rgba=image.convert("RGBA")
