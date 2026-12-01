@@ -45,7 +45,7 @@ def audit(path: Path, output: Path) -> dict:
             for row in ws.iter_rows(min_row=header_number + 1, values_only=True):
                 if code_idx >= len(row): continue
                 code = str(row[code_idx] or "").strip()
-                if re.fullmatch(r"\\d{6}", code):
+                if re.fullmatch(r"\d{6}", code):
                     district_rows += 1
                     codes.append(code)
             seen=set()
@@ -81,7 +81,7 @@ def audit(path: Path, output: Path) -> dict:
       "decision":"schema audit only; no normalized values or layer published"
     }
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+    output.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps({k:v for k,v in report.items() if k!="sheets"} | {"sheets":[{k:v for k,v in s.items() if k not in {"headers","duplicate_ubigeos"}} for s in sheets]},ensure_ascii=False))
     return report
 
