@@ -12,7 +12,7 @@ export function compareScenario(input){const target=number(input.target,"Poblaci
 export function personnelReady(s) {
   return s?.schema_version === 1 &&
     s.status === "validated" &&
-    typeof s.snapshot_date === "string" && /^\\d{4}-\\d{2}-\\d{2}$/.test(s.snapshot_date) &&
+    typeof s.snapshot_date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s.snapshot_date) &&
     /^[a-f0-9]{64}$/.test(s.raw_sha256 ?? "") &&
     /^[a-f0-9]{64}$/.test(s.csv_sha256 ?? "") &&
     Array.isArray(s.records) && s.records.length >= 8000 &&
