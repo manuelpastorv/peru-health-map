@@ -27,20 +27,20 @@
     }
   ],
   "bounded_probe": {
-    "trigger": "One GitHub Actions push run on main for a squash commit whose title includes PHA-028.",
+    "trigger": "One documented follow-up GitHub Actions push run on main after the first probe did not preserve the WCS coverage inventory. At most two PHA-028 probe runs total.",
     "max_attempts_per_request": 2,
     "timeout_seconds_per_request": 90,
-    "max_response_bytes": 16777216,
+    "max_response_bytes": 10485760,
     "download_area_epsg4326": {"west": -76.0, "east": -75.0, "south": -13.0, "north": -12.0},
-    "requests": ["GetCapabilities", "DescribeCoverage for the exact unique match", "GetCoverage for one Peru tile only"],
-    "artifact_policy": "Retain only a metadata/statistics JSON artifact. Validate the GeoTIFF in memory and discard its raw bytes. Never fetch the country raster in this contract."
+    "requests": ["GetCapabilities WCS 2.0.1", "GetCapabilities WCS 1.1.1 only if WCS 2.0.1 returns an OGC error, invalid XML, or an empty inventory", "DescribeCoverage only for one broad, uniquely identified healthcare/access candidate"],
+    "artifact_policy": "Retain the GetCapabilities XML (metadata only) with SHA-256 plus a JSON inventory/summary. No GeoTIFF or raster bytes are requested or retained in the follow-up probe."
   },
   "acceptance": [
-    "Discover exactly one CoverageId whose service metadata identifies accessibility/travel time to healthcare and nominal 2019; block on zero or ambiguous matches.",
-    "Treat an OGC exception XML as an error even when the HTTP response status is 200.",
-    "Read spatial axis labels from DescribeCoverage; construct repeated subset parameters in the reported axis order without assuming EPSG:4326 ordering.",
-    "Require an advertised GeoTIFF format and validate the response signature, readable raster, CRS, extent overlap, approximate native pixel size, NoData, valid pixel share, finite non-negative minute values, and plausible maximum.",
-    "Calculate SHA-256 and summarize extent, dimensions, resolution and quantiles; retain no raw raster in the repository or Actions artifact.",
+    "Preserve complete WCS 2.0.1 CoverageSummary/ID/title/abstract inventory and checksum; support WCS 1.1.1 only as a bounded fallback for OGC error, invalid XML, or empty inventory.",
+    "Treat an OGC exception XML as an error even when the HTTP response status is 200; enumerate by local XML element name, independent of namespace prefix.",
+    "Rank broad healthcare/access candidates without requiring the year to appear in the same field; describe only one unique candidate and retain its year, mode, units and license metadata.",
+    "Do not request GetCoverage in this follow-up. Do not infer WCS coverage equivalence or redistribution rights from a similar title or from the Earth Engine catalog alone.",
+    "Calculate SHA-256 for the saved capabilities XML and record its root, namespace, version, coverage count and complete inventory.",
     "Keep the layer disabled unless exact WCS product equivalence, redistribution terms, population-weighting approach, and map implementation are separately validated."
   ],
   "limits": [
@@ -56,5 +56,10 @@
     "tests": "tests/test_map_accessibility_wcs.py",
     "artifact": "pha028-map-accessibility-wcs-audit"
   },
-  "status": "probe-pending"
+  "first_probe_evidence": {
+    "run_id": 46655641383,
+    "artifact_id": 15492033538,
+    "finding": "GetCapabilities returned HTTP 200 application/xml in one attempt; the initial keyword filter found no candidate and did not preserve the coverage inventory. This is inconclusive, not evidence that the source has no coverage."
+  },
+  "status": "inventory-followup-pending"
 }

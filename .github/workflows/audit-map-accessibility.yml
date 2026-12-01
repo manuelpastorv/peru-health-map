@@ -13,7 +13,7 @@ jobs:
   probe:
     if: contains(github.event.head_commit.message, 'PHA-028')
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -28,6 +28,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: pha028-map-accessibility-wcs-audit
-          path: candidate/pha028_map_accessibility_wcs_audit.json
+          path: |
+            candidate/pha028_map_accessibility_wcs_audit.json
+            candidate/pha028_getcapabilities_wcs*.xml
           if-no-files-found: error
           retention-days: 14

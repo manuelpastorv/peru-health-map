@@ -21,7 +21,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 BASE = "https://data.malariaatlas.org/geoserver/Accessibility/ows"
-MAX_RESPONSE_BYTES = 16 * 1024 * 1024
+MAX_RESPONSE_BYTES = 10 * 1024 * 1024
 CONNECT_AND_READ_TIMEOUT_SECONDS = 90
 MAX_ATTEMPTS = 2
 TILE_BBOX = {"west": -76.0, "east": -75.0, "south": -13.0, "north": -12.0}
@@ -51,28 +51,55 @@ def looks_like_exception(payload: bytes) -> bool:
     return bool(names.intersection({"exceptionreport", "exception", "serviceexception", "serviceexceptionreport"}))
 
 
-def discover_healthcare_2019_coverages(payload: bytes) -> list[dict[str, str]]:
-    if looks_like_exception(payload):
-        return []
+def coverage_inventory(payload: bytes) -> dict:
     root = ET.fromstring(payload)
-    found: list[dict[str, str]] = []
-    for summary in descendants(root, "CoverageSummary"):
-        identifiers = descendants(summary, "CoverageId")
-        if not identifiers:
-            identifiers = descendants(summary, "Identifier")
-        if not identifiers:
+    entries: list[dict[str, str]] = []
+    accepted_nodes = {"CoverageSummary", "CoverageOfferingBrief", "CoverageOffering"}
+    for node in root.iter():
+        if local_name(node.tag) not in accepted_nodes:
             continue
-        coverage_id = node_text(identifiers[0])
-        title_nodes = descendants(summary, "Title")
-        title = node_text(title_nodes[0]) if title_nodes else ""
-        searchable = (coverage_id + " " + title).casefold()
-        has_healthcare = "healthcare" in searchable or ("health" in searchable and "care" in searchable)
-        if has_healthcare and "2019" in searchable and "access" in searchable:
-            found.append({"coverage_id": coverage_id, "title": title})
-    unique: dict[str, dict[str, str]] = {}
-    for candidate in found:
-        unique[candidate["coverage_id"]] = candidate
-    return list(unique.values())
+        identifiers = []
+        titles = []
+        abstracts = []
+        for child in node.iter():
+            key = local_name(child.tag).casefold()
+            value = node_text(child)
+            if key in {"coverageid", "identifier", "name"} and value:
+                identifiers.append(value)
+            elif key in {"title", "label"} and value:
+                titles.append(value)
+            elif key in {"abstract", "description"} and value:
+                abstracts.append(value)
+        coverage_id = identifiers[0] if identifiers else ""
+        title = titles[0] if titles else ""
+        abstract = abstracts[0] if abstracts else ""
+        if coverage_id or title or abstract:
+            entries.append({"coverage_id": coverage_id, "title": title, "abstract": abstract[:4000]})
+    deduped: dict[tuple[str, str], dict[str, str]] = {}
+    for entry in entries:
+        deduped[(entry["coverage_id"], entry["title"])] = entry
+    namespace = root.tag[1:].split("}", 1)[0] if root.tag.startswith("{") else ""
+    return {
+        "root_local_name": local_name(root.tag),
+        "namespace": namespace,
+        "version": root.attrib.get("version") or root.attrib.get("Version") or "",
+        "coverage_count": len(deduped),
+        "coverages": list(deduped.values()),
+        "truncated": len(deduped) > 500,
+    }
+
+
+def broad_healthcare_access_candidates(entries: list[dict[str, str]]) -> list[dict[str, str]]:
+    hits = []
+    for entry in entries:
+        text = " ".join(entry.values()).casefold()
+        healthcare = bool(re.search(r"health|hospital|clinic|medical", text))
+        accessibility = bool(re.search(r"access|travel|friction|travel.time", text))
+        if healthcare and accessibility and entry.get("coverage_id"):
+            item = dict(entry)
+            item["year_mentions"] = sorted(set(re.findall(r"(?<!\d)20(?:19|20|21)(?!\d)", text)))
+            hits.append(item)
+    return hits
 
 
 def spatial_axes_from_description(payload: bytes) -> dict[str, str] | None:
@@ -207,43 +234,91 @@ def run() -> int:
         "contract": "PHA-028",
         "attempted_at_utc": datetime.now(timezone.utc).isoformat(),
         "endpoint": BASE,
-        "wcs_version": "2.0.1",
+        "initial_wcs_version": "2.0.1",
         "limits": {"max_attempts_per_request": MAX_ATTEMPTS, "timeout_seconds": CONNECT_AND_READ_TIMEOUT_SECONDS, "max_response_bytes": MAX_RESPONSE_BYTES},
-        "requested_tile_epsg4326": TILE_BBOX,
         "raw_raster_retained": False,
         "earth_engine_equivalence_and_wcs_license_verified": False,
+        "getcoverage_requested": False,
     }
-    capabilities_url = make_url([("service", "WCS"), ("version", "2.0.1"), ("request", "GetCapabilities")])
-    capabilities = request_bounded(capabilities_url)
-    report["get_capabilities"] = {key: value for key, value in capabilities.items() if key != "payload"}
-    if not capabilities.get("ok"):
-        report["status"] = "blocked-network-or-http"
-        report["blocker"] = capabilities.get("error") or "GetCapabilities did not return HTTP 2xx"
+    REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    chosen_version = "2.0.1"
+    capabilities_xml = b""
+    capabilities_result = None
+    capabilities_inventory_result = None
+    for version in ("2.0.1", "1.1.1"):
+        params = [("service", "WCS"), ("version", version), ("request", "GetCapabilities")]
+        result = request_bounded(make_url(params))
+        report.setdefault("get_capabilities", {})[version] = {key: value for key, value in result.items() if key != "payload"}
+        if not result.get("ok"):
+            report.setdefault("capabilities_errors", []).append({"version": version, "error": result.get("error"), "status": result.get("status")})
+            if version == "2.0.1":
+                continue
+            break
+        payload = result.get("payload", b"")
+        if looks_like_exception(payload):
+            report.setdefault("capabilities_errors", []).append({"version": version, "error": "OGC exception document"})
+            if version == "2.0.1":
+                continue
+            break
+        try:
+            inventory = coverage_inventory(payload)
+        except ET.ParseError as error:
+            report.setdefault("capabilities_errors", []).append({"version": version, "error": f"invalid XML: {str(error)[:500]}"})
+            if version == "2.0.1":
+                continue
+            break
+        capabilities_xml = payload
+        capabilities_result = result
+        capabilities_inventory_result = inventory
+        chosen_version = version
+        xml_name = f"candidate/pha028_getcapabilities_wcs{version.replace('.', '')}.xml"
+        Path(xml_name).write_bytes(payload)
+        report["capabilities_evidence"] = {
+            "file": xml_name,
+            "sha256": hashlib.sha256(payload).hexdigest(),
+            "bytes": len(payload),
+            "root_local_name": inventory["root_local_name"],
+            "namespace": inventory["namespace"],
+            "version": inventory["version"],
+            "coverage_count": inventory["coverage_count"],
+            "truncated": inventory["truncated"],
+        }
+        # WCS 1.1 is queried only when 2.0.1 is an exception, invalid XML, or has no inventory.
+        if inventory["coverage_count"] == 0 and version == "2.0.1":
+            continue
+        break
+
+    if capabilities_inventory_result is None:
+        report["status"] = "blocked-capabilities"
+        report["blocker"] = "Neither WCS 2.0.1 nor the bounded WCS 1.1.1 fallback returned a parseable coverage inventory."
         write_report(report)
         return 0
-    payload = capabilities.get("payload", b"")
-    if looks_like_exception(payload):
-        report["status"] = "blocked-wcs-exception"
-        report["blocker"] = "GetCapabilities returned an OGC exception document"
+
+    entries = capabilities_inventory_result["coverages"]
+    report["capability_inventory"] = entries[:500]
+    report["capability_inventory_truncated"] = capabilities_inventory_result["truncated"]
+    report["broad_healthcare_access_candidates"] = broad_healthcare_access_candidates(entries)
+    report["selected_wcs_version"] = chosen_version
+
+    candidates = report["broad_healthcare_access_candidates"]
+    if not candidates:
+        report["status"] = "inventory-captured-no-healthcare-access-candidate"
+        report["blocker"] = "A complete capabilities inventory was retained, but no entry names both a healthcare destination and an accessibility/travel concept. No CoverageId was guessed."
         write_report(report)
         return 0
-    try:
-        candidates = discover_healthcare_2019_coverages(payload)
-    except ET.ParseError as error:
-        report["status"] = "blocked-invalid-capabilities-xml"
-        report["blocker"] = str(error)[:1000]
-        write_report(report)
-        return 0
-    report["candidate_coverages"] = candidates
     if len(candidates) != 1:
-        report["status"] = "blocked-no-exact-coverage" if not candidates else "blocked-ambiguous-coverage"
-        report["blocker"] = "No unique CoverageId/title identified as healthcare accessibility for 2019; do not guess."
+        report["status"] = "inventory-captured-ambiguous-candidates"
+        report["blocker"] = "Multiple plausible coverages require human review of the saved titles/descriptions; no CoverageId was selected."
         write_report(report)
         return 0
-    coverage_id = candidates[0]["coverage_id"]
-    report["selected_coverage_id"] = coverage_id
+
+    candidate = candidates[0]
+    coverage_id = candidate["coverage_id"]
+    report["selected_candidate"] = candidate
+    describe_parameter = "coverageId" if chosen_version == "2.0.1" else "identifiers"
     describe_url = make_url([
-        ("service", "WCS"), ("version", "2.0.1"), ("request", "DescribeCoverage"), ("coverageId", coverage_id)
+        ("service", "WCS"), ("version", chosen_version), ("request", "DescribeCoverage"),
+        (describe_parameter, coverage_id),
     ])
     description = request_bounded(describe_url)
     report["describe_coverage"] = {key: value for key, value in description.items() if key != "payload"}
@@ -259,47 +334,31 @@ def run() -> int:
         write_report(report)
         return 0
     try:
+        root = ET.fromstring(description_xml)
+        metadata_text = node_text(root)
         axes = spatial_axes_from_description(description_xml)
-        formats = supported_formats(payload)
-        metadata_text = node_text(ET.fromstring(description_xml))
     except ET.ParseError as error:
         report["status"] = "blocked-invalid-description-xml"
         report["blocker"] = str(error)[:1000]
         write_report(report)
         return 0
-    report["axis_labels"] = axes
-    report["supported_formats"] = formats
-    report["description_mentions_2019"] = "2019" in metadata_text or "2019" in coverage_id
-    report["description_mentions_minutes"] = bool(re.search(r"\bminute|min\b", metadata_text, re.I))
-    report["wcs_license_text"] = next((match.group(0) for match in [re.search(r"CC\s*BY\s*\d(?:\.\d)?", metadata_text, re.I)] if match), None)
-    if not axes or not any("tiff" in value.casefold() for value in formats):
-        report["status"] = "blocked-wcs-axis-or-format"
-        report["blocker"] = "DescribeCoverage lacks recognizable longitude/latitude axis labels or GeoTIFF is absent from GetCapabilities."
-        write_report(report)
-        return 0
-    lon_axis, lat_axis = axes["longitude"], axes["latitude"]
-    tile_url = make_url([
-        ("service", "WCS"), ("version", "2.0.1"), ("request", "GetCoverage"),
-        ("coverageId", coverage_id), ("format", "image/tiff"),
-        ("subset", f"{lon_axis}({TILE_BBOX['west']},{TILE_BBOX['east']})"),
-        ("subset", f"{lat_axis}({TILE_BBOX['south']},{TILE_BBOX['north']})"),
-    ])
-    tile = request_bounded(tile_url)
-    report["get_coverage_tile"] = {key: value for key, value in tile.items() if key != "payload"}
-    if not tile.get("ok"):
-        report["status"] = "blocked-tile-download"
-        report["blocker"] = tile.get("error") or "GetCoverage tile did not return HTTP 2xx"
-        write_report(report)
-        return 0
-    try:
-        report["tile_validation"] = validate_geotiff(tile.get("payload", b""))
-    except Exception as error:
-        report["status"] = "blocked-tile-validation"
-        report["blocker"] = str(error)[:1000]
-        write_report(report)
-        return 0
-    report["status"] = "tile-valid-license-and-equivalence-review-required"
-    report["next_gate"] = "Verify the exact WCS product's 2019 definition and redistribution terms, then audit compatible population weighting before enabling a user-facing layer."
+    report["description_summary"] = {
+        "root_local_name": local_name(root.tag),
+        "namespace": root.tag[1:].split("}", 1)[0] if root.tag.startswith("{") else "",
+        "mentions_2019": "2019" in metadata_text or "2019" in coverage_id,
+        "mentions_2020": "2020" in metadata_text or "2020" in coverage_id,
+        "mentions_healthcare_destination": bool(re.search(r"health|hospital|clinic", metadata_text, re.I)),
+        "mentions_travel_or_access": bool(re.search(r"access|travel|friction", metadata_text, re.I)),
+        "mentions_minutes": bool(re.search(r"\bminute|min\b", metadata_text, re.I)),
+        "mentions_walking_or_motorized_mode": bool(re.search(r"walk|motor|vehicle|driv", metadata_text, re.I)),
+        "mentions_license": bool(re.search(r"CC\s*BY|Creative Commons|license|licence", metadata_text, re.I)),
+        "wcs_license_text": next((match.group(0) for match in [re.search(r"CC\s*BY\s*\d(?:\.\d)?", metadata_text, re.I)] if match), None),
+        "axis_labels": axes,
+        "metadata_preview": metadata_text[:12000],
+    }
+    report["status"] = "candidate-described-no-raster-downloaded"
+    report["blocker"] = "The exact WCS identity, year, mode and redistribution terms still require review before downloading a tile or enabling a layer."
+    report["next_gate"] = "Compare the exact candidate metadata with the cited Earth Engine asset and MAP terms. Only then authorize a separate single-tile download and population-compatibility assessment."
     write_report(report)
     return 0
 
