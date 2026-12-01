@@ -231,3 +231,37 @@ export function investmentCsv(snapshot, ubigeos = null) {
     snapshot.limitations.join(" ")
   ].map(safeCell).join(","))].join("\r\n");
 }
+\nexport function hospitalBedsReady(data) {
+  const years = Array.from({length: 11}, (_, i) => String(2012 + i));
+  const expected = Array.from({length: 25}, (_, i) => String(i + 1).padStart(2, "0"));
+  const units = data?.territories;
+  if (data?.schema_version !== 1 || data.status !== "validated" ||
+      data.publisher !== "Instituto Nacional de Estadística e Informática (INEI)" ||
+      !Array.isArray(units) || units.length !== 25 ||
+      JSON.stringify(units.map(unit => unit.ubigeo).sort()) !== JSON.stringify(expected) ||
+      !/^[a-f0-9]{64}$/.test(data?.source_sha256?.xlsx || "") ||
+      !/^[a-f0-9]{64}$/.test(data?.source_sha256?.pdf || "") ||
+      !data.national_total || years.some(year => !Number.isInteger(data.national_total[year]))) return false;
+  if (!units.every(unit => typeof unit.department === "string" && years.every(year =>
+      Number.isInteger(unit.values?.[year]) && unit.values[year] > 0))) return false;
+  return years.every(year =>
+    units.reduce((sum, unit) => sum + unit.values[year], 0) === data.national_total[year]);
+}
+export function hospitalBedValue(data, ubigeo, year) {
+  if (!hospitalBedsReady(data) || !/^(0[1-9]|1[0-9]|2[0-5])$/.test(String(ubigeo)) ||
+      !/^(201[2-9]|202[0-2])$/.test(String(year))) return null;
+  const unit = data.territories.find(item => item.ubigeo === String(ubigeo));
+  const value = unit?.values?.[String(year)];
+  return Number.isInteger(value) && value > 0 ? value : null;
+}
+export function hospitalBedsCsv(data, ubigeos = null) {
+  if (!hospitalBedsReady(data)) throw Error("INEI: serie de camas hospitalarias no validada");
+  const selected = ubigeos === null ? data.territories :
+    data.territories.filter(unit => new Set(ubigeos).has(unit.ubigeo));
+  const columns = ["ubigeo_departamento", "departamento", "año", "camas_hospitalarias_registradas", "fuente", "serie_fuente", "sha256_xlsx", "sha256_pdf", "nota_metodologica"];
+  const rows = selected.flatMap(unit => Object.entries(unit.values).map(([year, value]) => [
+    unit.ubigeo, unit.department, year, value, data.publisher, data.dataset,
+    data.source_sha256.xlsx, data.source_sha256.pdf, data.value_rule
+  ].map(safeCell).join(",")));
+  return [columns.join(","), ...rows].join("\r\n");
+}
