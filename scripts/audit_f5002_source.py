@@ -15,7 +15,7 @@ import urllib.parse
 import urllib.request
 import zipfile
 
-API = "https://www.datosabiertos.gob.pe/api/3/action/package_search?q=F500.2&rows=100"
+CATALOG = "https://www.datosabiertos.gob.pe/dataset/data-hist%C3%B3rica-del-registro-de-camas-diarias-disponibles-y-ocupadas"
 MAX_BYTES = 750_000_000
 
 def choose_resource(packages):
@@ -142,16 +142,80 @@ def read_xlsx(payload):
     headers = next(iterator, ())
     return summarize_rows(headers, iterator) | {"sheet_name": sheet.title, "sheet_names": book.sheetnames}, "xlsx"
 
+class CatalogLinks(__import__("html.parser", fromlist=["HTMLParser"]).HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.links = []
+        self.current = None
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            self.current = {"href": dict(attrs).get("href"), "text": ""}
+    def handle_data(self, data):
+        if self.current is not None:
+            self.current["text"] += data
+    def handle_endtag(self, tag):
+        if tag == "a" and self.current is not None:
+            self.links.append(self.current)
+            self.current = None
+
+def unaccent(value):
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFKD", str(value)).casefold() if not unicodedata.combining(c))
+
+def is_download_link(url):
+    path = urllib.parse.urlparse(url).path.casefold()
+    return any(path.endswith(ext) for ext in (".csv", ".xlsx", ".xls", ".zip", ".gz", ".txt")) or "/download/" in path
+
+def discover_resource():
+    page, _, final = request_bytes(CATALOG, 25_000_000)
+    parser = CatalogLinks()
+    parser.feed(page.decode("utf-8", errors="replace"))
+    candidates = []
+    for link in parser.links:
+        href = link.get("href")
+        if not href:
+            continue
+        url = urllib.parse.urljoin(final, href)
+        try:
+            trusted(url)
+        except ValueError:
+            continue
+        label = unaccent(link.get("text", ""))
+        if "cama" in label and ("historica" in label or "f500.2" in label):
+            candidates.insert(0, (label, url))
+        elif is_download_link(url):
+            candidates.append((label, url))
+    for label, url in candidates:
+        try:
+            payload, headers, resolved = request_bytes(url)
+        except Exception:
+            continue
+        if "text/html" not in headers.get("Content-Type", "").casefold():
+            return label or "Data histórica F500.2", resolved, payload, headers
+        nested = CatalogLinks()
+        nested.feed(payload.decode("utf-8", errors="replace"))
+        for item in nested.links:
+            href = item.get("href")
+            if not href:
+                continue
+            child = urllib.parse.urljoin(resolved, href)
+            try:
+                trusted(child)
+            except ValueError:
+                continue
+            if is_download_link(child):
+                try:
+                    child_payload, child_headers, child_resolved = request_bytes(child)
+                except Exception:
+                    continue
+                if "text/html" not in child_headers.get("Content-Type", "").casefold():
+                    return item.get("text", label), child_resolved, child_payload, child_headers
+    raise RuntimeError("Official catalog page did not expose a downloadable F500.2 resource")
+
 def main():
-    api_bytes, _, _ = request_bytes(API, 25_000_000)
-    api = json.loads(api_bytes)
-    if not api.get("success"):
-        raise RuntimeError("CKAN package_search did not return success")
-    package, resource = choose_resource(api.get("result", {}).get("results", []))
-    resource_url = resource.get("url")
-    if not resource_url:
-        raise ValueError("Official catalog resource has no URL")
-    payload, headers, resolved_url = request_bytes(resource_url)
+    resource_title, resolved_url, payload, headers = discover_resource()
+    package = {"title": "Data histórica del Registro de Camas diarias disponibles y ocupadas", "metadata_modified": None, "license_title": "Open Data Commons Attribution License"}
+    resource = {"name": resource_title, "format": headers.get("Content-Type", "")}
     digest = hashlib.sha256(payload).hexdigest()
     report, detected_format = read_table(payload, resource.get("name", ""), headers.get("Content-Type", ""))
     summary = {
