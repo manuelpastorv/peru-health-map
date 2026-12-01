@@ -1,0 +1,71 @@
+{
+  "id": "PHA-039",
+  "parent_contract": "PHA-001",
+  "runtime": "Agent Runtime Spec 1.3",
+  "perfil": "estandar",
+  "pregunta_real": "¿Puede una persona llegar en tres interacciones o menos desde una pregunta sanitaria respaldada hasta la evidencia territorial pertinente y entender exactamente qué afirma esa evidencia?",
+  "objetivo": "Rediseñar la primera experiencia del atlas para que la persona empiece por una pregunta sanitaria y encuentre una respuesta cartográfica verificable sin perder las herramientas existentes.",
+  "north_star": "Decisiones documentadas y verificables que contribuyen a reducir brechas de acceso; medir impacto real solo con validación externa.",
+  "alcance": [
+    "Reorganizar la portada del atlas y su primera ruta de interacción para priorizar preguntas sanitarias respondibles con las capas existentes.",
+    "Conservar datos, cálculos, límites, enlaces de fuentes, exportaciones, rutas, herramientas y comportamiento del mapa existentes.",
+    "Mejorar jerarquía visual, legibilidad, acceso móvil, teclado y estados de carga, error, ausencia y bloqueo."
+  ],
+  "limites": [
+    "Mismo repositorio y URL de GitHub Pages; sin backend, cuentas, claves, pagos ni servicios externos nuevos.",
+    "No añadir fuentes, indicadores, estimaciones, recomendaciones, afirmaciones clínicas ni resultados ficticios.",
+    "No cambiar el alcance metodológico ni habilitar capas bloqueadas.",
+    "La guía de atención sigue separada del atlas de evidencia.",
+    "Una rama y un PR para esta ola; no fusionar antes de que todos los gates estén verdes."
+  ],
+  "permisos": [
+    "Modificar interfaz estática, estilos y navegación existentes dentro de este alcance.",
+    "Crear una rama y PR de esta ola, ejecutar sus controles y fusionarlo cuando pasen.",
+    "Publicar en la URL actual mediante el flujo de GitHub Pages después de gates verdes."
+  ],
+  "done_when": [
+    {
+      "id": "Q1",
+      "check": "La raíz y #atlas abren en el mapa; una pregunta respaldada y un territorio llevan a evidencia pertinente en tres interacciones o menos.",
+      "evidence": "Pruebas determinísticas y de navegador desktop/móvil."
+    },
+    {
+      "id": "Q2",
+      "check": "Cada respuesta mantiene fuente, corte o periodo, unidad geográfica, definición y limitación visibles; no fabrica respuestas ni equipara registros con disponibilidad.",
+      "evidence": "Revisión contra contratos y snapshots; pruebas de interfaz."
+    },
+    {
+      "id": "Q3",
+      "check": "Capas activas, parciales y bloqueadas tienen estados claros; filtros, exportaciones, navegación y herramientas existentes siguen accesibles.",
+      "evidence": "Pruebas de contrato, recorrido de navegador y diff."
+    },
+    {
+      "id": "Q4",
+      "check": "La nueva jerarquía es responsive, no tiene desbordamiento horizontal en móvil, conserva teclado/foco/nombres accesibles y presenta carga, error y ausencia de datos.",
+      "evidence": "Auditoría visual y de navegador a 390 px y escritorio."
+    },
+    {
+      "id": "Q5",
+      "check": "No se añaden datos personales, diagnósticos, claves, backend ni solicitudes de datos externos no previstas.",
+      "evidence": "Revisión del diff y controles CI."
+    },
+    {
+      "id": "Q6",
+      "check": "PR aprobado por CI; tras fusionar, GitHub Pages publica el commit integrado y pasa verificación pública desktop/móvil.",
+      "evidence": "Checks de PR, publicación Pages, comparación exacta de assets y smoke público."
+    }
+  ],
+  "riesgo": {
+    "datos": "públicos existentes",
+    "efectos": "publicación reversible",
+    "seguridad": "salud informativa no clínica",
+    "coste": "sin servicios pagados",
+    "alcance": "primera experiencia del atlas"
+  },
+  "presupuesto": {
+    "max_intentos_por_unidad": 3,
+    "servicios_pagados": 0
+  },
+  "rollback": "6df4576d7be7435ff12b1ff18f262fbb059dfa55",
+  "aceptacion_humana": "La implementación debe respetar los límites de PHA-001; la revisión clínica y la medición de impacto real quedan fuera de esta ola."
+}
