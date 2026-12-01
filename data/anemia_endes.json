@@ -14,6 +14,25 @@
   "note": "Inferencia departamental; no representa provincias ni distritos. Los porcentajes de 2021–2024 se muestran como serie publicada; los IC95%, CV y n sin ponderar corresponden a 2025. Lima Metropolitana y departamento de Lima se publican por separado y no se agregan.",
   "units": [
     {
+      "ubigeo": "00",
+      "name": "Perú",
+      "years": [
+        28.4,
+        33.5,
+        34.6,
+        35.3,
+        34.9
+      ],
+      "ci95_lower": 33.7,
+      "ci95_upper": 36.1,
+      "cv": 1.8,
+      "n_unweighted": 9306,
+      "change_2025_vs_2021": 6.5,
+      "change_2025_vs_2024": -0.4,
+      "significance_2025_vs_2021": "***",
+      "significance_2025_vs_2024": null
+    },
+    {
       "ubigeo": "01",
       "name": "Amazonas",
       "years": [
