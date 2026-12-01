@@ -13,19 +13,19 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: renipress-candidate
+  group: health-data-candidate
   cancel-in-progress: false
 jobs:
   acquire:
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python3 -m unittest discover -s tests -p 'test_*.py'
-      - name: Acquire and validate without publishing
+      - name: Acquire and validate RENIPRESS without publishing
         env:
           CSV_URL: ${{ inputs.csv_url }}
         run: |
@@ -33,23 +33,31 @@ jobs:
           mkdir -p candidate
           if [ -n "$CSV_URL" ]; then
             python3 scripts/refresh_registry.py --url "$CSV_URL" --output candidate/registry.json
+          elif [ "$GITHUB_REF" = 'refs/heads/health-intelligence/map-first' ] && [ "$GITHUB_EVENT_NAME" = 'push' ]; then
+            python3 scripts/refresh_registry.py --discover --previous 2 --output candidate/registry.json
           else
-            if [ "$GITHUB_REF" = 'refs/heads/health-intelligence/map-first' ] && [ "$GITHUB_EVENT_NAME" = 'push' ]; then
-              python3 scripts/refresh_registry.py --discover --previous 2 --output candidate/registry.json
-            else
-              python3 scripts/refresh_registry.py --discover --output candidate/registry.json
-            fi
+            python3 scripts/refresh_registry.py --discover --output candidate/registry.json
           fi
+      - name: Acquire outpatient personnel for PHA-005
+        if: github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-005-personnel'
+        run: python3 scripts/refresh_personnel.py --registry candidate/registry.json --output candidate/personnel.json
       - uses: actions/upload-artifact@v4
         with:
           name: renipress-candidate
           path: candidate/registry.json
           retention-days: 30
           if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-005-personnel'
+        with:
+          name: personnel-candidate
+          path: candidate/personnel.json
+          retention-days: 30
+          if-no-files-found: error
 
   stage_candidate:
     needs: acquire
-    if: github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-004-registry'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-005-personnel'
     permissions:
       contents: write
     runs-on: ubuntu-24.04
@@ -60,15 +68,21 @@ jobs:
         with:
           name: renipress-candidate
           path: candidate
-      - name: Stage validated candidate on isolated branch only
+      - uses: actions/download-artifact@v4
+        with:
+          name: personnel-candidate
+          path: candidate
+      - name: Stage validated candidates on isolated branch only
         shell: bash
         run: |
           set -eu
           test -s candidate/registry.json
+          test -s candidate/personnel.json
           cp candidate/registry.json data/registry.json
+          cp candidate/personnel.json data/personnel.json
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/registry.json
-          git commit -m 'data(PHA-001): stage validated official RENIPRESS candidate'
+          git add data/registry.json data/personnel.json
+          git commit -m 'data(PHA-005): stage validated HISMINSA personnel candidate'
           git push origin HEAD:refs/heads/renipress-candidate/run-$GITHUB_RUN_ID
           echo "Candidate branch: renipress-candidate/run-$GITHUB_RUN_ID (not published)"
