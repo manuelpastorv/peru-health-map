@@ -101,13 +101,24 @@ def main() -> None:
     (out_dir / "pha015_source_audit.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
+    sheets = report["workbook_inspection"]["sheets"]
     print(json.dumps({
         "source_url": args.url,
         "bytes": size,
         "sha256": digest,
-        "sheets": [
-            {"name": sheet["name"], "dimensions": sheet["dimensions"]}
-            for sheet in report["workbook_inspection"]["sheets"]
+        "sheet_count": len(sheets),
+        "key_sheet_previews": [
+            {
+                "name": sheet["name"],
+                "dimensions": sheet["dimensions"],
+                "first_rows": sheet["first_rows"][:6],
+                "rows_containing_ubigeo": sheet["rows_containing_ubigeo"],
+            }
+            for sheet in sheets if sheet["name"] in {"Anexo1", "Anexo2", "A3.1"}
+        ],
+        "all_ubigeo_header_rows": [
+            {"sheet": sheet["name"], "rows": sheet["rows_containing_ubigeo"]}
+            for sheet in sheets if sheet["rows_containing_ubigeo"]
         ],
     }, ensure_ascii=False))
 
