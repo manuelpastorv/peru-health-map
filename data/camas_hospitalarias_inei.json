@@ -1,0 +1,492 @@
+{
+  "schema_version": 1,
+  "status": "validated",
+  "publisher": "Instituto Nacional de Estadística e Informática (INEI)",
+  "dataset": "Compendio Estadístico Perú 2023 · Cuadro 6.4",
+  "indicator": "Número de camas hospitalarias registradas",
+  "unit": "camas hospitalarias",
+  "period": {
+    "start": 2012,
+    "end": 2022,
+    "geographic_level": "departamento"
+  },
+  "source_urls": {
+    "table_index": "https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Compendio2023/cap06/cap06.htm",
+    "xlsx": "https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Compendio2023/cap06/cap06004.xlsx",
+    "pdf": "https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Compendio2023/cap06/cap06.pdf",
+    "reuse_terms": "https://cdn.www.gob.pe/uploads/document/file/5547449/4932612-tomo-1-compendio-estadistico-peru-2023.pdf"
+  },
+  "reuse_terms": "Reproducción total o parcial permitida si se cita INEI como fuente (Compendio Estadístico Perú 2023, Tomo 1, p. 2).",
+  "attribution": "Fuente: INEI, Compendio Estadístico Perú 2023, Cuadro 6.4. Elaboración: Peru Health Map.",
+  "source_sha256": {
+    "xlsx": "2b6e12f329ac666d35a64d0bee580d3bc84aabb145b297f8568716e72ab0d790",
+    "pdf": "31e13f1791b35eb8e36cc46dd1ea5866c927afd81af635e3439f304451bdd8ad"
+  },
+  "ubigeo_rule": "Código de departamento de UBIGEO (dos primeros dígitos), unión exacta contra límites departamentales.",
+  "value_rule": "Las cifras se publican como número de camas hospitalarias registradas. No describen camas operativas, dotadas, disponibles, ocupadas, ni capacidad por IPRESS.",
+  "territories": [
+    {
+      "ubigeo": "01",
+      "department": "Amazonas",
+      "label_in_source": "Amazonas",
+      "values": {
+        "2012": 645,
+        "2013": 645,
+        "2014": 639,
+        "2015": 706,
+        "2016": 742,
+        "2017": 772,
+        "2018": 793,
+        "2019": 786,
+        "2020": 930,
+        "2021": 694,
+        "2022": 702
+      }
+    },
+    {
+      "ubigeo": "02",
+      "department": "Áncash",
+      "label_in_source": "Áncash",
+      "values": {
+        "2012": 1579,
+        "2013": 1593,
+        "2014": 1598,
+        "2015": 1552,
+        "2016": 1588,
+        "2017": 1785,
+        "2018": 1720,
+        "2019": 1770,
+        "2020": 1916,
+        "2021": 1799,
+        "2022": 1801
+      }
+    },
+    {
+      "ubigeo": "03",
+      "department": "Apurímac",
+      "label_in_source": "Apurímac",
+      "values": {
+        "2012": 677,
+        "2013": 732,
+        "2014": 825,
+        "2015": 946,
+        "2016": 947,
+        "2017": 1048,
+        "2018": 1049,
+        "2019": 1023,
+        "2020": 1140,
+        "2021": 1130,
+        "2022": 1078
+      }
+    },
+    {
+      "ubigeo": "04",
+      "department": "Arequipa",
+      "label_in_source": "Arequipa",
+      "values": {
+        "2012": 2148,
+        "2013": 2118,
+        "2014": 2242,
+        "2015": 2249,
+        "2016": 2490,
+        "2017": 2550,
+        "2018": 2580,
+        "2019": 2752,
+        "2020": 3154,
+        "2021": 3194,
+        "2022": 2677
+      }
+    },
+    {
+      "ubigeo": "05",
+      "department": "Ayacucho",
+      "label_in_source": "Ayacucho",
+      "values": {
+        "2012": 1109,
+        "2013": 1121,
+        "2014": 1253,
+        "2015": 1272,
+        "2016": 1255,
+        "2017": 1229,
+        "2018": 1309,
+        "2019": 1321,
+        "2020": 1368,
+        "2021": 1436,
+        "2022": 1436
+      }
+    },
+    {
+      "ubigeo": "06",
+      "department": "Cajamarca",
+      "label_in_source": "Cajamarca",
+      "values": {
+        "2012": 1501,
+        "2013": 1532,
+        "2014": 1533,
+        "2015": 1538,
+        "2016": 1526,
+        "2017": 1520,
+        "2018": 1632,
+        "2019": 1683,
+        "2020": 1665,
+        "2021": 1470,
+        "2022": 1509
+      }
+    },
+    {
+      "ubigeo": "07",
+      "department": "Callao",
+      "label_in_source": "Prov. Const. del Callao",
+      "values": {
+        "2012": 1988,
+        "2013": 1956,
+        "2014": 2183,
+        "2015": 2220,
+        "2016": 2090,
+        "2017": 2152,
+        "2018": 2122,
+        "2019": 2189,
+        "2020": 2202,
+        "2021": 2175,
+        "2022": 2195
+      }
+    },
+    {
+      "ubigeo": "08",
+      "department": "Cusco",
+      "label_in_source": "Cusco",
+      "values": {
+        "2012": 1720,
+        "2013": 1763,
+        "2014": 1895,
+        "2015": 1909,
+        "2016": 1992,
+        "2017": 1997,
+        "2018": 2167,
+        "2019": 2189,
+        "2020": 2145,
+        "2021": 2410,
+        "2022": 2475
+      }
+    },
+    {
+      "ubigeo": "09",
+      "department": "Huancavelica",
+      "label_in_source": "Huancavelica",
+      "values": {
+        "2012": 380,
+        "2013": 400,
+        "2014": 466,
+        "2015": 467,
+        "2016": 466,
+        "2017": 448,
+        "2018": 516,
+        "2019": 525,
+        "2020": 590,
+        "2021": 591,
+        "2022": 620
+      }
+    },
+    {
+      "ubigeo": "10",
+      "department": "Huánuco",
+      "label_in_source": "Huánuco",
+      "values": {
+        "2012": 919,
+        "2013": 919,
+        "2014": 934,
+        "2015": 933,
+        "2016": 940,
+        "2017": 859,
+        "2018": 983,
+        "2019": 1005,
+        "2020": 1212,
+        "2021": 1199,
+        "2022": 1076
+      }
+    },
+    {
+      "ubigeo": "11",
+      "department": "Ica",
+      "label_in_source": "Ica",
+      "values": {
+        "2012": 1421,
+        "2013": 1449,
+        "2014": 1469,
+        "2015": 1491,
+        "2016": 1577,
+        "2017": 1433,
+        "2018": 1364,
+        "2019": 1382,
+        "2020": 1415,
+        "2021": 1519,
+        "2022": 1580
+      }
+    },
+    {
+      "ubigeo": "12",
+      "department": "Junín",
+      "label_in_source": "Junín",
+      "values": {
+        "2012": 1799,
+        "2013": 1809,
+        "2014": 1902,
+        "2015": 1804,
+        "2016": 1829,
+        "2017": 1820,
+        "2018": 2013,
+        "2019": 1967,
+        "2020": 2055,
+        "2021": 2177,
+        "2022": 2203
+      }
+    },
+    {
+      "ubigeo": "13",
+      "department": "La Libertad",
+      "label_in_source": "La Libertad",
+      "values": {
+        "2012": 2476,
+        "2013": 2496,
+        "2014": 2617,
+        "2015": 2655,
+        "2016": 2824,
+        "2017": 2664,
+        "2018": 2988,
+        "2019": 2844,
+        "2020": 2951,
+        "2021": 2830,
+        "2022": 2686
+      }
+    },
+    {
+      "ubigeo": "14",
+      "department": "Lambayeque",
+      "label_in_source": "Lambayeque",
+      "values": {
+        "2012": 1526,
+        "2013": 1830,
+        "2014": 1978,
+        "2015": 1875,
+        "2016": 1934,
+        "2017": 1924,
+        "2018": 2011,
+        "2019": 2017,
+        "2020": 1958,
+        "2021": 1939,
+        "2022": 1899
+      }
+    },
+    {
+      "ubigeo": "15",
+      "department": "Lima",
+      "label_in_source": "Lima 1/",
+      "values": {
+        "2012": 17817,
+        "2013": 17949,
+        "2014": 18117,
+        "2015": 19062,
+        "2016": 19748,
+        "2017": 19321,
+        "2018": 19156,
+        "2019": 19039,
+        "2020": 19956,
+        "2021": 19587,
+        "2022": 19361
+      }
+    },
+    {
+      "ubigeo": "16",
+      "department": "Loreto",
+      "label_in_source": "Loreto",
+      "values": {
+        "2012": 1079,
+        "2013": 1084,
+        "2014": 1205,
+        "2015": 1219,
+        "2016": 1069,
+        "2017": 1081,
+        "2018": 1100,
+        "2019": 1112,
+        "2020": 1064,
+        "2021": 1125,
+        "2022": 1178
+      }
+    },
+    {
+      "ubigeo": "17",
+      "department": "Madre de Dios",
+      "label_in_source": "Madre de Dios",
+      "values": {
+        "2012": 227,
+        "2013": 227,
+        "2014": 250,
+        "2015": 250,
+        "2016": 254,
+        "2017": 242,
+        "2018": 200,
+        "2019": 219,
+        "2020": 258,
+        "2021": 256,
+        "2022": 261
+      }
+    },
+    {
+      "ubigeo": "18",
+      "department": "Moquegua",
+      "label_in_source": "Moquegua",
+      "values": {
+        "2012": 368,
+        "2013": 368,
+        "2014": 373,
+        "2015": 441,
+        "2016": 465,
+        "2017": 449,
+        "2018": 454,
+        "2019": 457,
+        "2020": 407,
+        "2021": 390,
+        "2022": 395
+      }
+    },
+    {
+      "ubigeo": "19",
+      "department": "Pasco",
+      "label_in_source": "Pasco",
+      "values": {
+        "2012": 627,
+        "2013": 627,
+        "2014": 623,
+        "2015": 620,
+        "2016": 615,
+        "2017": 933,
+        "2018": 657,
+        "2019": 660,
+        "2020": 749,
+        "2021": 746,
+        "2022": 757
+      }
+    },
+    {
+      "ubigeo": "20",
+      "department": "Piura",
+      "label_in_source": "Piura",
+      "values": {
+        "2012": 2041,
+        "2013": 1968,
+        "2014": 1993,
+        "2015": 1924,
+        "2016": 1953,
+        "2017": 2034,
+        "2018": 2098,
+        "2019": 2228,
+        "2020": 2592,
+        "2021": 2523,
+        "2022": 2521
+      }
+    },
+    {
+      "ubigeo": "21",
+      "department": "Puno",
+      "label_in_source": "Puno",
+      "values": {
+        "2012": 1372,
+        "2013": 1372,
+        "2014": 1401,
+        "2015": 1399,
+        "2016": 1420,
+        "2017": 1440,
+        "2018": 1498,
+        "2019": 1577,
+        "2020": 1604,
+        "2021": 1615,
+        "2022": 1621
+      }
+    },
+    {
+      "ubigeo": "22",
+      "department": "San Martín",
+      "label_in_source": "San Martín",
+      "values": {
+        "2012": 911,
+        "2013": 1028,
+        "2014": 994,
+        "2015": 1038,
+        "2016": 1072,
+        "2017": 1133,
+        "2018": 1138,
+        "2019": 1213,
+        "2020": 1370,
+        "2021": 1313,
+        "2022": 1349
+      }
+    },
+    {
+      "ubigeo": "23",
+      "department": "Tacna",
+      "label_in_source": "Tacna",
+      "values": {
+        "2012": 559,
+        "2013": 559,
+        "2014": 596,
+        "2015": 602,
+        "2016": 562,
+        "2017": 555,
+        "2018": 545,
+        "2019": 555,
+        "2020": 566,
+        "2021": 648,
+        "2022": 689
+      }
+    },
+    {
+      "ubigeo": "24",
+      "department": "Tumbes",
+      "label_in_source": "Tumbes",
+      "values": {
+        "2012": 351,
+        "2013": 349,
+        "2014": 500,
+        "2015": 501,
+        "2016": 494,
+        "2017": 496,
+        "2018": 428,
+        "2019": 421,
+        "2020": 433,
+        "2021": 427,
+        "2022": 433
+      }
+    },
+    {
+      "ubigeo": "25",
+      "department": "Ucayali",
+      "label_in_source": "Ucayali",
+      "values": {
+        "2012": 682,
+        "2013": 680,
+        "2014": 697,
+        "2015": 709,
+        "2016": 718,
+        "2017": 777,
+        "2018": 807,
+        "2019": 847,
+        "2020": 1010,
+        "2021": 887,
+        "2022": 878
+      }
+    }
+  ],
+  "national_total": {
+    "2012": 45922,
+    "2013": 46574,
+    "2014": 48283,
+    "2015": 49382,
+    "2016": 50570,
+    "2017": 50662,
+    "2018": 51328,
+    "2019": 51781,
+    "2020": 54710,
+    "2021": 54080,
+    "2022": 53380
+  }
+}
