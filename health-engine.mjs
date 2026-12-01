@@ -68,3 +68,43 @@ export function endesAnemiaCsv(snapshot, year, ubigeos = null) {
     return [r.ubigeo,r.name,snapshot.indicator,snapshot.method,year,v.value,v.ci95_lower??"",v.ci95_upper??"",v.cv??"",v.n_unweighted??"",snapshot.source_url,snapshot.license,snapshot.geographic_level].map(safeCell).join(",");
   })].join("\r\n");
 }
+
+export function maternalReady(s) {
+  const expected = ["prenatal_first", "prenatal_6plus", "institutional_birth"];
+  return s?.schema_version === 1 && s.status === "validated" &&
+    Array.isArray(s.years) && s.years.join(",") === "2021,2022,2023,2024,2025" &&
+    expected.every(key => {
+      const metric = s.indicators?.[key];
+      return metric && typeof metric.label === "string" && typeof metric.definition === "string" &&
+        metric.unit === "percent" && Array.isArray(metric.units) && metric.units.length === 27 &&
+        new Set(metric.units.map(row => row.ubigeo)).size === metric.units.length &&
+        metric.units.every(row => typeof row.ubigeo === "string" && /^[0-9]{2}(M|R)?$/.test(row.ubigeo) &&
+          typeof row.name === "string" && Array.isArray(row.years) && row.years.length === 5 &&
+          row.years.every(value => Number.isFinite(value) && value >= 0 && value <= 100) &&
+          Number.isFinite(row.ci95_lower) && Number.isFinite(row.ci95_upper) &&
+          row.ci95_lower >= 0 && row.ci95_upper <= 100 && row.ci95_lower <= row.ci95_upper &&
+          Number.isFinite(row.cv) && row.cv >= 0 && Number.isSafeInteger(row.n_unweighted) && row.n_unweighted > 0);
+    });
+}
+export function maternalValue(snapshot, indicator, ubigeo, year) {
+  if (!maternalReady(snapshot) || !snapshot.years.includes(Number(year))) return null;
+  const metric = snapshot.indicators[indicator];
+  if (!metric) return null;
+  const row = metric.units.find(unit => unit.ubigeo === String(ubigeo));
+  if (!row) return null;
+  return { ...row, indicator, year: Number(year), value: row.years[snapshot.years.indexOf(Number(year))],
+    ci95_lower: Number(year) === 2025 ? row.ci95_lower : null,
+    ci95_upper: Number(year) === 2025 ? row.ci95_upper : null,
+    cv: Number(year) === 2025 ? row.cv : null,
+    n_unweighted: Number(year) === 2025 ? row.n_unweighted : null };
+}
+export function maternalCsv(snapshot, indicator, year, ubigeos = null) {
+  if (!maternalReady(snapshot) || !snapshot.years.includes(Number(year)) || !snapshot.indicators[indicator]) throw Error("ENDES materno: selección inválida");
+  const metric = snapshot.indicators[indicator];
+  const columns = ["ubigeo","territory","indicator","definition","year","estimate_percent","ci95_lower","ci95_upper","cv_percent","n_unweighted","source","license","geographic_level","source_table"];
+  const units = ubigeos ? metric.units.filter(row => ubigeos.includes(row.ubigeo)) : metric.units;
+  return [columns.join(","), ...units.map(row => {
+    const value = maternalValue(snapshot, indicator, row.ubigeo, year);
+    return [row.ubigeo,row.name,metric.label,metric.definition,year,value.value,value.ci95_lower??"",value.ci95_upper??"",value.cv??"",value.n_unweighted??"",snapshot.source_url,snapshot.license,row.geographic_level??"department_domain",metric.table].map(safeCell).join(",");
+  })].join("\r\n");
+}
