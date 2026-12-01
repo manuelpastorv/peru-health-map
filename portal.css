@@ -76,3 +76,119 @@ header{position:sticky;top:0;z-index:500;background:#fffF}
 .cross-legend{display:flex;flex-wrap:wrap;gap:.65rem 1rem;font-size:.82rem;max-width:26rem}.cross-legend span{display:flex;align-items:center;gap:.35rem}.cross-swatch{display:inline-block;width:.85rem;height:.85rem;border-radius:50%}.cross-swatch.both{background:#9d3a3e}.cross-swatch.anemia{background:#d88a42}.cross-swatch.maternal{background:#3978a8}.cross-swatch.neither{background:#4f9275}#cross-chart{overflow-x:auto}#cross-chart svg{display:block;width:min(100%,42rem);height:auto;margin:1rem auto}#cross-chart text{font-size:11px;fill:#42524a}#cross-rows tr{cursor:default}#open-cross[aria-pressed=true]{background:#e6f2ec;border-color:#176a53}#cross-controls{display:grid;gap:.35rem;margin-top:1rem}
 
 .investment-swatch{display:inline-block;width:.85rem;height:.85rem;border-radius:3px}.investment-swatch.investment-low{background:#e6efe8}.investment-swatch.investment-mid{background:#7eae8e}.investment-swatch.investment-high{background:#24553e}#investment-controls{display:grid;gap:.4rem;margin-top:1rem}#investment-controls select{max-width:100%}#investment-table th,#investment-table td{white-space:nowrap}
+
+
+/* Peru Health Map · diseño de atlas centrado en el territorio */
+:root{
+  color-scheme:light;
+  --ink:#172b28;--green:#145b4a;--line:#dbe4e0;--muted:#526963;--paper:#fff;
+  --canvas:#f3f6f5;--green-soft:#eaf3ee;--accent:#b85742;--focus:#bc7b20;
+}
+html{scroll-behavior:smooth}
+body{background:var(--canvas);color:var(--ink);font-size:16px}
+.shell{max-width:1760px}
+header{background:rgba(255,255,255,.96);border-color:var(--line);box-shadow:0 1px 0 #183b3010}
+.top{min-height:68px;padding-top:10px;padding-bottom:10px}
+.brand{gap:12px;font-size:14px;letter-spacing:.09em;color:var(--ink)}
+.brand small{font-size:10px;letter-spacing:.12em}
+.mark{width:38px;height:38px;line-height:36px;border:1px solid #145b4a26;border-radius:11px;background:var(--green);font-size:26px}
+nav{gap:8px}
+nav a{padding:10px 13px;border-radius:9px;font-size:14px;color:#405650}
+nav a:hover,nav a[aria-current=page]{background:var(--green-soft);color:var(--green);border:0}
+main{padding-top:20px!important}
+#atlas{max-width:none}
+.atlas-intro{max-width:1080px;margin:2px 0 14px}
+.atlas-intro .eyebrow{margin-bottom:7px;color:var(--green)}
+.atlas-intro h1{font-size:clamp(28px,3vw,42px);line-height:1.12;letter-spacing:-.035em;margin:0 0 7px}
+.atlas-intro>p:last-child{max-width:850px;font-size:16px;line-height:1.5;color:#4b625c;margin:0}
+#atlas-status{margin:0 0 12px;padding:8px 12px;border-radius:9px;font-size:13px}
+#atlas-status.ready{background:#e9f4ed;border-color:#c9dfd0;color:#28583f}
+.map-workspace{grid-template-columns:minmax(0,1fr) minmax(350px,390px);gap:16px;align-items:start}
+#map-panel{top:80px;padding:10px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 5px 24px #193c3010}
+.map-toolbar{min-height:38px;padding:0 4px;font-size:13px;color:#314b43}
+.map-toolbar button{min-height:36px;border-radius:8px}
+#map{height:min(70vh,790px);min-height:500px;margin:8px 0;border-radius:10px;background:#e9efec}
+.map-sidebar{gap:10px;max-height:none;overflow:visible;padding:0 2px 6px 0}
+.map-sidebar .panel{padding:16px;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:0 3px 16px #193c3009}
+.map-sidebar h2{font-size:18px;letter-spacing:-.02em;margin:0 0 10px}
+.map-sidebar .eyebrow{font-size:11px}
+.layer-list{gap:4px}
+.layer-option{grid-template-columns:27px minmax(0,1fr) 14px;gap:8px;min-height:54px;padding:7px 8px;background:#fff;border:1px solid transparent;border-radius:9px;font-size:14px;transition:background .14s ease,border-color .14s ease}
+.layer-option:hover:not(:disabled){background:#f5f8f6;border-color:#dce8e1}
+.layer-option strong{font-size:14px;line-height:1.25}
+.layer-option small{font-size:12px;line-height:1.35;color:#536a62}
+.layer-option .layer-number{font-size:12px;color:#6b8177}
+.layer-option .layer-mark{font-size:12px}
+.layer-option.is-active{background:var(--green-soft);border-color:#bad5c6}
+.layer-option.is-active strong{color:#124c3c}
+.layer-option:disabled{background:#f8faf9;border-color:#edf1ef}
+.layer-option:disabled strong{color:#50615b}
+.layer-option:disabled small{color:#64746e}
+.map-sidebar .note{font-size:12px;line-height:1.45;color:#5a6f68}
+.map-sidebar .filters{gap:5px 10px}
+.map-sidebar .filters label{font-size:13px}
+.map-sidebar input,.map-sidebar select{min-height:42px;padding:8px 10px;font-size:14px;border-color:#b9c9c1;border-radius:8px;background:#fff}
+.map-sidebar .filters input{min-height:42px}
+#personnel-controls,#investment-controls,#anemia-controls,#maternal-controls{margin-top:10px;padding:13px;background:#f5f8f6;border-radius:9px}
+.map-legend{padding:0 4px;font-size:13px;color:#445d55}
+#map-note,#territory-boundary-note{font-size:12px;line-height:1.45;padding:0 4px}
+.territory-brief{padding:18px 20px;margin:14px 0 10px;border-radius:13px;border-color:var(--line);box-shadow:0 3px 14px #193c3008}
+.territory-brief h2{font-size:24px;letter-spacing:-.025em}
+#atlas-content{margin-top:14px}
+#atlas-content .metric,#atlas-content .panel{border-radius:12px}
+#atlas-content .metric strong{color:var(--green)}
+#atlas-content .note{font-size:13px}
+.primary,button{min-height:44px;border-radius:9px;background:var(--green);border-color:var(--green);font-size:14px}
+.secondary{min-height:44px;border-radius:9px;background:#fff;border-color:#bdcec5;color:#244e40;font-size:14px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+input,select{min-height:44px;border-radius:8px}
+.note{font-size:13px;line-height:1.5}
+.layer-option:focus-visible{outline-offset:1px;position:relative;z-index:1}
+.scenario-drawer:not([hidden]){background:var(--canvas)}
+@media(max-width:1050px){
+ .map-workspace{grid-template-columns:minmax(0,1fr) minmax(320px,360px);gap:12px}
+ #map{min-height:440px}
+}
+@media(max-width:720px){
+ .shell{padding-left:18px;padding-right:18px}
+ .top{min-height:62px;padding-top:8px;padding-bottom:8px}
+ .brand{font-size:13px}
+ .brand small{font-size:9px}
+ nav{width:100%;gap:5px}
+ nav a{padding:8px 10px;font-size:14px}
+ main{padding-top:14px!important;padding-bottom:28px!important}
+ .atlas-intro{margin:0 0 12px}
+ .atlas-intro h1{font-size:30px}
+ .atlas-intro>p:last-child{font-size:15px}
+ #atlas-status{margin-bottom:10px;font-size:12px}
+ .map-workspace{gap:10px}
+ #map-panel{padding:8px;position:relative;top:auto}
+ #map{height:52vh;min-height:360px;max-height:560px;margin:6px 0}
+ .map-toolbar{padding:0 2px;font-size:12px}
+ .map-toolbar button{min-height:38px}
+ .map-sidebar{gap:9px}
+ .map-sidebar .panel{padding:14px}
+ .layer-panel .layer-list{grid-template-columns:1fr 1fr;gap:5px}
+ .layer-option{grid-template-columns:20px minmax(0,1fr);min-height:70px;align-items:start;padding:9px 7px}
+ .layer-option .layer-number{padding-top:1px}
+ .layer-option .layer-mark{display:none}
+ .layer-option strong{font-size:13px}
+ .layer-option small{font-size:12px}
+ .map-sidebar .filters{grid-template-columns:1fr 1fr}
+ .map-sidebar .filters label{font-size:13px}
+ .map-sidebar input,.map-sidebar select{font-size:14px}
+ .territory-brief{padding:15px}
+ .territory-brief h2{font-size:22px}
+}
+@media(max-width:380px){
+ .shell{padding-left:14px;padding-right:14px}
+ .layer-panel .layer-list{grid-template-columns:1fr}
+ .layer-option{min-height:58px;grid-template-columns:22px minmax(0,1fr) 14px}
+ .layer-option .layer-mark{display:block}
+ .map-sidebar .filters{grid-template-columns:1fr}
+ #map{min-height:330px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{transition:none!important;animation:none!important}
+}
