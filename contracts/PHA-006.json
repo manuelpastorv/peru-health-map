@@ -1,0 +1,38 @@
+{
+  "id": "PHA-006",
+  "runtime": "Agent Runtime Spec 1.3",
+  "objective": "Habilitar la capa departamental ENDES de anemia infantil con evolución 2021–2025, incertidumbre 2025, fuente, método, ámbito explícito y exportación; no generar datos subdepartamentales.",
+  "source": {
+    "publisher": "INEI",
+    "dataset": "ENDES 2025 · Cuadro 06.1A",
+    "method": "Nueva directriz OMS 2024 / RM 251-2024-MINSA",
+    "catalog": "https://www.datosabiertos.gob.pe/dataset/encuesta-demogr%C3%A1fica-y-de-salud-familiar-endes-2025-instituto-nacional-de-estad%C3%ADstica-e-5",
+    "report": "https://proyectos.inei.gob.pe/endes/2025/ppr/Informe_Indicadores_de_Resultados_de_los_Programas_Presupuestales_ENDES_2025.pdf",
+    "license": "ODbL según ficha pública ENDES 2025"
+  },
+  "geography": {
+    "level": "departamento",
+    "years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "exception": "Lima Metropolitana y departamento de Lima se publican como ámbitos separados; no combinarlos ni asignarlos a una sola geometría departamental."
+  },
+  "limits": [
+    "No estimaciones provinciales o distritales",
+    "IC95%, coeficiente de variación y tamaño muestral sin ponderar solo para 2025",
+    "No cruzar ENDES con IPRESS como si la encuesta tuviera resolución de establecimiento"
+  ],
+  "done_when": [
+    "Datos completos validados por esquema y 25 departamentos más los dos dominios de Lima",
+    "Selector de periodo actualiza mapa, ficha territorial y valor",
+    "Mapa usa límites oficiales/referenciales con código de departamento; Lima queda sin sombreado cuando no hay correspondencia exacta",
+    "Ficha muestra estimación, IC95%, CV, n y definiciones metodológicas",
+    "CSV descargable con fuente, año y limitaciones",
+    "CI determinístico y browser, verificación exacta de Pages"
+  ],
+  "status": "implemented-in-branch-pending-gates"
+}
