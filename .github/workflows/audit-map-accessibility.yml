@@ -1,0 +1,33 @@
+name: PHA-028 MAP accessibility WCS probe
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'contracts/PHA-028.json'
+      - 'scripts/audit_map_accessibility_wcs.py'
+      - 'tests/test_map_accessibility_wcs.py'
+      - '.github/workflows/audit-map-accessibility.yml'
+permissions:
+  contents: read
+jobs:
+  probe:
+    if: contains(github.event.head_commit.message, 'PHA-028')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install bounded raster reader
+        run: python -m pip install --disable-pip-version-check rasterio==1.4.3
+      - name: Probe MAP WCS once
+        run: python scripts/audit_map_accessibility_wcs.py
+      - name: Retain metadata and validation summary only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pha028-map-accessibility-wcs-audit
+          path: candidate/pha028_map_accessibility_wcs_audit.json
+          if-no-files-found: error
+          retention-days: 14
