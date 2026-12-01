@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {registryReady,filterRecords,breakdown,stats,validPoint,csv,compareScenario,personnelReady,professionList,professionValue} from "../health-engine.mjs";
+import {registryReady,filterRecords,breakdown,stats,validPoint,csv,compareScenario,personnelReady,professionList,professionValue,endesAnemiaReady,endesAnemiaValue,endesAnemiaCsv} from "../health-engine.mjs";
 const input={target:"1000",baseline:"400",a_slots:"1000",a_util:"70",a_cost:"10000",b_slots:"300",b_util:"50",b_cost:"2000"};
 test("scenario clamps to unmet population and preserves sensitivity",()=>{const x=compareScenario(input);assert.equal(x.gap,600);assert.equal(x.a.additional,600);assert.equal(x.a.coverage,100);assert.equal(x.b.additional,150);assert.equal(x.b.low,120);assert.equal(x.b.high,180);});
 test("missing, invalid, or impossible assumptions are rejected",()=>{for(const v of [{target:""},{baseline:"1001"},{a_util:"101"},{a_slots:"2.5"},{b_cost:"-1"}])assert.throws(()=>compareScenario({...input,...v}));});
@@ -23,4 +23,26 @@ test("personnel snapshot validates provenance, match quality, and aggregate shap
  assert.equal(personnelReady({...data,raw_sha256:"bad"}),false);
  assert.equal(personnelReady({...data,quality:{...data.quality,matched_row_rate:.9}}),false);
  assert.equal(personnelReady({...data,records:[...records,{...records[0]}]}),false);
+});
+
+test("ENDES anemia source data validates 25 departments plus separate Lima domains",()=>{
+ const d=JSON.parse(readFileSync("data/anemia_endes.json","utf8"));
+ assert.equal(endesAnemiaReady(d),true);
+ assert.equal(d.units.length,26);
+ assert.equal(endesAnemiaValue(d,"09",2025).value,38.6);
+ assert.equal(endesAnemiaValue(d,"09",2025).ci95_lower,32.0);
+ assert.equal(endesAnemiaValue(d,"09",2024).ci95_lower,null);
+ assert.equal(endesAnemiaValue(d,"15M",2025).name,"Lima Metropolitana");
+ assert.equal(endesAnemiaValue(d,"15R",2025).name,"Departamento de Lima (excluye Lima Metropolitana)");
+ assert.equal(endesAnemiaValue(d,"15",2025),null);
+ assert.equal(endesAnemiaReady({...d,units:d.units.slice(1)}),false);
+});
+test("ENDES export records source and leaves earlier-year uncertainty blank",()=>{
+ const d=JSON.parse(readFileSync("data/anemia_endes.json","utf8"));
+ const csv=endesAnemiaCsv(d,2024);
+ assert.match(csv,/source,license,geographic_level/);
+ assert.match(csv,/https:\/\/proyectos\.inei\.gob\.pe/);
+ assert.match(csv,/15M/);
+ assert.equal(csv.split("\r\n").length,27);
+ assert.equal(endesAnemiaValue(d,"09",2024).ci95_lower,null);
 });
