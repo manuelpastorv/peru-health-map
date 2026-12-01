@@ -1,0 +1,41 @@
+{
+  "id": "PHA-023",
+  "runtime": "Agent Runtime Spec 1.3",
+  "parent_contract": "PHA-010",
+  "objective": "Audit DIGEMID's latest public 12-month pharmaceutical-product availability report and determine whether a geographically honest medicine-availability layer can be computed and maintained.",
+  "materially_distinct_from": "PHA-019 attempted a REUNIS Power BI view. PHA-023 uses DIGEMID's directly published monthly jurisdiction reports and a separately versioned October 2026 page.",
+  "source": {
+    "publisher": "DIGEMID / MINSA",
+    "index": "https://www.digemid.minsa.gob.pe/webDigemid/publicaciones/disponibilidad-de-productos-farmaceuticos/",
+    "report_page": "https://www.digemid.minsa.gob.pe/webDigemid/disponibilidad-de-productos-farmaceuticos/2026/disponibilidad-de-productos-farmaceuticos-octubre-2026/",
+    "report_title": "Disponibilidad de Productos Farmacéuticos por Disas/Diresas/Geresas (análisis a 12 meses), incluye Almacenes Especializados y Farmacias Institucionales — Octubre 2026",
+    "license": "Must be verified from the source or applicable MINSA open-data terms before republication."
+  },
+  "attempt_budget": {
+    "max_attempts": 1,
+    "counting_rule": "One Chromium run on the versioned official October 2026 report page. Inspect page-contained resource links and download each clearly linked data workbook/document once. Do not query REUNIS or repeat after the run."
+  },
+  "acceptance": [
+    "Record report page status/date, exact file URLs, response types, byte sizes and SHA-256 for retrieved files.",
+    "Record every published jurisdiction and determine if it maps one-to-one to a department, splits a department, spans departments or lacks a verifiable boundary.",
+    "Inspect the official definition, denominator, time range, coverage and reporting unit for each availability indicator.",
+    "Do not average jurisdictions or infer a department-level value without valid weights and compatible geographic boundaries.",
+    "Retain only sanitized schema/coverage summaries; do not retain row-level personal/contact data.",
+    "Keep the map layer disabled unless the source can support a reproducible indicator and honest territory mapping."
+  ],
+  "limits": [
+    "A 12-month analysis ending in October 2026 is not live stock at an IPRESS.",
+    "The page explicitly includes specialized warehouses and institutional pharmacies; these are not the same as all patient-facing facilities.",
+    "Missing jurisdiction or product reports are unknown, not zero.",
+    "A reporting jurisdiction label is not an UBIGEO unless its geographic correspondence is verified.",
+    "Availability percentages do not alone establish whether a specific patient can obtain a medicine."
+  ],
+  "status": "pending-single-DIGEMID-report-audit",
+  "implementation": {
+    "probe": "scripts/audit_digemid_medicine_availability.cjs",
+    "inspector": "scripts/inspect_digemid_medicine_report.py",
+    "workflow_guard": "Source work runs only for the branch's exact trigger commit message PHA023_single_report_audit.",
+    "layer_enabled": false,
+    "no_repeat_rule": "Do not repeat this versioned October report route if it fails. A later reporting month or a materially different official dataset requires a separately budgeted contract."
+  }
+}
