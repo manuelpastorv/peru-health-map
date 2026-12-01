@@ -23,7 +23,7 @@ El contrato rector continúa **parcialmente implementado**. Están integradas la
 
 ## PHA-014 · Navegación territorial
 
-El visor de SERFOR/INEI ofrece capas separadas para departamentos, provincias y distritos y expone códigos UBIGEO. La capa de oferta/personal ahora solicita solo la unidad seleccionada, verifica coincidencia exacta del código antes de dibujarla y ajusta el mapa al territorio. No hace geocodificación por nombre ni une límites de forma aproximada. La geometría está rotulada como censal referencial 2024 y no como límite legal. ENDES y MEF siguen agregados al departamento.
+El visor de SERFOR/INEI ofrece capas separadas para departamentos, provincias y distritos y expone códigos UBIGEO. La capa de oferta/personal solicita solo la unidad seleccionada, verifica coincidencia exacta de UBIGEO antes de dibujar y ajusta el mapa al territorio. No hace geocodificación por nombre ni une límites de forma aproximada. La geometría está rotulada como censal referencial 2024 y no como límite legal. PR #31 está integrada en commit `2f3a61361a1e438e4abd17ce6d34a17afbc7e452`; acceptance local `46594507866` y verificación de archivos Pages exactos + smoke público desktop/móvil `46594507821` pasaron. ENDES y MEF siguen agregados al departamento.
 
 ## PHA-012 · Auditoría de accesibilidad
 
@@ -50,4 +50,4 @@ Fuentes auditadas: [manual rural ENAPRES 2024](https://proyectos.inei.gob.pe/iin
 4. Probar transformaciones, cálculos y flujos de navegador con datos reales; fallar cerrado ante cambios de esquema.
 5. Publicar por rama y PR solo si todos los controles y la comprobación independiente de Pages pasan.
 
-PHA-008 quedó completada y verificada sobre GitHub Pages en el run de aceptación `46583110584` y el smoke publicado `46583110566`. PHA-009 está integrada en main y pasó acceptance de navegador (runs `46587641652` y `46587642743`); su capa departamental MEF permanece separada de ENDES por diferencia de año. Falta la comprobación de archivo publicado exacto y smoke público para cerrarla. El recurso distrital de Apurímac solo pasa a integración cuando el CSV y su diccionario se descarguen y validen reproduciblemente.
+PHA-008 quedó completada y verificada sobre GitHub Pages en el run de aceptación `46583110584` y el smoke publicado `46583110566`. PHA-009 está integrada en main y verificada en producción con comparación de archivos publicados y smoke público desktop/móvil (run `46590121025`); su capa departamental MEF permanece separada de ENDES por diferencia de año. El recurso distrital de Apurímac solo pasa a integración cuando el CSV y su diccionario se descarguen y validen reproduciblemente.

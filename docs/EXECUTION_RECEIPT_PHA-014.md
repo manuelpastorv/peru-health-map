@@ -10,4 +10,8 @@
 La geometría no crea datos de anemia, atención materna, inversión o capacidad por distrito. ENDES y MEF se mantienen en su escala departamental.
 
 ## Aceptación
-Pendiente de CI determinístico, navegador desktop/móvil y verificación de la página publicada.
+- PR #31 integrada en main: `2f3a61361a1e438e4abd17ce6d34a17afbc7e452`.
+- CI determinístico y navegador local desktop/móvil: run `46594507866`, success.
+- Verificación de archivos publicados exactos y smoke del mapa público desktop/móvil: run `46594507821`, success.
+- El smoke publicado ejercitó el servicio SERFOR/INEI desde GitHub Pages con una selección real de territorio.
+- Estado: **aceptado y verificado en producción**.

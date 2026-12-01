@@ -6,24 +6,16 @@
     "publisher": "SERFOR / INEI",
     "dataset": "Límites censales referenciales 2024",
     "service": "https://geo.serfor.gob.pe/geoservicios/rest/services/Visor/Limites_Politicos_Administrativos/MapServer",
-    "layers": {
-      "department": 0,
-      "province": 1,
-      "district": 2
-    },
-    "fields": {
-      "province": "IDPROV",
-      "district": "IDDIST",
-      "department": "IDDPTO"
-    }
+    "layers": { "department": 0, "province": 1, "district": 2 },
+    "fields": { "province": "IDPROV", "district": "IDDIST", "department": "IDDPTO" }
   },
   "done_when": [
     "Only province/district boundaries matching the selected records' exact six-digit UBIGEO are drawn; no name-based joins.",
     "The map fetches the selected area only, outlines it, and zooms to its bounds without painting unsupported indicator values.",
     "The interface states that boundaries are referential census geometry from 2024, not legal boundaries.",
     "Missing service data, CORS failure or code mismatch clears the outline and displays a clear unavailable message.",
-    "Browser tests cover successful exact district selection and must run at desktop and mobile viewports.",
-    "Published Pages files and public map flow are verified after integration."
+    "Browser tests cover successful exact district selection at desktop and mobile viewports.",
+    "Published Pages files and the public map flow are verified after integration."
   ],
   "limits": [
     "Geometries are referential, not legal administrative boundaries.",
@@ -32,15 +24,16 @@
     "If the source uses an incompatible UBIGEO code, the boundary stays unavailable rather than being approximated."
   ],
   "implementation": {
-    "state": "implemented-pending-acceptance",
-    "files": [
-      "portal.mjs",
-      "index.html",
-      "tests/browser-health.cjs",
-      "docs/METODO.md",
-      "contracts/PRODUCT_STATUS.md"
-    ],
-    "next_gate": "Pass deterministic/browser CI, publish, and pass exact Pages plus live desktop/mobile verification."
+    "state": "accepted-and-live-verified",
+    "files": ["portal.mjs", "index.html", "tests/browser-health.cjs", "tests/browser-published.cjs", "docs/METODO.md", "contracts/PRODUCT_STATUS.md"],
+    "acceptance": {
+      "pull_request": 31,
+      "merge_commit": "2f3a61361a1e438e4abd17ce6d34a17afbc7e452",
+      "acceptance_run": "46594507866",
+      "published_pages_run": "46594507821",
+      "published_pages_result": "success",
+      "published_browser_desktop_mobile": "success"
+    }
   },
-  "status": "implemented-pending-acceptance"
+  "status": "accepted-and-live-verified"
 }
