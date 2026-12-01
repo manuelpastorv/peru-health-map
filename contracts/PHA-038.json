@@ -24,8 +24,22 @@
     "All years 2012–2022 and values are explicit; totals and selected values reconcile to the PDF.",
     "The indicator is defined as recorded hospital beds and does not imply current, staffed, free, occupied or establishment-level beds.",
     "Reuse terms are sufficient for publishing the values with attribution and source links; Tomo 1 page 2 authorizes total or partial reproduction when INEI is cited.",
-    "Map coloring, territory selection, historical year selector, source/method panel and download pass deterministic and browser checks."
+    "Map coloring, territory selection, historical year selector, source/method panel and download pass deterministic and browser checks.",
+    "All 275 territory-year values match the official PDF and all 11 departmental sums equal the published national totals.",
+    "Map selection, year selector, territory panel, source and CSV export pass browser and deterministic acceptance."
   ],
-  "implementation_boundary": "This wave is source audit only. Do not activate a data layer until every gate passes; keep the bed layer disabled otherwise.",
-  "status": "source-audit-in-progress"
+  "implementation_boundary": "Publish a historical departmental series with exact UBIGEO joins, year selector, territory context, provenance and downloadable data; do not imply current or facility-level capacity.",
+  "status": "source-audit-passed-implementation-in-progress",
+  "audit_results": {
+    "artifact_run": 46677498933,
+    "retained_reconciliation_run": 46681945437,
+    "xlsx_sha256": "2b6e12f329ac666d35a64d0bee580d3bc84aabb145b297f8568716e72ab0d790",
+    "pdf_sha256": "31e13f1791b35eb8e36cc46dd1ea5866c927afd81af635e3439f304451bdd8ad",
+    "territories": 25,
+    "years": "2012–2022",
+    "pdf_cells_reconciled": 275,
+    "annual_totals_match": 11,
+    "values_published_to": "data/camas_hospitalarias_inei.json",
+    "reuse_terms_confirmed_by": "Compendio Estadístico Perú 2023, Tomo 1, p. 2; source citation required"
+  }
 }
