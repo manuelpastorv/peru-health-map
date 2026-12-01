@@ -13,7 +13,7 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 DEFAULT_URL = "https://fs.datosabiertos.mef.gob.pe/datastorefiles/DETALLE_INVERSIONES.csv"
-DEFAULT_DICTIONARY_URL = "https://fs.datosabiertos.mef.gob.pe/datastorefiles/Detalle_Inversiones_Diccionario.csv"
+DEFAULT_DICTIONARY_URL = "https://fs.datosabiertos.mef.gob.pe/datastorefiles/Detalle_Inversiones_Diccionario.csv"\nDICTIONARY_API_URL = "https://www.datosabiertos.gob.pe/api/action/datastore/search.json?resource_id=f36f4080-334f-4c57-acbf-d62931cc8d77&limit=1000"
 RELEVANT = re.compile(r"SECTOR|FUNCION|DEPARTAMENTO|PROVINCIA|DISTRITO|UBIGEO|LATITUD|LONGITUD|COSTO|PIM|DEV|CODIGO_UN|CUI|NOMBRE_IN|ANIO_PROCESO", re.I)
 FUNCTION = re.compile(r"FUNCION|FUNCIÓN|NOMBRE_FUNCION|DES_FUNCION", re.I)
 GEO = re.compile(r"UBIGEO|DEPARTAMENTO|PROVINCIA|DISTRITO|LATITUD|LONGITUD", re.I)
@@ -80,12 +80,23 @@ def main():
     try:
         dictionary_raw, dictionary_source = download(args.dictionary_url)
         dictionary_reader, dictionary_headers, dictionary_dialect = read_csv(dictionary_raw, "data dictionary")
-    except Exception as exc:
-        dictionary_raw = b""
-        dictionary_source = {"url": args.dictionary_url, "available": False}
-        dictionary_headers = []
-        dictionary_reader = []
-        dictionary_error = f"{type(exc).__name__}: {exc}"
+    except Exception as direct_exc:
+        try:
+            api_raw, api_meta = download(DICTIONARY_API_URL)
+            api_payload = json.loads(api_raw.decode("utf-8"))
+            if not api_payload.get("success") or not isinstance(api_payload.get("result", {}).get("records"), list):
+                raise ValueError("Official DKAN datastore API returned no dictionary records")
+            dictionary_reader = api_payload["result"]["records"]
+            dictionary_headers = sorted({key for row in dictionary_reader for key in row})
+            dictionary_raw = api_raw
+            dictionary_source = {**api_meta, "format": "official DKAN JSON API", "resource_id": "f36f4080-334f-4c57-acbf-d62931cc8d77"}
+            dictionary_error = None
+        except Exception as api_exc:
+            dictionary_raw = b""
+            dictionary_source = {"url": args.dictionary_url, "available": False, "api_fallback_url": DICTIONARY_API_URL}
+            dictionary_headers = []
+            dictionary_reader = []
+            dictionary_error = f"direct: {type(direct_exc).__name__}: {direct_exc}; API: {type(api_exc).__name__}: {api_exc}"
     reader, headers, dialect = read_csv(raw, "investment source")
     function_columns = [h for h in headers if FUNCTION.search(h)]
     geography_columns = [h for h in headers if GEO.search(h)]
@@ -200,7 +211,7 @@ def main():
         "health_process_year_counts": dict(health_years),
         "health_department_aggregates": aggregates,
         "dictionary_headers": dictionary_headers,
-        "dictionary_sample_rows": dictionary_rows,
+        "dictionary_sample_rows": dictionary_rows,\n        "dictionary_definition_method": "Downloaded CSV dictionary or official DKAN datastore API records; unavailable blocks layer activation.",
         "acceptance_gates": gates
     }
     path = Path(args.output)
