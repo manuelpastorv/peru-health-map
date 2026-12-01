@@ -1,0 +1,46 @@
+{
+  "id": "PHA-014",
+  "runtime": "Agent Runtime Spec 1.3",
+  "objective": "Make territorial drilldown visible on the map for the selected province or district while preserving exact geographic keys and the referential status of the source boundaries.",
+  "source": {
+    "publisher": "SERFOR / INEI",
+    "dataset": "Límites censales referenciales 2024",
+    "service": "https://geo.serfor.gob.pe/geoservicios/rest/services/Visor/Limites_Politicos_Administrativos/MapServer",
+    "layers": {
+      "department": 0,
+      "province": 1,
+      "district": 2
+    },
+    "fields": {
+      "province": "IDPROV",
+      "district": "IDDIST",
+      "department": "IDDPTO"
+    }
+  },
+  "done_when": [
+    "Only province/district boundaries matching the selected records' exact six-digit UBIGEO are drawn; no name-based joins.",
+    "The map fetches the selected area only, outlines it, and zooms to its bounds without painting unsupported indicator values.",
+    "The interface states that boundaries are referential census geometry from 2024, not legal boundaries.",
+    "Missing service data, CORS failure or code mismatch clears the outline and displays a clear unavailable message.",
+    "Browser tests cover successful exact district selection and must run at desktop and mobile viewports.",
+    "Published Pages files and public map flow are verified after integration."
+  ],
+  "limits": [
+    "Geometries are referential, not legal administrative boundaries.",
+    "A boundary outline provides geographic context but no additional health indicator.",
+    "ENDES and MEF remain at departmental resolution.",
+    "If the source uses an incompatible UBIGEO code, the boundary stays unavailable rather than being approximated."
+  ],
+  "implementation": {
+    "state": "implemented-pending-acceptance",
+    "files": [
+      "portal.mjs",
+      "index.html",
+      "tests/browser-health.cjs",
+      "docs/METODO.md",
+      "contracts/PRODUCT_STATUS.md"
+    ],
+    "next_gate": "Pass deterministic/browser CI, publish, and pass exact Pages plus live desktop/mobile verification."
+  },
+  "status": "implemented-pending-acceptance"
+}
