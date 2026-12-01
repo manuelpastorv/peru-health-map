@@ -28,7 +28,7 @@
     "A single availability percentage is not a patient-level guarantee of access.",
     "No unsupported data or threshold may be inferred from an inaccessible or non-exportable visual."
   ],
-  "status": "pending-single-jurisdiction-report-audit",
+  "status": "single-jurisdiction-report-audit-triggered",
   "implementation": {
     "probe": "scripts/audit_reunis_jurisdictional_medicine_export.cjs",
     "inspector": "scripts/inspect_reunis_jurisdictional_export.py",
