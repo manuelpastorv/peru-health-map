@@ -76,9 +76,17 @@ def main():
     args = parser.parse_args()
 
     raw, source = download(args.url)
-    dictionary_raw, dictionary_source = download(args.dictionary_url)
+    dictionary_error = None
+    try:
+        dictionary_raw, dictionary_source = download(args.dictionary_url)
+        dictionary_reader, dictionary_headers, dictionary_dialect = read_csv(dictionary_raw, "data dictionary")
+    except Exception as exc:
+        dictionary_raw = b""
+        dictionary_source = {"url": args.dictionary_url, "available": False}
+        dictionary_headers = []
+        dictionary_reader = []
+        dictionary_error = f"{type(exc).__name__}: {exc}"
     reader, headers, dialect = read_csv(raw, "investment source")
-    dictionary_reader, dictionary_headers, dictionary_dialect = read_csv(dictionary_raw, "data dictionary")
     function_columns = [h for h in headers if FUNCTION.search(h)]
     geography_columns = [h for h in headers if GEO.search(h)]
     financial_columns = [h for h in headers if FINANCE.search(h)]
@@ -161,7 +169,7 @@ def main():
         "has_current_year_pim_and_devengado": all(x in headers for x in FINANCIAL_FIELDS),
         "has_health_function_value": health_rows > 0,
         "health_geography_coverage_measured": health_rows > 0,
-        "dictionary_downloaded_and_parsed": len(dictionary_headers) > 0
+        "dictionary_downloaded_and_parsed": len(dictionary_headers) > 0 and dictionary_error is None
     }
     output = {
         "status": "candidate-only",
@@ -171,7 +179,7 @@ def main():
         "license": "Open Data Commons Attribution License (ODC-By), según catálogo oficial",
         "retrieved_at": datetime.now(timezone.utc).isoformat(),
         "source": source,
-        "dictionary_source": dictionary_source,
+        "dictionary_source": dictionary_source,\n        "dictionary_error": dictionary_error,
         "csv_delimiter": dialect.delimiter,
         "row_count": records,
         "headers": headers,
