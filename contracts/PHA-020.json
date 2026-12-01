@@ -28,10 +28,30 @@
     "Missing facility reports are unknown, not zero.",
     "F500.2 is a reporting register and does not alone establish all licensed or staffed capacity."
   ],
-  "status": "awaiting-single-source-audit",
+  "status": "blocked-no-resource-resolved",
   "implementation": {
     "probe": "scripts/audit_susalud_f5002_source.cjs",
     "workflow_guard": "One exact commit message triggers the source acquisition; all subsequent pushes skip it.",
-    "layer_enabled": false
+    "layer_enabled": false,
+    "no_repeat_rule": "Do not repeat the exact dataset-page/package_show path under PHA-020. Any future acquisition must use a materially different official catalog resource route and a new bounded contract."
+  },
+  "source_audit": {
+    "status": "blocked-no-resource-resolved",
+    "run_id": 46609551241,
+    "source_artifact_id": 15467078853,
+    "source_artifact_sha256": "d610506e44ac7e38d25c01296098804540ced33f514efa3e331ffa496fae8ed7",
+    "browser_observation": {
+      "dataset_page_http_status": 200,
+      "final_page": "https://www.datosabiertos.gob.pe/search/type/dataset",
+      "title": "Plataforma Nacional de Datos Abiertos",
+      "package_show_http_status": 200,
+      "package_show_content_type": "application/json",
+      "returned_resources": 0,
+      "resolved_resource_url": null,
+      "download_attempted": false
+    },
+    "inspection_run_id": 46610132891,
+    "inspection_status": "no-source-file-downloaded",
+    "finding": "The official dataset is indexed, but this one browser/API path resolved only to the generic catalog search page and package metadata returned no usable resource. No F500.2 rows, dates, facility coverage or data-file hash were obtained."
   }
 }
