@@ -148,7 +148,7 @@ def summarize_description(root: ET.Element, expected_id: str) -> dict:
             "offset_vectors": [text(c) for c in node.iter() if local_name(c.tag) == "offsetVector"],
         })
     range_fields = []
-    for field in nodes(root, {"Field"}):
+    for field in (node for node in root.iter() if local_name(node.tag).casefold() == "field"):
         quantities = nodes(field, {"Quantity", "Category", "Count", "Text"})
         nil_values = nodes(field, {"NilValue"})
         range_fields.append({
