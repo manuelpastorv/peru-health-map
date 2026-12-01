@@ -14,5 +14,19 @@
     "OpenStreetMap raster tiles are not embedded; export is a vector figure from current visible layers.",
     "Textual labels disclose limits; visual fidelity should be checked on deployed Pages and with target users."
   ],
-  "status": "implementation-awaiting-browser-acceptance"
+  "status": "complete-deployed-and-live-verified",
+  "verification": {
+    "acceptance_run": "https://github.com/manuelpastorv/peru-health-map/actions/runs/46590121025",
+    "exact_public_bundle": "pass",
+    "published_browser_smoke": "pass",
+    "viewports": [
+      "desktop 1366×900",
+      "mobile 390×844"
+    ],
+    "assertions": [
+      "SVG download filename and contents",
+      "MEF source hash and caveat present",
+      "source snapshots and app files match Pages byte-for-byte"
+    ]
+  }
 }
