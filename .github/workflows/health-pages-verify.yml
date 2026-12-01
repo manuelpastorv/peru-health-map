@@ -19,7 +19,9 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n      - name: Confirm exact deployed portal and JavaScript
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22\n      - name: Confirm exact deployed portal and JavaScript
         shell: bash
         run: |
           set -eu
