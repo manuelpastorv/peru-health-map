@@ -113,10 +113,11 @@ jobs:
         run: |
           set -eu
           test -s candidate/mef_investments_schema.json
-          cp candidate/mef_investments_schema.json candidate/mef_investments_schema.json
+          mkdir -p docs/data-candidates
+          cp candidate/mef_investments_schema.json docs/data-candidates/mef_investments_schema.json
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add candidate/mef_investments_schema.json
+          git add docs/data-candidates/mef_investments_schema.json
           git commit -m 'data(PHA-009): stage official MEF source audit'
           git push origin HEAD:refs/heads/mef-investment-candidate/run-$GITHUB_RUN_ID
           echo "Candidate branch: mef-investment-candidate/run-$GITHUB_RUN_ID (not published)"
