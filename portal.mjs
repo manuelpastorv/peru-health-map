@@ -74,9 +74,14 @@ function territoryBoundaryTarget(){
  const level=district?"district":province?"province":department?"department":"";
  if(!level)return null;
  const row=territoryCatalog.find(r=>r.department===department&&(!province||r.province===province)&&(!district||r.district===district));
- if(!row)return null;
- const code=level==="district"?row.ubigeo:level==="province"?row.ubigeo.slice(0,4):row.ubigeo.slice(0,2);
- return {level,code,name:level==="district"?row.district:level==="province"?row.province:row.department};
+ if(row){
+  const code=level==="district"?row.ubigeo:level==="province"?row.ubigeo.slice(0,4):row.ubigeo.slice(0,2);
+  return {level,code,name:level==="district"?row.district:level==="province"?row.province:row.department};
+ }
+ const record=selected.find(r=>/^\\d{6}$/.test(String(r.ubigeo||"")));
+ if(!record||level==="department")return null;
+ const ubigeo=String(record.ubigeo);
+ return level==="district"?{level,code:ubigeo,name:district}:{level,code:ubigeo.slice(0,4),name:province};
 }
 function clearTerritoryBoundary(){if(territoryBoundaryLayer&&map?.hasLayer(territoryBoundaryLayer))map.removeLayer(territoryBoundaryLayer);territoryBoundaryLayer=null;$("territory-boundary-note").hidden=true;}
 function updateTerritoryBoundary(){const target=territoryBoundaryTarget();if(!target){territoryBoundaryKey="";clearTerritoryBoundary();return;}const key=target.level+":"+target.code;if(key===territoryBoundaryKey&&territoryBoundaryLayer)return;territoryBoundaryKey=key;clearTerritoryBoundary();const layerId=target.level==="district"?2:target.level==="province"?1:0,field=target.level==="district"?"IDDIST":target.level==="province"?"IDPROV":"IDDPTO";const params=new URLSearchParams({where:field+"='"+target.code+"'",outFields:"IDDIST,IDPROV,IDDPTO,NOMBDIST,NOMBPROV,NOMBDEP",outSR:"4326",returnGeometry:"true",geometryPrecision:"4",f:"geojson"});const url="https://geo.serfor.gob.pe/geoservicios/rest/services/Visor/Limites_Politicos_Administrativos/MapServer/"+layerId+"/query?"+params.toString();const cached=territoryBoundaryCache.get(key);(cached?Promise.resolve(cached):json(url)).then(data=>{if(territoryBoundaryKey!==key)return;const features=data?.type==="FeatureCollection"&&Array.isArray(data.features)?data.features:[];const valid=features.filter(f=>String(f?.properties?.[field]??"").trim()===target.code);if(!valid.length||valid.length!==features.length)throw Error("El servicio no devolvió el UBIGEO exacto seleccionado");const collection={type:"FeatureCollection",features:valid};territoryBoundaryCache.set(key,collection);territoryBoundaryLayer=window.L.geoJSON(collection,{style:{color:"#173d32",weight:2.6,opacity:.95,fillColor:"#173d32",fillOpacity:.035,interactive:false}}).addTo(map);territoryBoundaryLayer.bringToFront();map.fitBounds(territoryBoundaryLayer.getBounds(),{padding:[22,22],maxZoom:target.level==="district"?11:9});$("territory-boundary-note").hidden=false;$("territory-boundary-label").textContent=(target.level==="district"?"Distrito: ":"Provincia: ")+target.name;}).catch(error=>{if(territoryBoundaryKey!==key)return;$("territory-boundary-note").hidden=false;$("territory-boundary-label").textContent="Límite territorial no disponible para este UBIGEO; no se aproxima por nombre. "+String(error.message||error);});}
