@@ -59,4 +59,7 @@ Fuentes auditadas: [manual rural ENAPRES 2024](https://proyectos.inei.gob.pe/iin
 5. Publicar por rama y PR solo si todos los controles y la comprobación independiente de Pages pasan.
 
 PHA-008 quedó completada y verificada sobre GitHub Pages en el run de aceptación `46583110584` y el smoke publicado `46583110566`. PHA-009 está integrada en main y verificada en producción con comparación de archivos publicados y smoke público desktop/móvil (run `46590121025`); su capa departamental MEF permanece separada de ENDES por diferencia de año. El recurso distrital de Apurímac solo pasa a integración cuando el CSV y su diccionario se descarguen y validen reproduciblemente.
-\n## PHA-018 · Desnutrición crónica ENDES\n\nLa capa infantil incorpora el Cuadro 04A de ENDES 2025 (menores de cinco años, patrón OMS), 27 dominios con cinco estimaciones anuales y precisión publicada para 2025. Los valores entre paréntesis se conservan como `referential_years`, pues el INEI los califica referenciales cuando el CV supera 15%. La selección comparte mapa, periodo, ficha y CSV con anemia. La descarga del PDF oficial y el hash de origen quedan como gate antes del cierre de PHA-018; no se habilita detalle subdepartamental.\n
+
+## PHA-018 · Desnutrición crónica ENDES
+
+La capa infantil incorpora el Cuadro 04A de ENDES 2025 (menores de cinco años, patrón OMS), 27 dominios con cinco estimaciones anuales y precisión publicada para 2025. Los valores entre paréntesis se conservan como `referential_years`, pues el INEI los califica referenciales cuando el CV supera 15%. La selección comparte mapa, periodo, ficha y CSV con anemia. La descarga del PDF oficial y el hash de origen quedan como gate antes del cierre de PHA-018; no se habilita detalle subdepartamental.
