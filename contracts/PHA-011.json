@@ -1,0 +1,18 @@
+{
+  "id": "PHA-011",
+  "runtime": "Agent Runtime Spec 1.3",
+  "objective": "Let a user export the current map view as a self-contained SVG figure that preserves the selected territory, active layer, indicator/year, legend, source attribution and limits.",
+  "acceptance": [
+    "The main map exports without leaving the map experience.",
+    "SVG includes current selected territory and layer metadata; year and indicator when applicable.",
+    "Vector boundaries and facility markers visible in the current map are included.",
+    "Source/cutoff/hash and a plain-language caveat are included when the active layer supplies them.",
+    "Download works in desktop/mobile browser and exact bytes are tested in browser automation.",
+    "Export does not claim basemap tiles or point-level data when they are not included."
+  ],
+  "limitations": [
+    "OpenStreetMap raster tiles are not embedded; export is a vector figure from current visible layers.",
+    "Textual labels disclose limits; visual fidelity should be checked on deployed Pages and with target users."
+  ],
+  "status": "implementation-awaiting-browser-acceptance"
+}
