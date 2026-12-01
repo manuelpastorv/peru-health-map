@@ -233,18 +233,22 @@ button.primary,.primary{background:#153d5b;border-color:#153d5b}
 .secondary{border-radius:6px;color:#153d5b;border-color:#aabac1}
 @media(max-width:720px){
  .atlas-intro{margin-bottom:10px}
- .atlas-intro h1{font-size:30px;line-height:1.12}
- .atlas-intro>p:last-child{font-size:15px}
- .question-path{grid-template-columns:minmax(0,1fr) minmax(145px,.75fr);gap:6px 10px;margin:10px 0;padding:12px}
+ .atlas-intro h1{font-size:27px;line-height:1.08;margin-bottom:6px}
+ .atlas-intro>p:last-child{font-size:14px;line-height:1.4}
+ #atlas-status{margin:0 0 7px;padding:7px 9px;font-size:11px;line-height:1.3}
+ .question-path{grid-template-columns:minmax(0,1fr) minmax(145px,.75fr);gap:5px 9px;margin:8px 0;padding:10px}
+ .question-path label{font-size:12px}
  .question-path button{grid-column:1/-1;width:100%}
- .question-path select{font-size:14px;min-height:46px}
+ .question-path select{font-size:13px;min-height:42px;padding:8px 10px}
  .map-workspace{display:grid;grid-template-areas:"question" "evidence" "map" "sidebar";grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:9px}
  #atlas-metrics{gap:6px}
  #atlas-metrics .metric{padding:8px 7px}
  #atlas-metrics .metric strong{font-size:18px}
  #atlas-metrics .metric p{font-size:11px}
  #map{height:48vh;min-height:320px;max-height:480px}
- .territory-brief{width:100%}
+ .territory-brief{width:100%;padding:11px}
+ .territory-brief p{font-size:13px;line-height:1.35}
+ .territory-brief .note{font-size:11px}
 }
 @media(max-width:390px){.question-path{grid-template-columns:1fr}.question-path button,#question-help{grid-column:1}.question-path button{white-space:normal}#map{min-height:300px}}
 
