@@ -49,11 +49,11 @@ def get_bytes(url: str, max_bytes: int) -> tuple[bytes, str]:
 
 
 def find_api_evidence(text: str) -> list[str]:
-    patterns = (r".{0,100}(?:/api/v1|api/v1/).{0,180}", r".{0,80}(?:fetch\\(|axios\\.|baseURL|seguro|afiliaci[oó]n).{0,140}")
+    patterns = (r".{0,100}(?:/api/v1|api/v1/).{0,180}", r".{0,80}(?:fetch[(]|axios[.]|baseURL|seguro|afiliación).{0,140}")
     hits = []
     for pattern in patterns:
         for match in re.finditer(pattern, text, flags=re.IGNORECASE | re.DOTALL):
-            snippet = re.sub(r"\\s+", " ", match.group(0)).strip()
+            snippet = re.sub(r"\s+", " ", match.group(0)).strip()
             if snippet not in hits:
                 hits.append(snippet[:320])
             if len(hits) >= 40:
