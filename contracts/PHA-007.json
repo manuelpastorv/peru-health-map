@@ -6,14 +6,24 @@
   "source": {
     "publisher": "INEI",
     "dataset": "ENDES 2025 · Indicadores de Resultados de los Programas Presupuestales",
-    "tables": ["27A", "32A", "33A"],
+    "tables": [
+      "27A",
+      "32A",
+      "33A"
+    ],
     "report": "https://proyectos.inei.gob.pe/endes/2025/ppr/Informe_Indicadores_de_Resultados_de_los_Programas_Presupuestales_ENDES_2025.pdf",
     "catalog": "https://www.datosabiertos.gob.pe/dataset/encuesta-demogr%C3%A1fica-y-de-salud-familiar-endes-2025-instituto-nacional-de-estad%C3%ADstica-e-5",
     "license": "ODbL según ficha pública ENDES 2025"
   },
   "geography": {
     "level": "departamento / dominio ENDES",
-    "years": [2021, 2022, 2023, 2024, 2025],
+    "years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
     "lima_exception": "Lima Metropolitana y departamento de Lima (excluye Lima Metropolitana) se conservan como dominios separados; no se fusionan ni se asignan a una sola geometría departamental."
   },
   "limits": [
@@ -31,5 +41,5 @@
     "CSV incluye indicador, definición, periodo, geografía, unidad, fuente, método, licencia y límites.",
     "CI determinístico, browser desktop/móvil y verificación exacta de GitHub Pages pasan."
   ],
-  "status": "contract-open"
+  "status": "implementation-branch-awaiting-ci-and-pages-verification"
 }
