@@ -79,7 +79,7 @@ jobs:
           mkdir -p candidate
           python3 scripts/inspect_mef_investments.py --output candidate/mef_investments_schema.json --snapshot-output candidate/inversion_salud_mef.json
       - uses: actions/upload-artifact@v4
-        if: ${{ !(github.event_name == 'push' && (github.ref == 'refs/heads/health-intelligence/pha-005-personnel' || github.ref == 'refs/heads/health-intelligence/pha-009-inversion-publica' || github.ref == 'refs/heads/health-intelligence/pha-015-poverty-source-audit' || github.ref == 'refs/heads/health-intelligence/pha-016-census-insurance' || github.ref == 'refs/heads/health-intelligence/pha-016-census-browser' || github.ref == 'refs/heads/health-intelligence/pha-017-census-table-final' || github.ref == 'refs/heads/health-intelligence/pha-018-endes-malnutrition-source' || github.ref == 'refs/heads/health-intelligence/endes-nutrition')) }}
+        if: ${{ !(github.event_name == 'push' && (github.ref == 'refs/heads/health-intelligence/pha-005-personnel' || github.ref == 'refs/heads/health-intelligence/pha-009-inversion-publica' || github.ref == 'refs/heads/health-intelligence/pha-015-poverty-source-audit' || github.ref == 'refs/heads/health-intelligence/pha-016-census-insurance' || github.ref == 'refs/heads/health-intelligence/pha-016-census-browser' || github.ref == 'refs/heads/health-intelligence/pha-017-census-table-final' || github.ref == 'refs/heads/health-intelligence/pha-018-endes-malnutrition-source' || github.ref == 'refs/heads/health-intelligence/endes-nutrition' || github.ref == 'refs/heads/health-intelligence/pha-019-reunis-medicines')) }}
         with:
           name: renipress-candidate
           path: candidate/registry.json
