@@ -27,4 +27,4 @@ node --test tests/*.mjs
 python3 -m unittest discover -s tests -p 'test_*.py'
 ```
 
-El workflow de datos descarga las fuentes de sus catálogos oficiales, valida esquema, fecha, códigos, territorio y linaje, y prepara candidatos en una rama aislada. Solo un PR con CI verde llega a `main`. RENIPRESS se atribuye según la licencia que indica su catálogo; el archivo HISMINSA no declara una licencia explícita. Las condiciones de las fuentes no se reemplazan por la licencia del código.
+El workflow de datos descarga RENIPRESS desde su catálogo y valida candidatos. Para HISMINSA, Chrome descargó el ZIP enlazado desde REUNIS; el runner de GitHub recibió HTTP 403 al intentar descargarlo directamente. `scripts/refresh_personnel.py --source-file ...` reproduce la agregación a partir de ese archivo; Actions valida la fecha, los hashes, el cruce y el corte guardado. La actualización HISMINSA requiere volver a descargar el archivo desde la página oficial y revisar un PR. RENIPRESS se atribuye según la licencia indicada por su catálogo; el ZIP de HISMINSA no declara licencia explícita. La licencia del código no se extiende a esas fuentes.
