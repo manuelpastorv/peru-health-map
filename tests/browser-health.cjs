@@ -17,7 +17,7 @@ async function localMapAssets(page){await page.route("https://unpkg.com/**",r=>{
    await page.goto("http://127.0.0.1:8765/",{waitUntil:"domcontentloaded"});
    try{await page.locator("#map.leaflet-container").waitFor({timeout:8000});}catch(error){throw Error("Map init failed; pageerrors="+JSON.stringify(errors)+"; map="+JSON.stringify(await page.locator("#map").evaluate(e=>({className:e.className,rect:e.getBoundingClientRect().toJSON(),hidden:e.closest("#atlas")?.hidden})))+"; note="+await page.locator("#map-note").innerText()+"; cause="+error.message);}await page.waitForFunction(()=>document.getElementById("map-note").textContent.includes("152"));
    const territorialData=JSON.parse(fs.readFileSync("data/territory_catalog.json","utf8")),sampleData=JSON.parse(fs.readFileSync("data/ipress_sample.json","utf8"));
-   const normName=x=>String(x||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLocaleUpperCase("es-PE").trim();
+   const normName=x=>String(x||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleUpperCase("es-PE").trim();
    const withoutSample=territorialData.records.find(t=>!sampleData.some(r=>normName(r.departamento)===normName(t.department)&&normName(r.provincia)===normName(t.province)&&normName(r.distrito)===normName(t.district)));
    assert.ok(withoutSample,"catalog contains a district without a facility in the illustrative sample");
    await page.selectOption("#department",withoutSample.department);await page.selectOption("#province",withoutSample.province);await page.selectOption("#district",withoutSample.district);
