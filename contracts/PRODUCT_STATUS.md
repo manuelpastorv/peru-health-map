@@ -98,3 +98,19 @@ El tablero público distinto del reporte por establecimiento cargó con HTTP 200
 ## Cierre de transparencia en Fuentes
 
 El panel Fuentes informa ahora el resultado verificable de PHA-019, PHA-020, PHA-021, PHA-022, PHA-023 y PHA-024 junto a las fuentes oficiales de medicamentos y camas. Muestra qué falló, qué no se obtuvo y por qué esas capas continúan desactivadas; no convierte auditorías fallidas en indicadores.
+
+
+## Cierre de aceptación PHA-001
+
+PHA-001 mide la experiencia y controles implementados; no convierte las diez capas objetivo en una promesa de que toda fuente ya existe. Resultado global de producto: **funcional con elegibilidad de datos parcial**. La oferta, personal reportado, indicadores ENDES, cruce departamental descriptivo, inversión MEF y simulador de supuestos están disponibles dentro del mapa. Accesibilidad, capacidad sanitaria y medicamentos permanecen desactivados; vulnerabilidad sigue bloqueada por discrepancias de reconciliación y licencia. No se simulan tiempos de viaje ni se infieren stock, operación o capacidad.
+
+| Gate | Criterio ejecutable | Resultado de cierre |
+|---|---|---|
+| G1 | Portada responsive, navegación y mapa principal en navegador | Pendiente del workflow de cierre |
+| G2 | RENIPRESS oficial, esquema, unicidad, procedencia, coordenadas y cobertura controlada | Pendiente del workflow de cierre; resultados publicados y limitaciones de cobertura conservadas |
+| G3 | Búsqueda territorial, clasificación, estado, conteos y exportaciones con fuente/fecha | Pendiente del workflow de cierre |
+| G4 | ENDES materno-infantil con método y precisión, y simulación basada en supuestos ingresados | Pendiente del workflow de cierre |
+| G5 | Sin PII, diagnósticos, claves ni backend; rutas históricas preservadas | Pendiente de inspección final del diff y workflow |
+| G6 | Assets de main comparados byte por byte con la URL pública y smoke desktop/móvil | Pendiente de publicación verificada |
+
+La prueba de publicación se ejecuta desde una rama basada en el main integrado. El verificador compara los archivos publicados que componen la experiencia con sus copias del repositorio y recorre la URL pública en Chromium en escritorio y móvil.
