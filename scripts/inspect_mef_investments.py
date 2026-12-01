@@ -86,6 +86,7 @@ def main():
         raise SystemExit(f"Required project/function columns missing: {headers}")
     function_col = "FUNCION" if "FUNCION" in headers else function_columns[0]
     counts = Counter()
+    all_function_values = Counter()
     department_rows = 0
     coordinate_rows = 0
     health_rows = 0
@@ -100,6 +101,8 @@ def main():
     for row in reader:
         records += 1
         department = (row.get("DEPARTAMENTO") or "").strip()
+        if row.get(function_col):
+            all_function_values[(row.get(function_col) or "").strip()] += 1
         if department:
             department_rows += 1
             counts[department] += 1
@@ -129,6 +132,7 @@ def main():
                 if value is not None:
                     d[f"{key}_rows"] += 1
                     d[f"{key}_sum"] += value
+                    health_sums[field] += Decimal("0")
         for field in health_financial:
             value = decimal_value(row.get(field))
             if value is not None:
@@ -173,7 +177,7 @@ def main():
         "headers": headers,
         "relevant_columns": [h for h in headers if RELEVANT.search(h)],
         "function_columns": function_columns,
-        "function_value_counts": {function_col: dict(Counter({}))},
+        "function_value_counts": {function_col: dict(all_function_values.most_common())},
         "geography_columns": geography_columns,
         "financial_columns": financial_columns,
         "department_rows": department_rows,
