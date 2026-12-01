@@ -1,0 +1,492 @@
+{
+  "schema_version": 1,
+  "status": "validated",
+  "snapshot_date": "2025",
+  "released": "2026",
+  "publisher": "Instituto Nacional de Estadística e Informática (INEI)",
+  "source_name": "ENDES 2025 · Indicadores de Resultados de los Programas Presupuestales · Cuadro 04A",
+  "indicator": "Porcentaje de menores de 5 años con desnutrición crónica (patrón de referencia OMS)",
+  "method": "Estimación de encuesta ENDES; los valores entre paréntesis en la publicación son referenciales por coeficiente de variación mayor a 15%.",
+  "source_url": "https://proyectos.inei.gob.pe/endes/2025/ppr/Informe_Indicadores_de_Resultados_de_los_Programas_Presupuestales_ENDES_2025.pdf",
+  "catalog_url": "https://www.datosabiertos.gob.pe/dataset/encuesta-demogr%C3%A1fica-y-de-salud-familiar-endes-2025-instituto-nacional-de-estad%C3%ADstica-e-5",
+  "license": "Open Data Commons Open Database License (ODbL), según ficha ENDES 2025 en la Plataforma Nacional de Datos Abiertos",
+  "geographic_level": "department",
+  "years": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "units": [
+    {
+      "ubigeo": "00",
+      "name": "Perú",
+      "years": [
+        11.5,
+        11.7,
+        11.5,
+        12.1,
+        12.1
+      ],
+      "ci95_lower": 11.4,
+      "ci95_upper": 12.7,
+      "cv": 2.8,
+      "n_unweighted": 18583,
+      "referential_years": []
+    },
+    {
+      "ubigeo": "01",
+      "name": "Amazonas",
+      "years": [
+        19.2,
+        21.7,
+        19.9,
+        20.4,
+        17.7
+      ],
+      "ci95_lower": 13.9,
+      "ci95_upper": 21.4,
+      "cv": 10.9,
+      "n_unweighted": 821,
+      "referential_years": []
+    },
+    {
+      "ubigeo": "02",
+      "name": "Áncash",
+      "years": [
+        16.5,
+        13.9,
+        12.9,
+        13.5,
+        15.1
+      ],
+      "ci95_lower": 11.7,
+      "ci95_upper": 18.5,
+      "cv": 11.4,
+      "n_unweighted": 527,
+      "referential_years": []
+    },
+    {
+      "ubigeo": "03",
+      "name": "Apurímac",
+      "years": [
+        19.4,
+        17.9,
+        18.9,
+        15.7,
+        17
+      ],
+      "ci95_lower": 13.8,
+      "ci95_upper": 20.3,
+      "cv": 9.8,
+      "n_unweighted": 609,
+      "referential_years": []
+    },
+    {
+      "ubigeo": "04",
+      "name": "Arequipa",
+      "years": [
+        4.9,
+        4.8,
+        4.7,
+        5.6,
+        6.3
+      ],
+      "ci95_lower": 3.9,
+      "ci95_upper": 8.7,
+      "cv": 19.5,
+      "n_unweighted": 574,
+      "referential_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "ubigeo": "05",
+      "name": "Ayacucho",
+      "years": [
+        16,
+        19.2,
+        16.7,
+        17,
+        14.9
+      ],
+      "ci95_lower": 12.3,
+      "ci95_upper": 17.6,
+      "cv": 9,
+      "n_unweighted": 741,
+      "referential_years": []
+    },
+    {
+      "ubigeo": "06",
+      "name": "Cajamarca",
+      "years": [
+        20.9,
+        19.6,
+        18.6,
+        20.4,
+        17.4
+      ],
+      "ci95_lower": 13.8,
+      "ci95_upper": 21,
+      "cv": 10.5,
+      "n_unweighted": 544,
+      "referential_years": []
+    },
+    {
+      "ubigeo": "07",
+      "name": "Provincia Constitucional del Callao",
+      "years": [
+        4.4,
+        4.6,
+        5.6,
+        6.2,
+        6.5
+      ],
+      "ci95_lower": 4.5,
+      "ci95_upper": 8.5,
+      "cv": 15.8,
+      "n_unweighted": 640,
+      "referential_years": [
+        2021,
+        2022,
+        2023,
+        2025
+      ]
+    },
+    {
+      "ubigeo": "08",
+      "name": "Cusco",
+      "years": [
+        12.7,
+        12.2,
+        9.5,
+        12.1,
+        11.6
+      ],
+      "ci95_lower": 8.8,
+      "ci95_upper": 14.4,
+      "cv": 12.3,
+      "n_unweighted": 519,
+      "referential_years": []
+    },
+    {
+      "ubigeo": "09",
+      "name": "Huancavelica",
+      "years": [
+        27.1,
+        29.9,
+        26.1,
+        24,
+        20.3
+      ],
+      "ci95_lower": 15.9,
+      "ci95_upper": 24.7,
+      "cv": 11,
+      "n_unweighted": 542,
+      "referential_years": []
+    },
+    {
+      "ubigeo": "10",
+      "name": "Huánuco",
+      "years": [
+        17.8,
+        19,
+        17.5,
+        16.5,
+        15.4
+      ],
+      "ci95_lower": 12.9,
+      "ci95_upper": 17.8,
+      "cv": 8.1,
+      "n_unweighted": 772,
+      "referential_years": []
+    },
+    {
+      "ubigeo": "11",
+      "name": "Ica",
+      "years": [
+        4.4,
+        6.5,
+        7.3,
+        7.6,
+        7.6
+      ],
+      "ci95_lower": 5.4,
+      "ci95_upper": 9.7,
+      "cv": 14.3,
+      "n_unweighted": 795,
+      "referential_years": [
+        2021,
+        2022
+      ]
+    },
+    {
+      "ubigeo": "12",
+      "name": "Junín",
+      "years": [
+        14.3,
+        16.8,
+        15.2,
+        17.8,
+        14.9
+      ],
+      "ci95_lower": 11.8,
+      "ci95_upper": 18,
+      "cv": 10.6,
+      "n_unweighted": 665,
+      "referential_years": []
+    },
+    {
+      "ubigeo": "13",
+      "name": "La Libertad",
+      "years": [
+        14.9,
+        15.6,
+        14,
+        16.8,
+        16.9
+      ],
+      "ci95_lower": 13.2,
+      "ci95_upper": 20.7,
+      "cv": 11.2,
+      "n_unweighted": 729,
+      "referential_years": []
+    },
+    {
+      "ubigeo": "14",
+      "name": "Lambayeque",
+      "years": [
+        9.2,
+        9.5,
+        12.5,
+        13.1,
+        14.3
+      ],
+      "ci95_lower": 10.8,
+      "ci95_upper": 17.8,
+      "cv": 12.4,
+      "n_unweighted": 773,
+      "referential_years": [
+        2021
+      ]
+    },
+    {
+      "ubigeo": "15M",
+      "name": "Lima Metropolitana",
+      "years": [
+        3.5,
+        3.7,
+        4.8,
+        4.3,
+        5.3
+      ],
+      "ci95_lower": 4.1,
+      "ci95_upper": 6.5,
+      "cv": 11.3,
+      "n_unweighted": 1511,
+      "referential_years": []
+    },
+    {
+      "ubigeo": "15R",
+      "name": "Departamento de Lima (excluye Lima Metropolitana)",
+      "years": [
+        6.3,
+        8.1,
+        8.5,
+        6.3,
+        7.6
+      ],
+      "ci95_lower": 5.7,
+      "ci95_upper": 9.5,
+      "cv": 12.9,
+      "n_unweighted": 723,
+      "referential_years": [
+        2024
+      ]
+    },
+    {
+      "ubigeo": "16",
+      "name": "Loreto",
+      "years": [
+        23.6,
+        21.8,
+        21.7,
+        19.5,
+        20.8
+      ],
+      "ci95_lower": 17,
+      "ci95_upper": 24.5,
+      "cv": 9.2,
+      "n_unweighted": 874,
+      "referential_years": []
+    },
+    {
+      "ubigeo": "17",
+      "name": "Madre de Dios",
+      "years": [
+        6.2,
+        7.1,
+        7,
+        8.4,
+        6.8
+      ],
+      "ci95_lower": 4.9,
+      "ci95_upper": 8.6,
+      "cv": 14.2,
+      "n_unweighted": 732,
+      "referential_years": [
+        2021,
+        2022,
+        2023
+      ]
+    },
+    {
+      "ubigeo": "18",
+      "name": "Moquegua",
+      "years": [
+        2.9,
+        2.9,
+        2.5,
+        2.7,
+        2.1
+      ],
+      "ci95_lower": 0.9,
+      "ci95_upper": 3.3,
+      "cv": 29,
+      "n_unweighted": 587,
+      "referential_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "ubigeo": "19",
+      "name": "Pasco",
+      "years": [
+        16.7,
+        16.9,
+        14.7,
+        14.1,
+        15.7
+      ],
+      "ci95_lower": 11.2,
+      "ci95_upper": 20.1,
+      "cv": 14.5,
+      "n_unweighted": 557,
+      "referential_years": []
+    },
+    {
+      "ubigeo": "20",
+      "name": "Piura",
+      "years": [
+        16.4,
+        13,
+        11.5,
+        14.3,
+        15.2
+      ],
+      "ci95_lower": 11.9,
+      "ci95_upper": 18.6,
+      "cv": 11.3,
+      "n_unweighted": 817,
+      "referential_years": []
+    },
+    {
+      "ubigeo": "21",
+      "name": "Puno",
+      "years": [
+        12.5,
+        11.2,
+        11.4,
+        11.5,
+        8.5
+      ],
+      "ci95_lower": 6.2,
+      "ci95_upper": 10.9,
+      "cv": 13.9,
+      "n_unweighted": 459,
+      "referential_years": []
+    },
+    {
+      "ubigeo": "22",
+      "name": "San Martín",
+      "years": [
+        11.7,
+        11.7,
+        10.8,
+        10,
+        11.1
+      ],
+      "ci95_lower": 9,
+      "ci95_upper": 13.1,
+      "cv": 9.4,
+      "n_unweighted": 880,
+      "referential_years": []
+    },
+    {
+      "ubigeo": "23",
+      "name": "Tacna",
+      "years": [
+        1.5,
+        2.8,
+        3.2,
+        2.9,
+        2
+      ],
+      "ci95_lower": 0.9,
+      "ci95_upper": 3.2,
+      "cv": 29.2,
+      "n_unweighted": 468,
+      "referential_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "ubigeo": "24",
+      "name": "Tumbes",
+      "years": [
+        7.7,
+        6.9,
+        10.5,
+        10.4,
+        9.6
+      ],
+      "ci95_lower": 7.4,
+      "ci95_upper": 11.9,
+      "cv": 11.8,
+      "n_unweighted": 806,
+      "referential_years": []
+    },
+    {
+      "ubigeo": "25",
+      "name": "Ucayali",
+      "years": [
+        17.5,
+        19.7,
+        19.1,
+        19.4,
+        18.1
+      ],
+      "ci95_lower": 14.4,
+      "ci95_upper": 21.7,
+      "cv": 10.3,
+      "n_unweighted": 918,
+      "referential_years": []
+    }
+  ],
+  "source_pdf_sha256": "d3c9220633b8e0b712f6f490ac2e7b58b0ee15fdb530c15bf81a63a75b3a867b",
+  "source_pdf_bytes": 34650235,
+  "source_pdf_retrieved_at_utc": "2026-12-01T08:19:03.764Z"
+}
