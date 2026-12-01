@@ -1,0 +1,63 @@
+{
+  "id": "PHA-010",
+  "runtime": "Agent Runtime Spec 1.3",
+  "objective": "Audit official sources for health-system capacity and medicine availability; expose source status and limitations in the map without enabling a layer unless snapshot, coverage, dates and methods can be reproduced.",
+  "questions": {
+    "capacity": "How many hospital beds are available/occupied at reporting IPRESS, by date and service?",
+    "medicines": "Where do public facilities report availability of essential medicines, by IPRESS, product and period?"
+  },
+  "sources": [
+    {
+      "publisher": "MINSA / REUNIS",
+      "title": "SISMED dashboards: availability by IPRESS and jurisdiction",
+      "url": "https://www.minsa.gob.pe/Reunis/?niv=5&op=3",
+      "format": "Power BI public dashboard links",
+      "finding": "Official dashboard links exist; this audit did not obtain a reproducible snapshot, underlying downloadable table, coverage metadata or cutoff."
+    },
+    {
+      "publisher": "DIGEMID / MINSA",
+      "title": "SISMED access and use",
+      "url": "https://www.digemid.minsa.gob.pe/webDigemid/acceso-y-uso/",
+      "finding": "ICI reporting is daily or monthly depending on facility and reporting schedule; missing/late reports affect interpretation of apparent availability."
+    },
+    {
+      "publisher": "SUSALUD",
+      "title": "Data histórica del Registro de Camas diarias disponibles y ocupadas, Formato F500.2",
+      "url": "https://www.datosabiertos.gob.pe/dataset/data-hist%C3%B3rica-del-registro-de-camas-diarias-disponibles-y-ocupadas",
+      "finding": "Catalog describes hospital/ICU beds by COVID and non-COVID zones, license ODC-By, and a 2026 metadata modification. Current record dates and scope not audited from the downloadable resource."
+    },
+    {
+      "publisher": "CENARES",
+      "title": "Seguimiento de distribución de medicamentos durante 2024",
+      "url": "https://www.datosabiertos.gob.pe/dataset/seguimiento-de-distribuci%C3%B3n-de-medicamentos-del-centro-nacional-de-abastecimiento-en-1",
+      "finding": "Catalog describes shipment/distribution records from 2024; this is not current pharmacy stock or facility-level shortage."
+    }
+  ],
+  "method_gates": [
+    "Download source files or document a stable machine-readable endpoint and hash the raw input.",
+    "Record the source cutoff separately from catalog modification time.",
+    "Measure reporting coverage by IPRESS, geography, product/service and period; missing reports must not be treated as zero.",
+    "Confirm RENIPRESS/SISMED code mapping, facility status and public-sector coverage.",
+    "For beds, distinguish total, occupied and immediately available by service; do not equate COVID-zone fields with general capacity.",
+    "For medicines, derive availability/shortage only from documented stock and reporting definitions; distribution log is not stock.",
+    "Add a map layer only after deterministic transformations, provenance and browser acceptance pass."
+  ],
+  "limits": [
+    "A Power BI report landing page does not establish access to its raw dataset or reproducible export.",
+    "SISMED reporting frequency varies; apparent availability can be incomplete when reports are missing or late.",
+    "F500.2 categories include COVID and non-COVID zone distinctions and may not measure general present-day capacity.",
+    "A 2026 catalog modification is not evidence that underlying observations cover 2026.",
+    "CENARES dispatch records do not measure stock remaining at the receiving facility."
+  ],
+  "implementation": {
+    "state": "source-status-disclosed; layers-remain-disabled",
+    "files": [
+      "portal.mjs",
+      "index.html",
+      "contracts/PRODUCT_STATUS.md",
+      "README.md"
+    ],
+    "next_gate": "Use authenticated Chrome/public UI or a stable official export to obtain actual report data; then perform coverage and data-definition audit."
+  },
+  "status": "source-audit-complete-layer-blocked"
+}
