@@ -54,7 +54,7 @@ const reportUrl = 'https://www.minsa.gob.pe/reunis/?niv=3&op=3&tbl=2';
       } catch {}
     }
     const allText = JSON.stringify([audit.pageContent, audit.frames]).toLowerCase();
-    audit.exportControlVisible = /export|descargar|download|csv|excel|xlsx/.test(allText);
+    audit.exportControlVisible = [audit.pageContent, ...audit.frames].some(x => (x.exportControlLabels || []).length > 0);
     audit.dataFileDownloaded = false;
     audit.downloadSummary = null;
     if (audit.exportControlVisible) {
@@ -84,7 +84,7 @@ const reportUrl = 'https://www.minsa.gob.pe/reunis/?niv=3&op=3&tbl=2';
       }
       audit.exportActionAttempted = clicked;
     }
-    audit.status = audit.dataFileDownloaded ? 'file-downloaded-for-bounded-inspection' : audit.exportControlVisible ? 'potential-export-control-no-download' : 'report-no-explicit-data-export-found';
+    audit.status = audit.page?.status === 403 ? 'blocked-cloudflare-403' : audit.dataFileDownloaded ? 'file-downloaded-for-bounded-inspection' : audit.exportControlVisible ? 'potential-export-control-no-download' : 'report-no-explicit-data-export-found';
   } catch (error) {
     audit.status = 'report-audit-error';
     audit.error = String(error && error.message || error);
