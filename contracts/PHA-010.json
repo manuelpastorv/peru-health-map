@@ -50,6 +50,12 @@
       "title": "Archived F500.2 observation-resource record",
       "url": "https://www.datosabiertos.gob.pe/dataset/data-hist%C3%B3rica-del-registro-de-camas-diarias-disponibles-y-ocupadas-superintendencia-0",
       "finding": "PHA-022's one Chromium run (Actions 46613337056) reached the official page with HTTP 200 but its probe selected an unrelated footer PDF after matching the page's own skip link. No F500.2 file was downloaded. The probe/inspector defect is recorded; the attempt is exhausted and this exact archive route will not be repeated."
+    },
+    {
+      "publisher": "DIGEMID / MINSA",
+      "title": "Disponibilidad de Productos Farmacéuticos por DISA/DIRESA/GERESA — Octubre 2026",
+      "url": "https://www.digemid.minsa.gob.pe/webDigemid/disponibilidad-de-productos-farmaceuticos/2026/disponibilidad-de-productos-farmaceuticos-octubre-2026/",
+      "finding": "The official publication index states that this monthly report provides a 12-month availability analysis including specialized warehouses and institutional pharmacies. PHA-023's bounded Chromium run received HTTP 403 from Cloudflare before resolving files (Actions 46614992734; artifact 15468264756). No file, data cutoff, coverage, denominator, license terms, or jurisdiction-to-UBIGEO mapping was obtained; no medicine layer can be enabled from this route."
     }
   ],
   "method_gates": [
@@ -84,12 +90,16 @@
     "pha020_status": "blocked-no-resource-resolved",
     "source_artifact_id": 15467078853,
     "exact_path_exhausted": true,
-    "note": "PHA-020 package_show, PHA-021 package_search, and PHA-022 archive-record route have all been exhausted; no capacity observations file was retrieved.",
+    "note": "PHA-019 REUNIS and PHA-023 DIGEMID report routes did not produce a reproducible data snapshot; medicine availability remains disabled.",
     "pha021_run_id": 46611629701,
     "pha021_status": "blocked-catalog-search-endpoint-404-attempt-budget-exhausted",
     "pha022_run_id": 46613337056,
     "pha022_status": "blocked-probe-selected-unrelated-pdf-attempt-budget-exhausted",
     "pha022_artifact_id": 15468707725,
-    "pha022_data_file_downloaded": false
+    "pha022_data_file_downloaded": false,
+    "pha023_run_id": 46614992734,
+    "pha023_status": "blocked-cloudflare-403-attempt-budget-exhausted",
+    "pha023_artifact_id": 15468264756,
+    "pha023_observation_files_downloaded": 0
   }
 }
