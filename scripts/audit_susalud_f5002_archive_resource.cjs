@@ -19,11 +19,19 @@ const archiveUrl = 'https://www.datosabiertos.gob.pe/dataset/data-hist%C3%B3rica
       href: a.href
     })).filter(a => a.href));
     audit.archiveLinks = links.filter(a => /cama|f500|resource|recurso|download|descarga|file/i.test(a.text + ' ' + a.href)).slice(0, 50);
-    const dataLink = links.find(a =>
+    const canonicalArchive = new URL(archiveUrl);
+    canonicalArchive.hash = '';
+    const sameArchivePage = href => {
+      try { const candidate = new URL(href); candidate.hash = ''; return candidate.href === canonicalArchive.href; }
+      catch { return false; }
+    };
+    const dataLinks = links.filter(a =>
+      !sameArchivePage(a.href) &&
       /cama|f500/i.test(a.text + ' ' + a.href) &&
       !/diccionario|definicion|definition/i.test(a.text + ' ' + a.href) &&
-      !/\/dataset\/data-hist%C3%B3rica-del-registro-de-camas-diarias-disponibles-y-ocupadas-superintendencia-0$/i.test(a.href)
+      (/\/sites\/default\/files\//i.test(a.href) || /\/dataset\/.+\/resource\//i.test(a.href) || /\.csv(?:[?#]|$)/i.test(a.href) || /\.xlsx?(?:[?#]|$)/i.test(a.href))
     );
+    const dataLink = dataLinks[0];
     if (dataLink) {
       audit.resourceCandidate = { text: dataLink.text, url: dataLink.href };
       const resourceResponse = await page.goto(dataLink.href, { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(e => { audit.resourceNavigationError = String(e.message || e); return null; });
