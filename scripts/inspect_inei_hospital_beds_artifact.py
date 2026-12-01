@@ -32,6 +32,25 @@ def fold(value):
     text = "".join(ch for ch in text if not unicodedata.combining(ch))
     return re.sub(r"[^A-Z0-9]+", " ", text.upper()).strip()
 
+def parse_pdf_row_values(line):
+    """Read a PDF-layout table row, joining split thousands such as '1 579'."""
+    match = re.match(r"^\\s*(.*?)\\s{2,}(.*?)\\s*$", line)
+    if not match:
+        return None, []
+    label, data = match.group(1).strip(), match.group(2)
+    tokens = re.findall(r"\\d+", data)
+    values = []
+    index = 0
+    while index < len(tokens):
+        current = tokens[index]
+        if len(current) <= 2 and index + 1 < len(tokens) and len(tokens[index + 1]) == 3:
+            values.append(int(current + tokens[index + 1]))
+            index += 2
+        else:
+            values.append(int(current))
+            index += 1
+    return label, values
+
 def sha256(path):
     digest = hashlib.sha256()
     with path.open("rb") as source:
@@ -129,39 +148,22 @@ def main():
         lines = pages[page_no - 1].splitlines()
         context.append({"page": page_no, "text": "\n".join(lines[:45])[:10000]})
 
-    # Use the actual year-column positions from the table heading; thousands are spaced in PDF layout.
+    # Parse each line as one row; split thousands are joined from whitespace groups.
     pdf_rows = {}
     pdf_total = None
-    pdf_header_positions = None
+    alias_to_code = {**CANONICAL, **ALIASES}
     for page_no in relevant:
-        lines = pages[page_no - 1].splitlines()
-        header_line = next((line for line in lines
-                            if "DEPARTAMENTO" in fold(line) and
-                            all(str(year) in line for year in target_years)), None)
-        if header_line:
-            pdf_header_positions = [header_line.find(str(year)) for year in target_years]
-            break
-    if pdf_header_positions and all(pos >= 0 for pos in pdf_header_positions):
-        centers = [pos + 2 for pos in pdf_header_positions]
-        boundaries = [round(centers[0] - (centers[1] - centers[0]) / 2)]
-        boundaries.extend(round((left + right) / 2) for left, right in zip(centers, centers[1:]))
-        boundaries.append(round(centers[-1] + (centers[-1] - centers[-2]) / 2))
-        aliases = sorted({**CANONICAL, **ALIASES}.items(), key=lambda item: len(item[0]), reverse=True)
-        for page_no in relevant:
-            for line in pages[page_no - 1].splitlines():
-                key = fold(line)
-                values = []
-                for index in range(len(target_years)):
-                    raw = line[boundaries[index]:boundaries[index + 1]]
-                    digits = re.sub(r"[^0-9]", "", raw)
-                    values.append(int(digits) if digits else None)
-                if key.startswith("TOTAL"):
-                    pdf_total = values
-                    continue
-                for alias, code in aliases:
-                    if key.startswith(alias + " ") or key == alias:
-                        pdf_rows[code] = values
-                        break
+        for line in pages[page_no - 1].splitlines():
+            label, values = parse_pdf_row_values(line)
+            if not label:
+                continue
+            key = fold(label)
+            if key == "TOTAL":
+                pdf_total = values
+                continue
+            code = alias_to_code.get(key)
+            if code:
+                pdf_rows[code] = values
     pdf_cell_checks = []
     for code in sorted(records):
         observed = pdf_rows.get(code)
@@ -170,22 +172,26 @@ def main():
                                     "status": "not-parsed-from-layout-pdf"})
             continue
         mismatches = []
+        if len(observed) != len(target_years):
+            mismatches.append({"error": "wrong_pdf_cell_count", "expected": len(target_years),
+                               "observed": len(observed), "pdf": observed})
         for index, year in enumerate(target_years):
             xlsx_value = records[code]["values"][str(year)]
-            if index >= len(observed) or observed[index] is None or int(xlsx_value) != observed[index]:
-                mismatches.append({"year": year, "xlsx": xlsx_value,
-                                   "pdf": observed[index] if index < len(observed) else None})
+            pdf_value = observed[index] if index < len(observed) else None
+            if pdf_value is None or int(xlsx_value) != pdf_value:
+                mismatches.append({"year": year, "xlsx": xlsx_value, "pdf": pdf_value})
         pdf_cell_checks.append({"ubigeo_department": code, "label": records[code]["label"],
                                 "status": "match" if not mismatches else "mismatch",
                                 "compared_cells": len(target_years), "mismatches": mismatches})
     pdf_total_checks = []
     if pdf_total:
+        if len(pdf_total) != len(target_years):
+            pdf_total_checks.append({"status": "wrong_pdf_total_cell_count", "pdf": pdf_total})
         for index, year in enumerate(target_years):
             xlsx_value = total[year]
             pdf_value = pdf_total[index] if index < len(pdf_total) else None
             pdf_total_checks.append({"year": year, "xlsx": xlsx_value, "pdf": pdf_value,
                                      "status": "match" if pdf_value == xlsx_value else "mismatch"})
-
     normalized_all = fold(text_all)
     rights_terms = ["LICENCIA", "DERECHOS", "REPRODUCCION", "CITAR LA FUENTE",
                     "FUENTE: INEI", "FUENTE INEI"]
@@ -246,7 +252,7 @@ def main():
     print(json.dumps({"actual_sha256": hashes, "hashes_match_download_log": hash_ok,
                       "territory_count": len(records), "territory_and_year_shape_pass": shape_ok,
                       "annual_sum_check": sums, "pdf_pages": relevant,
-                      "pdf_rows": pdf_rows, "pdf_cell_checks": pdf_cell_checks,
+                      "pdf_rows": pdf_rows, "pdf_total": pdf_total, "pdf_cell_checks": pdf_cell_checks,
                       "candidate_page_text": context,
                       "parsed_pdf_rows": len(pdf_rows), "all_275_cells_match": report["pdf"]["all_275_cells_match"],
                       "rights_relevant_text_occurrences": rights_hits,
