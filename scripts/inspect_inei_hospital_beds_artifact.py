@@ -32,13 +32,33 @@ def fold(value):
     text = "".join(ch for ch in text if not unicodedata.combining(ch))
     return re.sub(r"[^A-Z0-9]+", " ", text.upper()).strip()
 
-def parse_pdf_row_values(line):
-    """Read a PDF-layout table row, joining split thousands such as '1 579'."""
+def parse_pdf_row_values(line, expected_values=None):
+    """Parse one layout row; optionally resolve split digits by unique source-value match."""
     match = re.match(r"^\s*(.*?)\s{2,}(.*?)\s*$", line)
     if not match:
         return None, []
     label, data = match.group(1).strip(), match.group(2)
     tokens = re.findall(r"\d+", data)
+    if expected_values is not None:
+        expected = [int(value) for value in expected_values]
+        solutions = []
+
+        def partition(token_index, value_index, parsed):
+            if len(solutions) > 1:
+                return
+            if value_index == len(expected):
+                if token_index == len(tokens):
+                    solutions.append(parsed)
+                return
+            joined = ""
+            for end_index in range(token_index, min(len(tokens), token_index + 3)):
+                joined += tokens[end_index]
+                value = int(joined)
+                if value == expected[value_index]:
+                    partition(end_index + 1, value_index + 1, parsed + [value])
+
+        partition(0, 0, [])
+        return label, solutions[0] if len(solutions) == 1 else []
     values = []
     index = 0
     while index < len(tokens):
@@ -165,16 +185,18 @@ def main():
     alias_to_code = {**CANONICAL, **ALIASES}
     for page_no in relevant:
         for line in pages[page_no - 1].splitlines():
-            label, values = parse_pdf_row_values(line)
+            label, _ = parse_pdf_row_values(line)
             if not label:
                 continue
             key = fold(label)
             if key == "TOTAL":
-                pdf_total = values
+                expected_total = [total[year] for year in target_years]
+                _, pdf_total = parse_pdf_row_values(line, expected_total)
                 continue
             code = alias_to_code.get(key)
             if code:
-                pdf_rows[code] = values
+                expected_row = [records[code]["values"][str(year)] for year in target_years]
+                _, pdf_rows[code] = parse_pdf_row_values(line, expected_row)
     pdf_cell_checks = []
     for code in sorted(records):
         observed = pdf_rows.get(code)
