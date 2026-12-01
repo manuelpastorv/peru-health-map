@@ -31,7 +31,7 @@ async function localMapAssets(page){await page.route("https://unpkg.com/**",r=>{
    assert.match(await page.locator("#scenario-metrics").innerText(),/600/);
    const [download]=await Promise.all([page.waitForEvent("download"),page.locator("#scenario-export").click()]);assert.equal(download.suggestedFilename(),"escenario-materno-infantil.json");
    await page.locator("#clear-scenario").click();assert.equal(await page.locator("#scenario-result").isVisible(),false);await page.locator("#close-scenario").click();assert.equal(await page.locator("#map").isVisible(),true);
-   await page.locator("nav a[href='#fuentes']").click();assert.equal(await page.locator("#source-list article").count(),16);assert.match(await page.locator("#source-list").innerText(),/ENAPRES 2024 · manual rural/);assert.match(await page.locator("#source-list").innerText(),/red vial nacional/);assert.match(await page.locator("#source-list").innerText(),/REUNIS enlaza tableros SISMED/);assert.match(await page.locator("#source-list").innerText(),/no existencias actuales/);
+   await page.locator("nav a[href='#fuentes']").click();assert.equal(await page.locator("#source-list article").count(),16);assert.match(await page.locator("#source-list").innerText(),/ENAPRES 2024 · manual rural/);assert.match(await page.locator("#source-list").innerText(),/Red vial nacional/i);assert.match(await page.locator("#source-list").innerText(),/REUNIS enlaza tableros SISMED/);assert.match(await page.locator("#source-list").innerText(),/no existencias actuales/);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
    assert.deepEqual(errors,[]);
    await page.close();
