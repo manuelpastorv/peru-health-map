@@ -56,6 +56,12 @@
       "title": "Disponibilidad de Productos Farmacéuticos por DISA/DIRESA/GERESA — Octubre 2026",
       "url": "https://www.digemid.minsa.gob.pe/webDigemid/disponibilidad-de-productos-farmaceuticos/2026/disponibilidad-de-productos-farmaceuticos-octubre-2026/",
       "finding": "The official publication index states that this monthly report provides a 12-month availability analysis including specialized warehouses and institutional pharmacies. PHA-023's bounded Chromium run received HTTP 403 from Cloudflare before resolving files (Actions 46614992734; artifact 15468264756). No file, data cutoff, coverage, denominator, license terms, or jurisdiction-to-UBIGEO mapping was obtained; no medicine layer can be enabled from this route."
+    },
+    {
+      "publisher": "MINSA / REUNIS / DIGEMID SISMED",
+      "title": "Disponibilidad de Medicamentos – Ámbito Jurisdiccional (public Power BI)",
+      "url": "https://app.powerbi.com/view?r=eyJrIjoiOTQ4NThjODYtMmVlYS00OWNkLTg2ZTUtY2UwNzMxZDAwYjViIiwidCI6Ijc5MDVjMWZjLTkzM2MtNDUyYS04YjgzLWIyZTU2NDU1ZDE2YSIsImMiOjR9",
+      "finding": "A direct Chromium run confirmed the report loads (HTTP 200) and its rendered page contains availability/jurisdiction terms, but no summarized export was available to the probe. No data table, cutoff, denominator, coverage, or reusable file was obtained (run 46616137196; artifact 15469759591). The one-run path is exhausted; do not repeat the URL."
     }
   ],
   "method_gates": [
@@ -90,7 +96,7 @@
     "pha020_status": "blocked-no-resource-resolved",
     "source_artifact_id": 15467078853,
     "exact_path_exhausted": true,
-    "note": "PHA-019 REUNIS and PHA-023 DIGEMID report routes did not produce a reproducible data snapshot; medicine availability remains disabled.",
+    "note": "PHA-019's establishment-level REUNIS route, PHA-023's DIGEMID monthly page, and PHA-024's jurisdictional Power BI route produced no reusable medicine-availability file; layer remains disabled.",
     "pha021_run_id": 46611629701,
     "pha021_status": "blocked-catalog-search-endpoint-404-attempt-budget-exhausted",
     "pha022_run_id": 46613337056,
@@ -100,6 +106,10 @@
     "pha023_run_id": 46614992734,
     "pha023_status": "blocked-cloudflare-403-attempt-budget-exhausted",
     "pha023_artifact_id": 15468264756,
-    "pha023_observation_files_downloaded": 0
+    "pha023_observation_files_downloaded": 0,
+    "pha024_run_id": 46616137196,
+    "pha024_status": "blocked-no-summarized-export-attempt-budget-exhausted",
+    "pha024_artifact_id": 15469759591,
+    "pha024_data_file_downloaded": false
   }
 }
