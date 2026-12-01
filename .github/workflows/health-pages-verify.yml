@@ -8,6 +8,7 @@ on:
       - 'portal.css'
       - 'health-engine.mjs'
       - 'data/**'
+      - 'tests/browser-published.cjs'
       - '.github/workflows/health-pages-verify.yml'
       - '.nojekyll'
   workflow_dispatch:
