@@ -13,7 +13,8 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 DEFAULT_URL = "https://fs.datosabiertos.mef.gob.pe/datastorefiles/DETALLE_INVERSIONES.csv"
-DEFAULT_DICTIONARY_URL = "https://fs.datosabiertos.mef.gob.pe/datastorefiles/Detalle_Inversiones_Diccionario.csv"\nDICTIONARY_API_URL = "https://www.datosabiertos.gob.pe/api/action/datastore/search.json?resource_id=f36f4080-334f-4c57-acbf-d62931cc8d77&limit=1000"
+DEFAULT_DICTIONARY_URL = "https://fs.datosabiertos.mef.gob.pe/datastorefiles/Detalle_Inversiones_Diccionario.csv"
+DICTIONARY_API_URL = "https://www.datosabiertos.gob.pe/api/action/datastore/search.json?resource_id=f36f4080-334f-4c57-acbf-d62931cc8d77&limit=1000"
 RELEVANT = re.compile(r"SECTOR|FUNCION|DEPARTAMENTO|PROVINCIA|DISTRITO|UBIGEO|LATITUD|LONGITUD|COSTO|PIM|DEV|CODIGO_UN|CUI|NOMBRE_IN|ANIO_PROCESO", re.I)
 FUNCTION = re.compile(r"FUNCION|FUNCIÓN|NOMBRE_FUNCION|DES_FUNCION", re.I)
 GEO = re.compile(r"UBIGEO|DEPARTAMENTO|PROVINCIA|DISTRITO|LATITUD|LONGITUD", re.I)
@@ -190,7 +191,8 @@ def main():
         "license": "Open Data Commons Attribution License (ODC-By), según catálogo oficial",
         "retrieved_at": datetime.now(timezone.utc).isoformat(),
         "source": source,
-        "dictionary_source": dictionary_source,\n        "dictionary_error": dictionary_error,
+        "dictionary_source": dictionary_source,
+        "dictionary_error": dictionary_error,
         "csv_delimiter": dialect.delimiter,
         "row_count": records,
         "headers": headers,
@@ -211,7 +213,8 @@ def main():
         "health_process_year_counts": dict(health_years),
         "health_department_aggregates": aggregates,
         "dictionary_headers": dictionary_headers,
-        "dictionary_sample_rows": dictionary_rows,\n        "dictionary_definition_method": "Downloaded CSV dictionary or official DKAN datastore API records; unavailable blocks layer activation.",
+        "dictionary_sample_rows": dictionary_rows,
+        "dictionary_definition_method": "Downloaded CSV dictionary or official DKAN datastore API records; unavailable blocks layer activation.",
         "acceptance_gates": gates
     }
     path = Path(args.output)
