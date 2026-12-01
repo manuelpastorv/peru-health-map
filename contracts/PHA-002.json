@@ -1,0 +1,18 @@
+{
+  "id": "PHA-002",
+  "runtime": "Agent Runtime Spec 1.3",
+  "objective": "Peru Health Map must open on an interactive map, not a landing page. Map remains visible with explicit data status and usable filters.",
+  "acceptance": [
+    "Root and #atlas immediately display interactive map with no extra click; navigation remains intact.",
+    "With no validated official snapshot, show the legacy 152-record sample only with prominent persistent illustrative label, no CSV export or directions or access claims.",
+    "With accepted official data, show all valid geocoded points using clustering; distinguish records from mapped points, source date and quarantined rows.",
+    "Prefer validated official snapshot; new bounded policy may quarantine malformed CSV rows only, max 25 and 0.1%, with source row number and reason, no guessed repair, no duplicate or schema relaxation, explicit partial label; candidate only until separate review.",
+    "Desktop/mobile browser and deterministic tests pass; merge then byte-verify Pages."
+  ],
+  "limits": [
+    "same URL, GitHub Pages only",
+    "no changes to legacy tools or patient data",
+    "max 3 attempts per unit"
+  ],
+  "rollback": "a759fba2717c125fdb07043603c48bc2ea822ac0"
+}
