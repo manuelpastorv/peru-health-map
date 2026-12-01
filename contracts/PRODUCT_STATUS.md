@@ -107,7 +107,7 @@ PHA-001 mide la experiencia y controles implementados; no convierte las diez cap
 | Gate | Criterio ejecutable | Resultado de cierre |
 |---|---|---|
 | G1 | Portada responsive, navegación y mapa principal en navegador | PASS · CI run `46618029962` |
-| G2 | RENIPRESS oficial, esquema, unicidad, procedencia, coordenadas y cobertura controlada | PASS · CI run `46618029962`; resultados publicados y limitaciones de cobertura conservadas |
+| G2 | RENIPRESS oficial, esquema, unicidad, procedencia, coordenadas y cobertura controlada | PASS · snapshot y pipeline RENIPRESS validados, suite CI `46618029962`; 23.189/36.387 registros con coordenadas, cobertura explícita |
 | G3 | Búsqueda territorial, clasificación, estado, conteos y exportaciones con fuente/fecha | PASS · CI run `46618029962` |
 | G4 | ENDES materno-infantil con método y precisión, y simulación basada en supuestos ingresados | PASS · CI run `46618029962` |
 | G5 | Sin PII, diagnósticos, claves ni backend; rutas históricas preservadas | PASS · diff de cierre sin backend/PII/secretos; CI run `46618029962` |
