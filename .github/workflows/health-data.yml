@@ -27,7 +27,7 @@ jobs:
           python-version: '3.12'
       - run: python3 -m unittest discover -s tests -p 'test_*.py'
       - name: Acquire RENIPRESS without publishing
-        if: ${{ !(github.event_name == 'push' && (github.ref == 'refs/heads/health-intelligence/pha-005-personnel' || github.ref == 'refs/heads/health-intelligence/pha-009-inversion-publica' || github.ref == 'refs/heads/health-intelligence/pha-015-poverty-source-audit' || github.ref == 'refs/heads/health-intelligence/pha-016-census-insurance' || github.ref == 'refs/heads/health-intelligence/pha-016-census-browser' || github.ref == 'refs/heads/health-intelligence/pha-017-census-table' || github.ref == 'refs/heads/health-intelligence/pha-017-census-table-final' || github.ref == 'refs/heads/health-intelligence/pha-018-endes-malnutrition-source' || github.ref == 'refs/heads/health-intelligence/endes-nutrition' || github.ref == 'refs/heads/health-intelligence/pha-019-reunis-medicines' || github.ref == 'refs/heads/health-intelligence/pha-020-susalud-capacity-source' || github.ref == 'refs/heads/health-intelligence/pha-021-susalud-catalog-search' || github.ref == 'refs/heads/health-intelligence/pha-022-susalud-archived-resource' || github.ref == 'refs/heads/health-intelligence/pha-023-digemid-medicines' || github.ref == 'refs/heads/health-intelligence/pha-024-reunis-jurisdictional-availability' || github.ref == 'refs/heads/health-intelligence/pha-025-reunis-eess-over80' || github.ref == 'refs/heads/health-intelligence/pha-026-reunis-bed-report')) }}
+        if: ${{ !(github.event_name == 'push' && (github.ref == 'refs/heads/health-intelligence/pha-005-personnel' || github.ref == 'refs/heads/health-intelligence/pha-009-inversion-publica' || github.ref == 'refs/heads/health-intelligence/pha-015-poverty-source-audit' || github.ref == 'refs/heads/health-intelligence/pha-016-census-insurance' || github.ref == 'refs/heads/health-intelligence/pha-016-census-browser' || github.ref == 'refs/heads/health-intelligence/pha-017-census-table' || github.ref == 'refs/heads/health-intelligence/pha-017-census-table-final' || github.ref == 'refs/heads/health-intelligence/pha-018-endes-malnutrition-source' || github.ref == 'refs/heads/health-intelligence/endes-nutrition' || github.ref == 'refs/heads/health-intelligence/pha-019-reunis-medicines' || github.ref == 'refs/heads/health-intelligence/pha-020-susalud-capacity-source' || github.ref == 'refs/heads/health-intelligence/pha-021-susalud-catalog-search' || github.ref == 'refs/heads/health-intelligence/pha-022-susalud-archived-resource' || github.ref == 'refs/heads/health-intelligence/pha-023-digemid-medicines' || github.ref == 'refs/heads/health-intelligence/pha-024-reunis-jurisdictional-availability' || github.ref == 'refs/heads/health-intelligence/pha-025-reunis-eess-over80' || github.ref == 'refs/heads/health-intelligence/pha-026-reunis-bed-report' || github.ref == 'refs/heads/health-intelligence/pha-038-inei-hospital-beds')) }}
         env:
           CSV_URL: ${{ inputs.csv_url }}
         run: |
@@ -172,14 +172,14 @@ jobs:
           retention-days: 30
           if-no-files-found: warn
       - name: Audit official REUNIS bed-availability report
-        if: github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-026-reunis-bed-report' && github.event.head_commit.message == 'PHA026_single_reunis_bed_report_audit'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-026-reunis-bed-report' || github.ref == 'refs/heads/health-intelligence/pha-038-inei-hospital-beds' && github.event.head_commit.message == 'PHA026_single_reunis_bed_report_audit'
         run: |
           mkdir -p candidate
           npm install --no-save --ignore-scripts playwright@1.52.0
           npx playwright install --with-deps chromium
           node scripts/audit_reunis_bed_report.cjs
       - uses: actions/upload-artifact@v4
-        if: always() && github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-026-reunis-bed-report' && github.event.head_commit.message == 'PHA026_single_reunis_bed_report_audit'
+        if: always() && github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-026-reunis-bed-report' || github.ref == 'refs/heads/health-intelligence/pha-038-inei-hospital-beds' && github.event.head_commit.message == 'PHA026_single_reunis_bed_report_audit'
         with:
           name: pha026-reunis-bed-report-audit
           path: candidate/pha026_reunis_bed_report_audit.json
@@ -207,8 +207,24 @@ jobs:
         run: |
           mkdir -p candidate
           python3 scripts/inspect_mef_investments.py --output candidate/mef_investments_schema.json --snapshot-output candidate/inversion_salud_mef.json
+      - name: Audit official INEI 2023 hospital-bed table (single bounded run)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-038-inei-hospital-beds' && github.event.head_commit.message == 'PHA038_single_source_audit'
+        run: |
+          mkdir -p candidate
+          python3 -m pip install --disable-pip-version-check openpyxl==3.1.5 pypdf==5.4.0
+          python3 scripts/audit_inei_hospital_beds.py candidate
       - uses: actions/upload-artifact@v4
-        if: ${{ !(github.event_name == 'push' && (github.ref == 'refs/heads/health-intelligence/pha-005-personnel' || github.ref == 'refs/heads/health-intelligence/pha-009-inversion-publica' || github.ref == 'refs/heads/health-intelligence/pha-015-poverty-source-audit' || github.ref == 'refs/heads/health-intelligence/pha-016-census-insurance' || github.ref == 'refs/heads/health-intelligence/pha-016-census-browser' || github.ref == 'refs/heads/health-intelligence/pha-017-census-table-final' || github.ref == 'refs/heads/health-intelligence/pha-018-endes-malnutrition-source' || github.ref == 'refs/heads/health-intelligence/endes-nutrition' || github.ref == 'refs/heads/health-intelligence/pha-019-reunis-medicines' || github.ref == 'refs/heads/health-intelligence/pha-020-susalud-capacity-source' || github.ref == 'refs/heads/health-intelligence/pha-021-susalud-catalog-search' || github.ref == 'refs/heads/health-intelligence/pha-022-susalud-archived-resource' || github.ref == 'refs/heads/health-intelligence/pha-023-digemid-medicines' || github.ref == 'refs/heads/health-intelligence/pha-024-reunis-jurisdictional-availability' || github.ref == 'refs/heads/health-intelligence/pha-025-reunis-eess-over80' || github.ref == 'refs/heads/health-intelligence/pha-026-reunis-bed-report')) }}
+        if: always() && github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-038-inei-hospital-beds' && github.event.head_commit.message == 'PHA038_single_source_audit'
+        with:
+          name: pha038-inei-hospital-beds-source-audit
+          path: |
+            candidate/inei_compendio2023_cuadro_6_4_camas.xlsx
+            candidate/inei_compendio2023_capitulo_6_salud.pdf
+            candidate/pha038_inei_beds_source_audit.json
+          retention-days: 30
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: ${{ !(github.event_name == 'push' && (github.ref == 'refs/heads/health-intelligence/pha-005-personnel' || github.ref == 'refs/heads/health-intelligence/pha-009-inversion-publica' || github.ref == 'refs/heads/health-intelligence/pha-015-poverty-source-audit' || github.ref == 'refs/heads/health-intelligence/pha-016-census-insurance' || github.ref == 'refs/heads/health-intelligence/pha-016-census-browser' || github.ref == 'refs/heads/health-intelligence/pha-017-census-table-final' || github.ref == 'refs/heads/health-intelligence/pha-018-endes-malnutrition-source' || github.ref == 'refs/heads/health-intelligence/endes-nutrition' || github.ref == 'refs/heads/health-intelligence/pha-019-reunis-medicines' || github.ref == 'refs/heads/health-intelligence/pha-020-susalud-capacity-source' || github.ref == 'refs/heads/health-intelligence/pha-021-susalud-catalog-search' || github.ref == 'refs/heads/health-intelligence/pha-022-susalud-archived-resource' || github.ref == 'refs/heads/health-intelligence/pha-023-digemid-medicines' || github.ref == 'refs/heads/health-intelligence/pha-024-reunis-jurisdictional-availability' || github.ref == 'refs/heads/health-intelligence/pha-025-reunis-eess-over80' || github.ref == 'refs/heads/health-intelligence/pha-026-reunis-bed-report' || github.ref == 'refs/heads/health-intelligence/pha-038-inei-hospital-beds')) }}
         with:
           name: renipress-candidate
           path: candidate/registry.json
