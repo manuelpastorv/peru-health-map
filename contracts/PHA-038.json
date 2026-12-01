@@ -1,0 +1,29 @@
+{
+  "id": "PHA-038",
+  "runtime": "Agent Runtime Spec 1.3",
+  "parent_contract": "PHA-037",
+  "objective": "Audit a new official INEI source for historical hospital-bed capacity by department, without repeating exhausted SUSALUD or REUNIS routes.",
+  "source": {
+    "provider": "Instituto Nacional de Estadística e Informática (INEI)",
+    "index": "https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Compendio2023/cap06/cap06.htm",
+    "xlsx": "https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Compendio2023/cap06/cap06004.xlsx",
+    "pdf": "https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Compendio2023/cap06/cap06.pdf",
+    "table": "Cuadro 6.4: Número de camas hospitalarias, según departamento, 2012–2022"
+  },
+  "bounded_probe": [
+    "Download the official XLSX exactly once and the official chapter PDF exactly once.",
+    "Record final URLs, HTTP status, content type, byte count and SHA-256.",
+    "Inspect sheet names, dimensions, merged cells, headers, row labels, year columns, department coverage, missing/duplicate values and definitions/notes.",
+    "Compare workbook numeric tokens and totals with the PDF text; retain the evidence and mismatches.",
+    "Inspect INEI page/license or reuse terms. An official source alone does not authorize redistribution."
+  ],
+  "activation_gate": [
+    "Exactly 25 named department/Callao units map unambiguously to official UBIGEO; no Lima/Callao guessing.",
+    "All years 2012–2022 and values are explicit; totals and selected values reconcile to the PDF.",
+    "The indicator is defined as recorded hospital beds and does not imply current, staffed, free, occupied or establishment-level beds.",
+    "Reuse terms are sufficient for publishing the values with attribution and source links.",
+    "Map coloring, territory selection, historical year selector, source/method panel and download pass deterministic and browser checks."
+  ],
+  "implementation_boundary": "This wave is source audit only. Do not activate a data layer until every gate passes; keep the bed layer disabled otherwise.",
+  "status": "source-audit-in-progress"
+}
