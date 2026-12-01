@@ -1,5 +1,6 @@
 const { chromium } = require('playwright');
 const fs = require('node:fs');
+const crypto = require('node:crypto');
 
 const reportUrl = 'https://www.minsa.gob.pe/reunis/?niv=3&op=3&tbl=2';
 
@@ -55,7 +56,35 @@ const reportUrl = 'https://www.minsa.gob.pe/reunis/?niv=3&op=3&tbl=2';
     const allText = JSON.stringify([audit.pageContent, audit.frames]).toLowerCase();
     audit.exportControlVisible = /export|descargar|download|csv|excel|xlsx/.test(allText);
     audit.dataFileDownloaded = false;
-    audit.status = audit.exportControlVisible ? 'report-exposes-potential-export-control-needs-manual-semantic-validation' : 'report-no-explicit-data-export-found';
+    audit.downloadSummary = null;
+    if (audit.exportControlVisible) {
+      let clicked = false;
+      for (const surface of [page, ...page.frames()]) {
+        const button = surface.locator('button[aria-label*="export" i],button[aria-label*="descargar" i],button[aria-label*="download" i],[role="button"][aria-label*="export" i],[role="button"][aria-label*="descargar" i],[role="button"][aria-label*="download" i]').first();
+        if (await button.count().catch(() => 0)) {
+          const downloadPromise = page.waitForEvent('download', { timeout: 15000 }).catch(() => null);
+          await button.click({ timeout: 4000 }).catch(() => {});
+          clicked = true;
+          const download = await downloadPromise;
+          if (download) {
+            const suggested = download.suggestedFilename().replace(/[^A-Za-z0-9._-]/g, '_');
+            const file = 'candidate/pha026_' + suggested;
+            await download.saveAs(file);
+            const bytes = fs.readFileSync(file);
+            audit.downloadSummary = {
+              filename: suggested, bytes: bytes.length, sha256: crypto.createHash('sha256').update(bytes).digest('hex'),
+              contentTypeHint: /\\.csv$/i.test(suggested) ? 'text/csv' : /\\.xlsx?$/i.test(suggested) ? 'spreadsheet' : 'unknown',
+              rawFileRetainedInArtifact: false
+            };
+            audit.dataFileDownloaded = true;
+            fs.unlinkSync(file);
+          }
+          break;
+        }
+      }
+      audit.exportActionAttempted = clicked;
+    }
+    audit.status = audit.dataFileDownloaded ? 'file-downloaded-for-bounded-inspection' : audit.exportControlVisible ? 'potential-export-control-no-download' : 'report-no-explicit-data-export-found';
   } catch (error) {
     audit.status = 'report-audit-error';
     audit.error = String(error && error.message || error);
