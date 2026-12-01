@@ -23,12 +23,12 @@ async function clickVisibleText(page, text) {
 
 async function inspect(page, status) {
   return await page.evaluate((httpStatus) => {
-    const norm = el => (el.innerText || el.getAttribute('aria-label') || el.getAttribute('title') || '').replace(/\\s+/g, ' ').trim().slice(0, 140);
+    const norm = el => (el.innerText || el.getAttribute('aria-label') || el.getAttribute('title') || '').replace(/\s+/g, ' ').trim().slice(0, 140);
     return {
       page_http_status: httpStatus,
       title: document.title,
       document_state: document.readyState,
-      visible_text_excerpt: (document.body?.innerText || '').replace(/\\s+/g, ' ').slice(0, 1800),
+      visible_text_excerpt: (document.body?.innerText || '').replace(/\s+/g, ' ').slice(0, 1800),
       buttons: [...document.querySelectorAll('button,[role=button]')].slice(0, 100).map(norm).filter(Boolean),
       selects: [...document.querySelectorAll('select')].slice(0, 20).map(s => ({
         label: s.labels?.[0]?.innerText || s.getAttribute('aria-label') || s.name || s.id || '',
@@ -68,7 +68,7 @@ async function inspect(page, status) {
       initial, first_party_request_metadata:[...requests.values()].slice(0,150),
       note:'UI labels and request metadata only; no query values or response bodies.'
     };
-    fs.writeFileSync(DIAG, JSON.stringify(probe,null,2)+'\\n');
+    fs.writeFileSync(DIAG, JSON.stringify(probe,null,2)+'\n');
     await page.screenshot({ path:SHOT, fullPage:true }).catch(() => {});
     const text = initial.visible_text_excerpt;
     for (const label of ['Distrital','Población','Tipo de seguro de salud','Generar cuadro']) {
@@ -91,16 +91,16 @@ async function inspect(page, status) {
       ...probe, result:resultEvidence, downloaded_filename:download.suggestedFilename(),
       downloaded_bytes:fs.statSync(OUT).size, raw_file:OUT, decision:'temporary source candidate; not published'
     };
-    fs.writeFileSync(DIAG,JSON.stringify(finalReport,null,2)+'\\n');
+    fs.writeFileSync(DIAG,JSON.stringify(finalReport,null,2)+'\n');
     console.log(JSON.stringify({page_http_status:responseStatus,title:initial.title,controls:initial.buttons,table_count:resultEvidence.tables.length,downloaded_filename:download.suggestedFilename(),downloaded_bytes:fs.statSync(OUT).size}));
   } catch (error) {
     const failure = {
       contract:'PHA-017', source_url:PAGE, inspected_at_utc:new Date().toISOString(),
       page_http_status:responseStatus, first_party_request_metadata:[...requests.values()].slice(0,150),
-      error_name:String(error?.name||'Error'), error_message:String(error?.message||error).split('\\n')[0].slice(0,240),
+      error_name:String(error?.name||'Error'), error_message:String(error?.message||error).split('\n')[0].slice(0,240),
       decision:'no values published'
     };
-    fs.writeFileSync(DIAG,JSON.stringify(failure,null,2)+'\\n');
+    fs.writeFileSync(DIAG,JSON.stringify(failure,null,2)+'\n');
     await page.screenshot({path:SHOT,fullPage:true}).catch(()=>{});
     console.error(JSON.stringify({error_name:failure.error_name,error_message:failure.error_message}));
     process.exitCode=1;
