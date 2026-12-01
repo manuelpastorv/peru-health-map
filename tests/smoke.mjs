@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 
-const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+const html = readFileSync(new URL("../demo.html", import.meta.url), "utf8");
 const data = JSON.parse(readFileSync(new URL("../data/ipress_sample.json", import.meta.url), "utf8"));
 
 test("JavaScript file exists and parses", () => {

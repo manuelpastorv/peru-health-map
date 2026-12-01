@@ -1,0 +1,34 @@
+name: Salud Abierta acceptance
+on:
+  pull_request:
+  push:
+    branches: [main, 'health-intelligence/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  deterministic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --check portal.mjs && node --check health-engine.mjs
+      - run: node --test tests/*.mjs
+      - run: python3 -m unittest discover -s tests -p 'test_*.py'
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --ignore-scripts playwright@1.52.0
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/browser-health.cjs

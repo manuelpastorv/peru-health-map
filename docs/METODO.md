@@ -1,0 +1,17 @@
+# Método y límites de Salud Abierta Perú
+
+## Tres clases de evidencia
+
+1. **Contexto publicado:** OCDE 2025, necesidades sanitarias insatisfechas declaradas en ENAHO. Rural 37%, urbano 30%, Puno aproximadamente 40%, Lima Metropolitana 23,3%. No es un dato de noviembre de 2026 ni una estimación de acceso geográfico. [Capítulo de accesibilidad](https://www.oecd.org/es/publications/estudios-de-la-ocde-sobre-los-sistemas-de-salud-peru-2025_262a739e-es/full-report/access-and-quality-of-care-in-peru-s-healthcare-system_2304ea07.html).
+2. **Registro oficial:** catálogo RENIPRESS SUSALUD, licencia ODC Attribution; el archivo debe descargarse y pasar controles antes de publicarse. Se conservan ID, territorio, clasificación, institución, categoría, estado, dirección, horario institucional y coordenadas. No se publica teléfono de origen ambiguo, imágenes, nombres de personas ni datos de pacientes. Conteo de registros no implica oferta activa; coordenadas válidas por rango no certifican ubicación precisa. No se deduce seguro ni servicios especializados de la categoría.
+3. **Escenarios:** supuestos explícitos de usuario, sin valores predeterminados. Población elegible común, cobertura base, cupos, utilización y costo incrementales anuales. Cupos usados por personas únicas de la brecha, sin desplazamiento. No se modela distribución espacial ni efecto causal. Sensibilidad de utilización ±10 puntos; comparar con costos y datos de campo antes de decidir.
+
+## Puerta de publicación
+
+El script descarga únicamente HTTPS desde datosabiertos.gob.pe, admite CSV UTF-8/Windows-1252, resuelve alias explícitos de columnas, rechaza esquema ambiguo, identificadores duplicados, ubicaciones territoriales vacías, cortes menores de 1000 registros o menos de 25 departamentos distintos. Conserva registros sin coordenadas con null. La regla de tamaño es un control de plausibilidad, no demuestra exhaustividad. El artefacto incluye SHA-256 del archivo original y recuentos, fecha y atribución. Revisar completitud, anomalías, cambios de esquema y fecha antes de aceptar por PR.
+
+Los censos INEI 2025, REUNIS, MEF y AccessMod son fuentes/metodologías candidatas; no se presentan métricas no integradas. Prioridades posteriores: población con UBIGEO validado; malla poblacional, rutas y tiempos de referencia; cartera de servicios y capacidad; evaluación por expertos sanitarios. La IA analítica sin backend ni claves no se habilita hasta disponer de un motor verificable y un mecanismo seguro. No se simula un asistente con respuestas inventadas.
+
+## Operación
+
+GitHub Pages sirve archivos estáticos bajo /peru-health-map/. Ninguna clave en navegador. El mapa opcional solicita recursos de OpenStreetMap/Leaflet. Los cálculos y los datos ingresados en el laboratorio permanecen en el navegador; las descargas son locales. La demo histórica se mantiene aislada. El portal no es un servicio oficial ni sustituye atención médica. 

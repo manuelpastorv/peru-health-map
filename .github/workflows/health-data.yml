@@ -1,0 +1,70 @@
+name: Acquire RENIPRESS candidate
+on:
+  push:
+    branches: ['health-intelligence/**']
+  workflow_dispatch:
+    inputs:
+      csv_url:
+        description: 'Optional official direct CSV URL; empty discovers catalog'
+        required: false
+        type: string
+  schedule:
+    - cron: '0 14 2 * *'
+permissions:
+  contents: read
+concurrency:
+  group: renipress-candidate
+  cancel-in-progress: false
+jobs:
+  acquire:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m unittest discover -s tests -p 'test_*.py'
+      - name: Acquire and validate without publishing
+        env:
+          CSV_URL: ${{ inputs.csv_url }}
+        run: |
+          set -eu
+          mkdir -p candidate
+          if [ -n "$CSV_URL" ]; then
+            python3 scripts/refresh_registry.py --url "$CSV_URL" --output candidate/registry.json
+          else
+            python3 scripts/refresh_registry.py --discover --output candidate/registry.json
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: renipress-candidate
+          path: candidate/registry.json
+          retention-days: 30
+          if-no-files-found: error
+
+  stage_candidate:
+    needs: acquire
+    if: github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/runtime-1.3'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: renipress-candidate
+          path: candidate
+      - name: Stage validated candidate on isolated branch only
+        shell: bash
+        run: |
+          set -eu
+          test -s candidate/registry.json
+          cp candidate/registry.json data/registry.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/registry.json
+          git commit -m 'data(PHA-001): stage validated official RENIPRESS candidate'
+          git push origin HEAD:refs/heads/renipress-candidate/run-$GITHUB_RUN_ID
+          echo "Candidate branch: renipress-candidate/run-$GITHUB_RUN_ID (not published)"
