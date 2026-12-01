@@ -215,6 +215,8 @@ def main():
     print(json.dumps({"actual_sha256": hashes, "hashes_match_download_log": hash_ok,
                       "territory_count": len(records), "territory_and_year_shape_pass": shape_ok,
                       "annual_sum_check": sums, "pdf_pages": relevant,
+                      "pdf_rows": pdf_rows, "pdf_cell_checks": pdf_cell_checks,
+                      "candidate_page_text": context,
                       "parsed_pdf_rows": len(pdf_rows), "all_275_cells_match": report["pdf"]["all_275_cells_match"],
                       "rights_relevant_text_occurrences": rights_hits,
                       "ready_to_activate": False}, ensure_ascii=False))
