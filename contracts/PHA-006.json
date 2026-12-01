@@ -34,5 +34,12 @@
     "CSV descargable con fuente, año y limitaciones",
     "CI determinístico y browser, verificación exacta de Pages"
   ],
-  "status": "implementation-branch-awaiting-ci-and-pages-verification"
+  "status": "complete-deployed-and-live-verified",
+  "verification": {
+    "commit": "555f9d00309dad783507b30c920ac1feecb5148a",
+    "acceptance_run": "46578343250",
+    "pages_exact_assets_run": "46578343313",
+    "pages_deploy_run": "46578341968",
+    "evidence": "The exact published portal, engine, registry, personnel and ENDES snapshot matched the accepted main commit; deterministic and browser checks passed."
+  }
 }
