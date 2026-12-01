@@ -12,7 +12,9 @@
   },
   "attempt_budget": {
     "max_attempts": 1,
-    "counting_rule": "One Chromium run against the exact jurisdictional Power BI report. It may inspect the page and perform one explicit summarized-data export. Do not visit the EESS report used in PHA-019 or the DIGEMID October 2026 page blocked in PHA-023."
+    "counting_rule": "One Chromium run against the exact jurisdictional Power BI report. It may inspect the page and perform one explicit summarized-data export. Do not visit the EESS report used in PHA-019 or the DIGEMID October 2026 page blocked in PHA-023.",
+    "completed_source_runs": 1,
+    "run_id": 46616137196
   },
   "acceptance": [
     "Record the report response status, title, report frame host/path, visible export controls and file download outcome.",
@@ -28,12 +30,30 @@
     "A single availability percentage is not a patient-level guarantee of access.",
     "No unsupported data or threshold may be inferred from an inaccessible or non-exportable visual."
   ],
-  "status": "single-jurisdiction-report-audit-triggered",
+  "status": "blocked-no-summarized-export-attempt-budget-exhausted",
   "implementation": {
     "probe": "scripts/audit_reunis_jurisdictional_medicine_export.cjs",
     "inspector": "scripts/inspect_reunis_jurisdictional_export.py",
     "workflow_guard": "Source work runs only for the exact trigger commit message PHA024_single_jurisdiction_report_audit.",
     "layer_enabled": false,
     "no_repeat_rule": "Do not repeat this report URL if the one run fails or yields no summarized export. A later reporting period or materially different report requires a new bounded contract."
+  },
+  "source_audit": {
+    "status": "report-loads-but-no-summarized-export",
+    "run_id": 46616137196,
+    "artifact_id": 15469759591,
+    "artifact_sha256": "43fa3de38142a26839110e3462343889b1b594d6154f0528ea72af4445eeac8a",
+    "report_http_status": 200,
+    "report_title": "Microsoft Power BI",
+    "report_frame_count": 1,
+    "frame_text_length": 3022,
+    "availability_terms_visible": true,
+    "jurisdiction_terms_visible": true,
+    "export_terms_visible": false,
+    "export_menu_opened": false,
+    "summarized_export_option_visible": false,
+    "data_file_downloaded": false,
+    "raw_rows_retained": false,
+    "finding": "The direct jurisdictional Power BI report loads and its rendered page contains availability and jurisdiction terms, but no summarized-data export control was exposed to the bounded browser probe. No raw table, observation period, denominator, coverage or underlying file was obtained. The single run is exhausted; do not repeat this report URL."
   }
 }
