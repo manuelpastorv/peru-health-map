@@ -1,0 +1,37 @@
+{
+  "id": "PHA-020",
+  "runtime": "Agent Runtime Spec 1.3",
+  "parent_contract": "PHA-010",
+  "objective": "Audit the newer official SUSALUD F500.2 V.2 public dataset and its definitions to determine whether a bed-capacity layer can be reproducibly computed with dates, facility coverage and safe interpretation.",
+  "source": {
+    "publisher": "Superintendencia Nacional de Salud (SUSALUD)",
+    "catalog": "https://www.datosabiertos.gob.pe/dataset/data-hist%C3%B3rica-del-registro-de-camas-diarias-disponibles-y-ocupadas-del-formato-f5002-v2",
+    "dataset_id": "c51d26c5-46f0-453b-9947-22a99b6562b7",
+    "format": "catalog indicates an F500.2 V.2 public resource; exact file format and coverage must be read from the resource response",
+    "license": "Open Data Commons Attribution License per official catalog"
+  },
+  "attempt_budget": {
+    "max_attempts": 1,
+    "counting_rule": "One Chromium run against the official catalog/API and linked F500.2 V.2 resource; metadata inspection and one file download are part of that single run."
+  },
+  "acceptance": [
+    "Capture catalog response, resource metadata, exact resource URL, response content type, byte size and SHA-256.",
+    "Record the observation date range separately from the catalog modification date.",
+    "Inspect the official dictionary and operating definitions before calculating any indicator.",
+    "Measure distinct IPRESS, reporting dates, geographic coverage, missingness and COVID/non-COVID/service categories.",
+    "Do not add a map layer unless a valid current-capacity interpretation and deterministic transformation are supported."
+  ],
+  "limits": [
+    "A catalog modification date is not an observation date.",
+    "COVID-zone and non-COVID-zone fields must remain separate unless definitions support aggregation.",
+    "Beds reported as available, occupied or total must not be conflated.",
+    "Missing facility reports are unknown, not zero.",
+    "F500.2 is a reporting register and does not alone establish all licensed or staffed capacity."
+  ],
+  "status": "awaiting-single-source-audit",
+  "implementation": {
+    "probe": "scripts/audit_susalud_f5002_source.cjs",
+    "workflow_guard": "One exact commit message triggers the source acquisition; all subsequent pushes skip it.",
+    "layer_enabled": false
+  }
+}
