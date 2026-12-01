@@ -120,6 +120,10 @@ test("MEF health investment snapshot validates UBIGEO aggregates and exports its
  assert.equal(investmentValue(huancavelica,"other"),null);
  const csvText=investmentCsv(d);
  assert.equal(csvText.split(/\r\n/).length,26);
+ const selectedCsv=investmentCsv(d,["09"]);
+ assert.equal(selectedCsv.split(/\r\n/).length,2);
+ assert.match(selectedCsv,/HUANCAVELICA/);
+ assert.doesNotMatch(selectedCsv,/AMAZONAS/);
  assert.match(csvText,/PIM_ANIO_ACTUAL/);
  assert.match(csvText,/dictionary_available/);
  assert.match(csvText,/2026/);
