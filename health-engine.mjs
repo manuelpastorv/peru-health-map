@@ -145,7 +145,7 @@ export function endesCrossCsv(anemia, maternal, maternalIndicator, result) {
   if (!result || expected.unitCount !== result.unitCount || expected.anemiaMedian !== result.anemiaMedian ||
       expected.maternalMedian !== result.maternalMedian) throw Error("Cruce ENDES: resultado no coincide con las fuentes");
   const columns=["ubigeo","territory","year","anemia_indicator","anemia_percent","anemia_median_percent","maternal_indicator","maternal_percent","maternal_median_percent","descriptive_group","source_level","anemia_source","maternal_source","classification_method","limitations"];
-  return [columns.join(","),...result.rows.map(row=>[
+  return [columns.join(","),...expected.rows.map(row=>[
     row.ubigeo,row.territory,result.year,anemia.indicator,row.anemia,result.anemiaMedian,
     maternal.indicators[maternalIndicator].label,row.maternal,result.maternalMedian,row.group,
     "department",anemia.source_url,maternal.source_url,
