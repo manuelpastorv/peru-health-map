@@ -21,6 +21,13 @@ class RegistryTests(unittest.TestCase):
         x = self.normalize((HEADER + ROW).replace("LATITUD;", "COORDENADA LATITUD (Y);").replace("LONGITUD\n", "COORDENADA LONGITUD (X)\n"))
         self.assertEqual(x["records"][0]["lat"], -12.1)
         self.assertEqual(x["records"][0]["lng"], -77.1)
+    def test_real_norte_este_headers_no_guessing(self):
+        x = self.normalize((HEADER + ROW).replace("LATITUD;", "NORTE;").replace("LONGITUD\n", "ESTE\n"))
+        self.assertEqual(x["records"][0]["lat"], -12.1)
+        self.assertEqual(x["records"][0]["lng"], -77.1)
+        y = self.normalize((HEADER + ROW).replace("LATITUD;", "NORTE;").replace("LONGITUD\n", "ESTE\n").replace("-12.1;-77.1", "8500000;300000"))
+        self.assertIsNone(y["records"][0]["lat"])
+        self.assertIsNone(y["records"][0]["lng"])
     def test_duplicate_rejected(self):
         with self.assertRaises(ValueError):
             self.normalize(HEADER + ROW + ROW.replace("000001", "1"))

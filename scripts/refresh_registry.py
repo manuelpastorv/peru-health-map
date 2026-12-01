@@ -26,12 +26,13 @@ ALIASES = {
     "ubigeo": ["UBIGEO", "COD_UBIGEO", "CODIGO_UBIGEO", "CODIGO_DE_UBIGEO"],
     "category": ["CATEGORIA", "CATEGORIA_IPRESS", "CATEGORIA_DE_LA_IPRESS"],
     "classification": ["CLASIFICACION", "CLASIFICACION_IPRESS", "CLASIFICACION_DE_LA_IPRESS"],
+    "facility_type": ["TIPO_ESTABLECIMIENTO", "TIPO_DE_ESTABLECIMIENTO_DE_SALUD"],
     "institution": ["INSTITUCION", "TIPO_INSTITUCION", "TIPO_DE_INSTITUCION"],
     "state": ["ESTADO", "ESTADO_IPRESS", "ESTADO_DE_LA_IPRESS"],
     "address": ["DIRECCION", "DIRECCION_IPRESS", "DIRECCION_DE_LA_IPRESS"],
     "hours": ["HORARIO", "HORARIO_IPRESS", "HORARIO_DE_LA_IPRESS"],
-    "lat": ["LATITUD", "LATITUD_SUR", "LAT", "LATITUD_Y"],
-    "lng": ["LONGITUD", "LONGITUD_ESTE", "LONGITUD_OESTE", "LNG", "LONGITUD_X"],
+    "lat": ["LATITUD", "LATITUD_SUR", "LAT", "LATITUD_Y", "NORTE"],
+    "lng": ["LONGITUD", "LONGITUD_ESTE", "LONGITUD_OESTE", "LNG", "LONGITUD_X", "ESTE"],
 }
 REQUIRED = {"id", "name", "department", "province", "district", "state", "category", "lat", "lng"}
 DEPARTMENTS = {
@@ -166,6 +167,7 @@ def normalize(raw, source, snapshot_date, minimum=1000, required_departments=DEP
         raise ValueError("Corte no supera el control de tamaño/territorio; registros=" + str(len(records)) + "; faltantes=" + ",".join(sorted(required_departments-departments)))
     records.sort(key=lambda r: r["id"])
     mapped = sum(r["lat"] is not None for r in records)
+    print("Coordenadas geográficas dentro del rango Perú: " + str(mapped) + "/" + str(len(records)))
     return {"schema_version": 1, "status": "validated", "publisher": "SUSALUD", "license": "Open Data Commons Attribution", "source": CATALOG, "download_url": source, "snapshot_date": snapshot_date, "raw_sha256": hashlib.sha256(raw).hexdigest(), "quality": {"records": len(records), "valid_coordinates": mapped, "missing_or_invalid_coordinates": len(records)-mapped, "departments": sorted(departments), "encoding": encoding, "column_mapping": mapping}, "records": records}
 
 def write_atomic(path, payload):
