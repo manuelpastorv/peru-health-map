@@ -52,5 +52,6 @@ const crypto = require('node:crypto');
     result.error = String(error && error.message || error);
   }
   fs.writeFileSync('candidate/pha021_susalud_catalog_search.json', JSON.stringify(result, null, 2));
+  console.log(JSON.stringify(result));
   await browser.close();
 })();
