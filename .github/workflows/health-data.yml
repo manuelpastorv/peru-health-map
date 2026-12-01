@@ -46,7 +46,7 @@ jobs:
         if: github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-009-inversion-publica'
         run: |
           mkdir -p candidate
-          python3 scripts/inspect_mef_investments.py --output candidate/mef_investments_schema.json
+          python3 scripts/inspect_mef_investments.py --output candidate/mef_investments_schema.json --snapshot-output candidate/inversion_salud_mef.json
       - uses: actions/upload-artifact@v4
         if: ${{ !(github.event_name == 'push' && (github.ref == 'refs/heads/health-intelligence/pha-005-personnel' || github.ref == 'refs/heads/health-intelligence/pha-009-inversion-publica')) }}
         with:
@@ -65,7 +65,9 @@ jobs:
         if: github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-009-inversion-publica'
         with:
           name: mef-investment-schema
-          path: candidate/mef_investments_schema.json
+          path: |
+            candidate/mef_investments_schema.json
+            candidate/inversion_salud_mef.json
           retention-days: 30
           if-no-files-found: error
 
@@ -108,16 +110,18 @@ jobs:
         with:
           name: mef-investment-schema
           path: candidate
-      - name: Stage source audit evidence on isolated branch
+      - name: Stage MEF source audit and aggregates on isolated branch
         shell: bash
         run: |
           set -eu
           test -s candidate/mef_investments_schema.json
-          mkdir -p docs/data-candidates
+          test -s candidate/inversion_salud_mef.json
+          mkdir -p docs/data-candidates data
           cp candidate/mef_investments_schema.json docs/data-candidates/mef_investments_schema.json
+          cp candidate/inversion_salud_mef.json data/inversion_salud_mef.json
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add docs/data-candidates/mef_investments_schema.json
-          git commit -m 'data(PHA-009): stage official MEF source audit'
+          git add docs/data-candidates/mef_investments_schema.json data/inversion_salud_mef.json
+          git commit -m 'data(PHA-009): stage validated MEF health aggregates'
           git push origin HEAD:refs/heads/mef-investment-candidate/run-$GITHUB_RUN_ID
           echo "Candidate branch: mef-investment-candidate/run-$GITHUB_RUN_ID (not published)"
