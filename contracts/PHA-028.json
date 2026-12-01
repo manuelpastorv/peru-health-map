@@ -1,0 +1,60 @@
+{
+  "id": "PHA-028",
+  "runtime": "Agent Runtime Spec 1.3",
+  "parent_contract": "PHA-012",
+  "objective": "Probe one primary MAP WCS candidate for a modelled travel-time-to-healthcare raster, discover its CoverageId from the service, and validate one bounded Peru tile without enabling a layer or retaining the raw raster.",
+  "question_real": "Can an open, reproducible MAP raster provide a precisely described historical travel-time surface for Peru, with a verified year, spatial resolution, units, license, and compatible geographic interpretation?",
+  "sources": [
+    {
+      "publisher": "Google Earth Engine catalog / Malaria Atlas Project",
+      "title": "Accessibility to Healthcare 2019",
+      "url": "https://developers.google.com/earth-engine/datasets/catalog/projects_malariaatlasproject_assets_accessibility_accessibility_to_healthcare_2019",
+      "asset_id": "projects/malariaatlasproject/assets/accessibility/accessibility_to_healthcare/2019",
+      "finding": "The catalog describes land-based modelled travel time in minutes to the nearest hospital or clinic, nominal 2019, at 927.67 m, and lists CC BY 4.0 for this exact Earth Engine asset. This does not by itself establish that a similarly named MAP WCS coverage is the same asset or carries those terms."
+    },
+    {
+      "publisher": "Malaria Atlas Project",
+      "title": "Accessibility GeoServer WCS",
+      "url": "https://data.malariaatlas.org/geoserver/Accessibility/ows",
+      "protocol": "WCS 2.0.1",
+      "finding": "The official malariaAtlas client constructs WCS requests against this service and discovers raster coverage IDs from service metadata. The CoverageId must be obtained from GetCapabilities, never guessed from the Earth Engine asset ID."
+    },
+    {
+      "publisher": "Malaria Atlas Project",
+      "title": "malariaAtlas getRaster implementation",
+      "url": "https://github.com/malaria-atlas-project/malariaAtlas/blob/master/R/getRaster.R",
+      "finding": "The client requests a WCS coverage by the discovered dataset ID and clips to the requested bounding box."
+    }
+  ],
+  "bounded_probe": {
+    "trigger": "One GitHub Actions push run on main for a squash commit whose title includes PHA-028.",
+    "max_attempts_per_request": 2,
+    "timeout_seconds_per_request": 90,
+    "max_response_bytes": 16777216,
+    "download_area_epsg4326": {"west": -76.0, "east": -75.0, "south": -13.0, "north": -12.0},
+    "requests": ["GetCapabilities", "DescribeCoverage for the exact unique match", "GetCoverage for one Peru tile only"],
+    "artifact_policy": "Retain only a metadata/statistics JSON artifact. Validate the GeoTIFF in memory and discard its raw bytes. Never fetch the country raster in this contract."
+  },
+  "acceptance": [
+    "Discover exactly one CoverageId whose service metadata identifies accessibility/travel time to healthcare and nominal 2019; block on zero or ambiguous matches.",
+    "Treat an OGC exception XML as an error even when the HTTP response status is 200.",
+    "Read spatial axis labels from DescribeCoverage; construct repeated subset parameters in the reported axis order without assuming EPSG:4326 ordering.",
+    "Require an advertised GeoTIFF format and validate the response signature, readable raster, CRS, extent overlap, approximate native pixel size, NoData, valid pixel share, finite non-negative minute values, and plausible maximum.",
+    "Calculate SHA-256 and summarize extent, dimensions, resolution and quantiles; retain no raw raster in the repository or Actions artifact.",
+    "Keep the layer disabled unless exact WCS product equivalence, redistribution terms, population-weighting approach, and map implementation are separately validated."
+  ],
+  "limits": [
+    "This is a modeled historical surface, not observed travel or a current 2026 estimate.",
+    "A time-to-nearest hospital/clinic raster does not establish access to a named RENIPRESS IPRESS or a specific service.",
+    "An unweighted pixel average is not a population-average travel time.",
+    "The Earth Engine CC BY 4.0 statement applies to the cited exact asset; no automatic license inheritance to a WCS coverage is asserted.",
+    "No full-country raster, district summary, population surface, or user-facing layer is produced in this probe."
+  ],
+  "implementation": {
+    "workflow": ".github/workflows/audit-map-accessibility.yml",
+    "probe": "scripts/audit_map_accessibility_wcs.py",
+    "tests": "tests/test_map_accessibility_wcs.py",
+    "artifact": "pha028-map-accessibility-wcs-audit"
+  },
+  "status": "probe-pending"
+}

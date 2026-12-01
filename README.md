@@ -33,6 +33,7 @@ La simulación usa únicamente supuestos que ingresa la persona usuaria. No calc
 - [Contrato de cruce ENDES PHA-008](contracts/PHA-008.json)
 - [Auditoría de fuentes candidatas para capacidad y medicamentos PHA-010](contracts/PHA-010.json)
 - [Auditoría de disponibilidad de medicamentos DIGEMID PHA-023](contracts/PHA-023.json)
+- [Sonda acotada de accesibilidad MAP WCS PHA-028](contracts/PHA-028.json)
 - [Auditoría del tablero jurisdiccional REUNIS PHA-024](contracts/PHA-024.json)
 - [Auditoría del tablero EESS >80% PHA-025](contracts/PHA-025.json)
 - [Auditoría del reporte de camas REUNIS PHA-026](contracts/PHA-026.json)
