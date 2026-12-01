@@ -26,7 +26,7 @@ jobs:
           python-version: '3.12'
       - run: python3 -m unittest discover -s tests -p 'test_*.py'
       - name: Acquire RENIPRESS without publishing
-        if: ${{ !(github.event_name == 'push' && (github.ref == 'refs/heads/health-intelligence/pha-005-personnel' || github.ref == 'refs/heads/health-intelligence/pha-009-inversion-publica')) }}
+        if: ${{ !(github.event_name == 'push' && (github.ref == 'refs/heads/health-intelligence/pha-005-personnel' || github.ref == 'refs/heads/health-intelligence/pha-009-inversion-publica' || github.ref == 'refs/heads/health-intelligence/pha-015-poverty-source-audit')) }}
         env:
           CSV_URL: ${{ inputs.csv_url }}
         run: |
@@ -37,6 +37,11 @@ jobs:
           else
             python3 scripts/refresh_registry.py --discover --output candidate/registry.json
           fi
+      - name: Acquire INEI district-poverty workbook for audit only
+        if: github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-015-poverty-source-audit'
+        run: |
+          python3 -m pip install --disable-pip-version-check openpyxl==3.1.5
+          python3 scripts/inspect_inei_poverty.py --output-dir candidate
       - name: Validate Chrome-acquired HISMINSA snapshot against committed RENIPRESS
         if: github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-005-personnel'
         run: |
@@ -48,10 +53,20 @@ jobs:
           mkdir -p candidate
           python3 scripts/inspect_mef_investments.py --output candidate/mef_investments_schema.json --snapshot-output candidate/inversion_salud_mef.json
       - uses: actions/upload-artifact@v4
-        if: ${{ !(github.event_name == 'push' && (github.ref == 'refs/heads/health-intelligence/pha-005-personnel' || github.ref == 'refs/heads/health-intelligence/pha-009-inversion-publica')) }}
+        if: ${{ !(github.event_name == 'push' && (github.ref == 'refs/heads/health-intelligence/pha-005-personnel' || github.ref == 'refs/heads/health-intelligence/pha-009-inversion-publica' || github.ref == 'refs/heads/health-intelligence/pha-015-poverty-source-audit')) }}
         with:
           name: renipress-candidate
           path: candidate/registry.json
+          retention-days: 30
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push' && github.ref == 'refs/heads/health-intelligence/pha-015-poverty-source-audit'
+        with:
+          name: pha015-inei-poverty-audit
+          path: |
+            candidate/inei_poverty_map_2018_annex.xlsx
+            candidate/pha015_source_audit.json
+            candidate/inei_poverty_2018_district_candidate.json
           retention-days: 30
           if-no-files-found: error
       - uses: actions/upload-artifact@v4

@@ -1,0 +1,72 @@
+{
+  "id": "PHA-015",
+  "runtime": "Agent Runtime Spec 1.3",
+  "objective": "Audit and, only if the data is fully validated, add a historical district-level monetary-poverty context layer using INEI's official 2018 district poverty map.",
+  "source": {
+    "publisher": "Instituto Nacional de Estadística e Informática (INEI)",
+    "dataset": "Mapa de Pobreza Monetaria Provincial y Distrital 2018 — Anexo estadístico",
+    "url": "https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1718/Anexos.xlsx",
+    "publication_page": "https://www.gob.pe/institucion/inei/informes-publicaciones/3204872-mapa-de-pobreza-provincial-y-distrital-2018",
+    "methodology": "https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1718/Libro.pdf",
+    "map_service": "https://www.idep.gob.pe/geoportal/rest/services/INSTITUCIONALES/MAPA_POBREZA/MapServer/0",
+    "license": "No explicit data redistribution license identified in the consulted official publication/catalog."
+  },
+  "gates": [
+    "Download and hash the original INEI workbook; record retrieval time, HTTP metadata and workbook sheet schema.",
+    "Find an explicit district UBIGEO field and a defined poverty estimate or range; do not infer columns.",
+    "Validate records, uniqueness, nulls, district coverage, estimate bounds and any published precision/reliability fields.",
+    "Join to map geometries by exact geographic key only; report unmatched codes and avoid name-based assignment.",
+    "Show year 2018 and methodology/limitations in the interface and exports; never present as current poverty or an individual diagnosis.",
+    "Run deterministic, local and live desktop/mobile browser acceptance; verify exact published files before enabling."
+  ],
+  "audit_results": {
+    "workbook_retrieved": true,
+    "workbook_bytes": 553923,
+    "workbook_sha256": "fcc465d75abe7f7e20107d67fc3a947d606e2176d0c00fecb02ceafcca913f00",
+    "workbook_url": "https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1718/Anexos.xlsx",
+    "service_reported_district_features": 1874,
+    "workbook_records_parsed": 1873,
+    "exact_ubigeo_intersection": 1873,
+    "service_only_ubigeo": ["150906"],
+    "field_comparisons": {
+      "fields": ["pob_2020", "l_inf", "l_sup", "grupo"],
+      "mismatches_on_exact_intersection": 0
+    },
+    "service_map_class_counts": {
+      "1": 117,
+      "2": 597,
+      "3": 718,
+      "4": 299,
+      "5": 143
+    },
+    "published_inei_map_class_counts": {
+      "60_plus": 116,
+      "40_to_59_9": 597,
+      "20_to_39_9": 715,
+      "10_to_19_9": 299,
+      "0_to_9_9": 143
+    },
+    "map_class_count_difference": "Four service features do not reconcile to published INEI class totals.",
+    "undocumented_field": "The service field 'promedio' lacks a verified definition in this audit and is not treated as an official point estimate."
+  },
+  "runtime_execution": {
+    "acquisition_runs": ["46595610833", "46595876789", "46596406813", "46596427429"],
+    "deviation": "A workflow artifact-path edit unintentionally triggered a fourth identical acquisition run after the three-attempt limit. This deviation is recorded; no further acquisition or retry will be made for this unit."
+  },
+  "limits": [
+    "The 2018 estimate is historical context, not a current district poverty measure.",
+    "Monetary poverty is contextual socioeconomic vulnerability, not a health outcome or individual attribute.",
+    "Do not infer or calculate a health-access composite until all component definitions, compatible dates and validated methods exist.",
+    "The fourth source feature, map-class totals, and data redistribution license remain unresolved; values are not enabled or redistributed."
+  ],
+  "implementation": {
+    "state": "source-audit-complete; layer-blocked",
+    "acceptance": {
+      "acceptance_run": "46596435968",
+      "acquisition_run": "46596427429",
+      "acquisition_result": "success"
+    },
+    "next_gate": "Do not enable this source on the map until the unmatched district, category totals, point-estimate definition and redistribution license are resolved through a separate authorized evidence source."
+  },
+  "status": "source-audit-complete-layer-blocked"
+}
