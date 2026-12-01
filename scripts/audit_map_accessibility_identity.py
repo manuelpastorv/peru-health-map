@@ -5,7 +5,7 @@ import hashlib,json,time,urllib.error,urllib.parse,urllib.request,xml.etree.Elem
 from pathlib import Path
 BASE="https://data.malariaatlas.org/geoserver/ows"
 ACCESS_BASE="https://data.malariaatlas.org/geoserver/Accessibility/ows"
-CAP=10*1024*1024; TILE_CAP=5*1024*1024; TIMEOUT=90; ATTEMPTS=2
+CAP=10*1024*1024; TILE_CAP=5*1024*1024; TIMEOUT=90; ATTEMPTS=1
 OUT=Path("candidate")
 MODES=[
  {"mode":"walking_only","csw_id":"Explorer:2020_walking_only_travel_time_to_healthcare","access_id":"Accessibility__202001_Global_Walking_Only_Travel_Time_To_Healthcare","terms":["walking","travel","healthcare"]},
