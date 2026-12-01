@@ -28,6 +28,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: pha028-map-accessibility-wcs-audit
-          path: candidate/pha028_map_accessibility_wcs_audit.json\n            candidate/pha028_getcapabilities_wcs*.xml
+          path: |
+            candidate/pha028_map_accessibility_wcs_audit.json
+            candidate/pha028_getcapabilities_wcs*.xml
           if-no-files-found: error
           retention-days: 14
