@@ -28,7 +28,7 @@
     "Catalog publication or modification timestamps do not establish observation dates.",
     "Never publish row-level contact or responsible-person data."
   ],
-  "status": "pending-single-archival-resource-audit",
+  "status": "single-archival-resource-audit-triggered",
   "implementation": {
     "probe": "scripts/audit_susalud_f5002_archive_resource.cjs",
     "inspector": "scripts/inspect_susalud_f5002_archive.py",
