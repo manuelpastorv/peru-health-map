@@ -231,7 +231,8 @@ export function investmentCsv(snapshot, ubigeos = null) {
     snapshot.limitations.join(" ")
   ].map(safeCell).join(","))].join("\r\n");
 }
-\nexport function hospitalBedsReady(data) {
+
+export function hospitalBedsReady(data) {
   const years = Array.from({length: 11}, (_, i) => String(2012 + i));
   const expected = Array.from({length: 25}, (_, i) => String(i + 1).padStart(2, "0"));
   const units = data?.territories;
