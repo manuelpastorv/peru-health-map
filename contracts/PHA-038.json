@@ -8,7 +8,9 @@
     "index": "https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Compendio2023/cap06/cap06.htm",
     "xlsx": "https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Compendio2023/cap06/cap06004.xlsx",
     "pdf": "https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Compendio2023/cap06/cap06.pdf",
-    "table": "Cuadro 6.4: Número de camas hospitalarias, según departamento, 2012–2022"
+    "table": "Cuadro 6.4: Número de camas hospitalarias, según departamento, 2012–2022",
+    "reuse_terms": "Tomo 1, página 2: la información puede reproducirse total o parcialmente si se cita la fuente de origen, INEI.",
+    "reuse_terms_source": "https://cdn.www.gob.pe/uploads/document/file/5547449/4932612-tomo-1-compendio-estadistico-peru-2023.pdf"
   },
   "bounded_probe": [
     "Download the official XLSX exactly once and the official chapter PDF exactly once.",
@@ -21,7 +23,7 @@
     "Exactly 25 named department/Callao units map unambiguously to official UBIGEO; no Lima/Callao guessing.",
     "All years 2012–2022 and values are explicit; totals and selected values reconcile to the PDF.",
     "The indicator is defined as recorded hospital beds and does not imply current, staffed, free, occupied or establishment-level beds.",
-    "Reuse terms are sufficient for publishing the values with attribution and source links.",
+    "Reuse terms are sufficient for publishing the values with attribution and source links; Tomo 1 page 2 authorizes total or partial reproduction when INEI is cited.",
     "Map coloring, territory selection, historical year selector, source/method panel and download pass deterministic and browser checks."
   ],
   "implementation_boundary": "This wave is source audit only. Do not activate a data layer until every gate passes; keep the bed layer disabled otherwise.",
