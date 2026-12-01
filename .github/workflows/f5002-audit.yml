@@ -1,0 +1,25 @@
+name: Audit official SUSALUD F500.2 source
+on:
+  push:
+    branches: ['health-intelligence/pha-013-f5002-download-audit']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install XLSX reader for source format inspection
+        run: python -m pip install openpyxl==3.1.5
+      - name: Download and inspect the official F500.2 resource
+        run: python3 scripts/audit_f5002_source.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pha-013-f5002-source-audit
+          path: candidate/f5002_audit.json
+          retention-days: 30
+          if-no-files-found: error
