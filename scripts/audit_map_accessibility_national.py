@@ -3,10 +3,6 @@
 from __future__ import annotations
 import hashlib, json, urllib.parse, urllib.request
 from pathlib import Path
-import numpy as np
-import rasterio
-from rasterio.features import geometry_mask
-from rasterio.io import MemoryFile
 
 WCS="https://data.malariaatlas.org/geoserver/ows"
 BOUNDARY=("https://geo.serfor.gob.pe/geoservicios/rest/services/Visor/"
@@ -58,6 +54,10 @@ def coverage_url(cov):
  return WCS+"?"+urllib.parse.urlencode(params)
 
 def summarize(payload,meta,cov,shapes):
+ import numpy as np
+ import rasterio
+ from rasterio.features import geometry_mask
+ from rasterio.io import MemoryFile
  with MemoryFile(payload) as memory:
   with memory.open() as ds:
    if ds.count!=1: raise ValueError(f"{cov}: expected one band, got {ds.count}")
