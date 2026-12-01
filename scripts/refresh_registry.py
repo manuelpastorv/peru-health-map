@@ -86,7 +86,7 @@ class Links(HTMLParser):
         if tag == "a":
             self.urls.extend(value for key_, value in attrs if key_ == "href" and value)
 
-def discover():
+def discover(previous=0):
     raw, final = fetch(CATALOG)
     parser = Links()
     parser.feed(raw.decode("utf-8", errors="replace"))
@@ -101,7 +101,10 @@ def discover():
         candidates[date] = url
     if not candidates:
         raise ValueError("No se identificó un CSV directo con fecha en el catálogo; usar enlace oficial explícito")
-    return candidates[max(candidates)]
+    dates = sorted(candidates, reverse=True)
+    if previous >= len(dates):
+        raise ValueError('No existe corte histórico en el catálogo para el índice solicitado')
+    return candidates[dates[previous]]
 
 def point(lat, lng):
     try:
@@ -144,10 +147,13 @@ def normalize(raw, source, snapshot_date, minimum=1000, required_departments=DEP
             mapping[field] = matches[0]
     if missing := REQUIRED - mapping.keys():
         raise ValueError("Columnas obligatorias ausentes: " + ", ".join(sorted(missing)))
-    records, seen = [], set()
+    records, seen, quarantined = [], set(), []
     for n, row in enumerate(reader, 2):
         if None in row or any(v is None for v in row.values()):
-            raise ValueError("Fila CSV mal formada: " + str(n))
+            quarantined.append({"row": n, "reason": "field_count_mismatch"})
+            if len(quarantined) > 25:
+                raise ValueError("Más de 25 filas mal formadas; corte rechazado")
+            continue
         r = {field: clean(row[column]) for field, column in mapping.items()}
         if not all(r.get(k) for k in ("id", "name", "department", "province", "district")):
             raise ValueError("Identidad o territorio vacío en fila " + str(n))
@@ -159,6 +165,10 @@ def normalize(raw, source, snapshot_date, minimum=1000, required_departments=DEP
         seen.add(identity)
         r["lat"], r["lng"] = point(r["lat"], r["lng"])
         records.append(r)
+    total = len(records) + len(quarantined)
+    if quarantined and (not total or len(quarantined) / total > 0.001):
+        raise ValueError("Filas mal formadas superan 0,1%; corte rechazado")
+    print("Filas estructuralmente excluidas: " + str(len(quarantined)) + " de " + str(total))
     departments = {key(r["department"]).replace("_", " ") for r in records}
     # Common administrative names normalized without guessing coverage.
     if "PROVINCIA CONSTITUCIONAL DEL CALLAO" in departments:
@@ -168,7 +178,7 @@ def normalize(raw, source, snapshot_date, minimum=1000, required_departments=DEP
     records.sort(key=lambda r: r["id"])
     mapped = sum(r["lat"] is not None for r in records)
     print("Coordenadas geográficas dentro del rango Perú: " + str(mapped) + "/" + str(len(records)))
-    return {"schema_version": 1, "status": "validated", "publisher": "SUSALUD", "license": "Open Data Commons Attribution", "source": CATALOG, "download_url": source, "snapshot_date": snapshot_date, "raw_sha256": hashlib.sha256(raw).hexdigest(), "quality": {"records": len(records), "valid_coordinates": mapped, "missing_or_invalid_coordinates": len(records)-mapped, "departments": sorted(departments), "encoding": encoding, "column_mapping": mapping}, "records": records}
+    return {"schema_version": 1, "status": "validated", "publisher": "SUSALUD", "license": "Open Data Commons Attribution", "source": CATALOG, "download_url": source, "snapshot_date": snapshot_date, "raw_sha256": hashlib.sha256(raw).hexdigest(), "quality": {"records": len(records), "source_rows": total, "quarantined_rows": quarantined, "valid_coordinates": mapped, "missing_or_invalid_coordinates": len(records)-mapped, "departments": sorted(departments), "encoding": encoding, "column_mapping": mapping}, "records": records}
 
 def write_atomic(path, payload):
     path = Path(path)
@@ -188,8 +198,9 @@ def main():
     group.add_argument("--url", help="Direct HTTPS CSV URL published by SUSALUD")
     group.add_argument("--discover", action="store_true")
     parser.add_argument("--output", default="data/registry.json")
+    parser.add_argument("--previous", type=int, choices=(0,1,2), default=0, help="Select historical catalog snapshot")
     args = parser.parse_args()
-    url = discover() if args.discover else trusted(args.url)
+    url = discover(args.previous) if args.discover else trusted(args.url)
     date = date_from_url(url)
     if date > dt.date.today().isoformat():
         raise ValueError("Corte futuro")

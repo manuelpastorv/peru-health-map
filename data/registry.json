@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "status": "unavailable",
-  "reason": "Catálogo identificado; descarga CSV no verificable en la ejecución inicial (HTTP 403/DNS). No contiene registros oficiales.",
+  "reason": "CSV oficial descargado en CI, pero corte rechazado por fila mal formada en PHA-001. No contiene registros oficiales.",
   "source": "https://www.datosabiertos.gob.pe/dataset/registro-nacional-de-entidades-prestadoras-de-servicios-de-salud-renipress",
   "publisher": "SUSALUD",
   "license": "Open Data Commons Attribution",

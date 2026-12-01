@@ -1,6 +1,8 @@
 const {chromium}=require("playwright");
 const assert=require("node:assert/strict");
 const {spawn}=require("node:child_process");
+const fs=require("node:fs");
+async function localMapAssets(page){await page.route("https://unpkg.com/**",r=>{const u=new URL(r.request().url()),p=u.pathname.replace(/^\/leaflet@1\.9\.4/,"/leaflet").replace(/^\/leaflet\.markercluster@1\.5\.3/,"/leaflet.markercluster");return r.fulfill({path:"node_modules"+p});});await page.route("https://*.tile.openstreetmap.org/**",r=>r.fulfill({status:204}));}
 (async()=>{
  const server=spawn("python3",["-m","http.server","8765","--bind","127.0.0.1"],{stdio:"ignore"});
  let browser;
@@ -9,16 +11,19 @@ const {spawn}=require("node:child_process");
   browser=await chromium.launch({headless:true});
   for(const viewport of [{width:1366,height:900},{width:390,height:844}]){
    const page=await browser.newPage({viewport});
+   await localMapAssets(page);
    const errors=[];page.on("pageerror",e=>errors.push(e.message));
    await page.route("**/data/registry.json",r=>r.fulfill({json:{schema_version:1,status:"unavailable",records:[]}}));
    await page.goto("http://127.0.0.1:8765/",{waitUntil:"domcontentloaded"});
-   await page.locator("#context-metrics .metric").first().waitFor();
+   await page.locator("#map.leaflet-container").waitFor();await page.waitForFunction(()=>document.getElementById("map-note").textContent.includes("152"));
+   assert.equal(await page.locator("#map").isVisible(),true);assert.match(await page.locator("#map-dataset").innerText(),/ILUSTRATIVA/);
+   await page.locator("nav a[href='#inicio']").click();await page.locator("#context-metrics .metric").first().waitFor();
    assert.equal(await page.locator("#context-metrics .metric").count(),4);
    await page.locator("nav a[href='#atencion']").click();
    await page.selectOption("#insurance","sis");assert.match(await page.locator("#care-steps").innerText(),/SIS/);
    await page.locator("nav a[href='#atlas']").click();
    await page.waitForFunction(()=>document.getElementById("atlas-status").textContent.includes("no disponible"));await page.locator("#atlas-fallback").waitFor();assert.match(await page.locator("#atlas-status").innerText(),/no disponible/);
-   assert.equal(await page.locator("#atlas-content").isVisible(),false);
+   assert.equal(await page.locator("#atlas-content").isVisible(),true);assert.equal(await page.locator("#export").isVisible(),false);assert.equal(await page.locator("#map").isVisible(),true);
    await page.locator("nav a[href='#laboratorio']").click();
    const values={target:"1000",baseline:"400",a_slots:"1000",a_util:"70",a_cost:"10000",b_slots:"300",b_util:"50",b_cost:"2000"};
    for(const [name,value] of Object.entries(values))await page.locator('input[name="'+name+'"]').fill(value);
@@ -32,10 +37,10 @@ const {spawn}=require("node:child_process");
    await page.close();
   }
   // Exercise the atlas without pretending this fixture is official. Intercept only in browser test.
-  const page=await browser.newPage();
-  const rows=Array.from({length:1000},(_,i)=>({id:String(i+1),name:"Fixture "+i,department:i<500?"LIMA":"PUNO",province:"PRUEBA",district:"PRUEBA",state:"ACTIVO",category:"I-3",lat:null,lng:null}));
+  const page=await browser.newPage();await localMapAssets(page);
+  const rows=Array.from({length:1000},(_,i)=>({id:String(i+1),name:"Fixture "+i,department:i<500?"LIMA":"PUNO",province:"PRUEBA",district:"PRUEBA",state:"ACTIVO",category:"I-3",lat:-12.1+(i%10)/100,lng:-77.1+(i%10)/100}));
   await page.route("**/data/registry.json",r=>r.fulfill({json:{schema_version:1,status:"validated",snapshot_date:"2026-11-30",publisher:"TEST ONLY",raw_sha256:"a".repeat(64),quality:{records:1000},records:rows}}));
-  await page.goto("http://127.0.0.1:8765/#atlas");await page.locator("#atlas-content").waitFor();await page.selectOption("#department","PUNO");assert.match(await page.locator("#result-count").innerText(),/500/);await page.locator("#search").fill("Fixture 999");assert.match(await page.locator("#result-count").innerText(),/1 de 1/);await page.close();
+  await page.goto("http://127.0.0.1:8765/#atlas");await page.locator("#atlas-content").waitFor();await page.locator("#map.leaflet-container").waitFor();await page.waitForFunction(()=>document.getElementById("map-note").textContent.replace(/[^0-9]/g,"").startsWith("1000"));await page.selectOption("#department","PUNO");assert.match(await page.locator("#result-count").innerText(),/500/);await page.locator("#search").fill("Fixture 999");assert.match(await page.locator("#result-count").innerText(),/1 de 1/);await page.close();
   console.log("Browser checks: desktop, mobile, official-unavailable and test-only atlas branches passed.");
  }finally{if(browser)await browser.close();server.kill();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

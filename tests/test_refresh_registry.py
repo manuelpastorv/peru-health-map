@@ -28,6 +28,14 @@ class RegistryTests(unittest.TestCase):
         y = self.normalize((HEADER + ROW).replace("LATITUD;", "NORTE;").replace("LONGITUD\n", "ESTE\n").replace("-12.1;-77.1", "8500000;300000"))
         self.assertIsNone(y["records"][0]["lat"])
         self.assertIsNone(y["records"][0]["lng"])
+    def test_malformed_row_quarantined_only_within_bound(self):
+        rows = "".join(ROW.replace("000001", str(i+1).zfill(6)) for i in range(1000))
+        x = self.normalize(HEADER + rows + "bad;row\n")
+        self.assertEqual(len(x["records"]), 1000)
+        self.assertEqual(x["quality"]["source_rows"], 1001)
+        self.assertEqual(x["quality"]["quarantined_rows"], [{"row": 1002, "reason": "field_count_mismatch"}])
+        with self.assertRaises(ValueError):
+            self.normalize(HEADER + ROW + "bad;row\n")
     def test_duplicate_rejected(self):
         with self.assertRaises(ValueError):
             self.normalize(HEADER + ROW + ROW.replace("000001", "1"))
