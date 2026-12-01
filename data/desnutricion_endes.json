@@ -485,5 +485,8 @@
       "n_unweighted": 918,
       "referential_years": []
     }
-  ]
+  ],
+  "source_pdf_sha256": "d3c9220633b8e0b712f6f490ac2e7b58b0ee15fdb530c15bf81a63a75b3a867b",
+  "source_pdf_bytes": 34650235,
+  "source_pdf_retrieved_at_utc": "2026-12-01T08:19:03.764Z"
 }
