@@ -18,7 +18,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: node --check portal.mjs && node --check health-engine.mjs
+      - run: node --check portal.mjs && node --check health-engine.mjs && node --check scripts/acquire_census_insurance_excel.cjs
       - run: node --test tests/*.mjs
       - run: python3 -m unittest discover -s tests -p 'test_*.py'
   browser:

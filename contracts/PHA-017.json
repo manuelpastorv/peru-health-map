@@ -1,0 +1,30 @@
+{
+  "id": "PHA-017",
+  "runtime": "Agent Runtime Spec 1.3",
+  "objective": "Use the official INEI Censos 2025 interactive table's native Excel export to test whether a district-level uninsured population indicator can be reproduced and joined by UBIGEO.",
+  "source": {
+    "publisher": "Instituto Nacional de Estadística e Informática (INEI)",
+    "dataset": "Censos Nacionales 2025 · cuadros interactivos · Tipo de seguro de salud",
+    "page": "https://censos2025.inei.gob.pe/resultados/descarga-de-datos/cuadros-estadisticos/cuadros-interactivos",
+    "documentation": "https://redatamcpv2025.inei.gob.pe/pubinei/censos/CPV2025/CPV2025_REDATAM_WEB_GUIA_DE_USO_150926.pdf"
+  },
+  "gates": [
+    "Acquire the aggregate district table through the official UI controls: Distrital, Población, Tipo de seguro de salud, Generar cuadro, Descargar Excel.",
+    "Record source, retrieval time, raw SHA-256, exact sheet/column labels, UBIGEO coverage and duplicates.",
+    "Verify that total enumerated population and Ninguno are available for every district; derive uninsured share only as Ninguno / población censada, without implying total population or effective access.",
+    "Reconcile district codes and totals against official 2025 geography/results; report omissions and mismatches by UBIGEO without name joins.",
+    "Verify reuse/license terms before any values are committed or published.",
+    "Enable only after deterministic, browser, accessibility, source and Pages gates pass."
+  ],
+  "limits": [
+    "Census measures self-reported insurance affiliation at census residence, not effective care access, active eligibility or service quality.",
+    "Population omitted from enumeration is not included in the denominator unless the source provides an officially compatible estimate.",
+    "Insurance categories may overlap; do not sum categories as population or assume exclusivity.",
+    "Do not publish microdata or personally identifiable information."
+  ],
+  "budget": {
+    "max_attempts_per_unit": 3,
+    "paid_services": 0
+  },
+  "status": "source-acquisition-pending"
+}
