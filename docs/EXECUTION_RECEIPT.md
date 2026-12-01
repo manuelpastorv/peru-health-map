@@ -15,3 +15,6 @@
 
 ## Iteración 2
 [Run 46561721102](https://github.com/manuelpastorv/peru-health-map/actions/runs/46561721102), commit ec352f7a87c01a85057405b16425058d5de29fb1: ambos jobs SUCCESS; 10/10 Node + 7/7 Python, navegador Chromium en escritorio y móvil, navegación, simulación, exportación, fallback y atlas con fixture interceptado. Se agrega un intento de adquisición independiente en la rama y una comprobación HTTP post-merge de GitHub Pages; la evidencia de ese intento y publicación se mantiene en Actions/PR. No se cambia el contrato ni se declara disponible el registro hasta validar el archivo real.
+
+## Iteración 3 — adquisición real
+[Run 46561927573](https://github.com/manuelpastorv/peru-health-map/actions/runs/46561927573) accedió al CSV oficial desde GitHub Actions, pero rechazó el esquema por ausencia de alias exactos para lat/lng. No se publicó. Se añade diagnóstico de nombres de columnas exclusivamente, reconocimiento de ejes explícitamente nombrados sin adivinar X/Y y prueba de regresión. Si el candidato supera el gate, el workflow lo guarda en una rama aislada de candidato, sin tocar main. La promoción requiere evidencia posterior.

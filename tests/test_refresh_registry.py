@@ -17,6 +17,10 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(x["records"][0]["id"], "000001")
         self.assertEqual(x["quality"]["valid_coordinates"], 1)
         self.assertEqual(len(x["raw_sha256"]), 64)
+    def test_explicit_coordinate_axis_variant(self):
+        x = self.normalize((HEADER + ROW).replace("LATITUD;", "COORDENADA LATITUD (Y);").replace("LONGITUD\n", "COORDENADA LONGITUD (X)\n"))
+        self.assertEqual(x["records"][0]["lat"], -12.1)
+        self.assertEqual(x["records"][0]["lng"], -77.1)
     def test_duplicate_rejected(self):
         with self.assertRaises(ValueError):
             self.normalize(HEADER + ROW + ROW.replace("000001", "1"))

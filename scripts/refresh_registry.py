@@ -127,11 +127,16 @@ def normalize(raw, source, snapshot_date, minimum=1000, required_departments=DEP
     reader = csv.DictReader(io.StringIO(text), dialect=dialect, strict=True)
     headers = reader.fieldnames or []
     normalized = [key(h) for h in headers]
+    print("Columnas del CSV (solo esquema): " + ", ".join(normalized))
     if len(normalized) != len(set(normalized)):
         raise ValueError("Cabeceras duplicadas o ambiguas")
     mapping = {}
     for field, aliases in ALIASES.items():
         matches = [h for h in headers if key(h) in aliases]
+        if not matches and field in {"lat", "lng"}:
+            # Match explicitly named coordinate axes only; do not guess X/Y.
+            token = "LATITUD" if field == "lat" else "LONGITUD"
+            matches = [h for h in headers if token in key(h).split("_")]
         if len(matches) > 1:
             raise ValueError("Campo ambiguo: " + field)
         if matches:
