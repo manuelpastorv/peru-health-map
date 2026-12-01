@@ -40,6 +40,7 @@ class PersonnelTests(unittest.TestCase):
         self.assertEqual(x["records"][0]["profession_counts"], {"MEDICO GENERAL": 3, "OBSTETRA": 2})
         self.assertEqual(x["unmatched"][0]["source_code"], "9999001")
         self.assertEqual(x["snapshot_date"], "2026-11-03")
+        self.assertEqual(x["registry_snapshot_date"], None)
         self.assertEqual(len(x["raw_sha256"]), 64)
     def test_duplicate_source_dimensions_are_rejected(self):
         with self.assertRaisesRegex(ValueError, "duplicada"):
