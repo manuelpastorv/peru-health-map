@@ -35,9 +35,10 @@ jobs:
                curl --fail --silent --show-error --max-time 15 "$base/data/registry.json?verify=$GITHUB_SHA" -o /tmp/live-registry.json && cmp -s data/registry.json /tmp/live-registry.json &&
                curl --fail --silent --show-error --max-time 15 "$base/data/personnel.json.gz?verify=$GITHUB_SHA" -o /tmp/live-personnel.json.gz && cmp -s data/personnel.json.gz /tmp/live-personnel.json.gz &&
                curl --fail --silent --show-error --max-time 15 "$base/data/anemia_endes.json?verify=$GITHUB_SHA" -o /tmp/live-anemia.json && cmp -s data/anemia_endes.json /tmp/live-anemia.json &&
+               curl --fail --silent --show-error --max-time 15 "$base/data/desnutricion_endes.json?verify=$GITHUB_SHA" -o /tmp/live-nutrition.json && cmp -s data/desnutricion_endes.json /tmp/live-nutrition.json &&
                curl --fail --silent --show-error --max-time 15 "$base/data/salud_materna_endes.json?verify=$GITHUB_SHA" -o /tmp/live-maternal.json && cmp -s data/salud_materna_endes.json /tmp/live-maternal.json &&
                curl --fail --silent --show-error --max-time 15 "$base/data/inversion_salud_mef.json?verify=$GITHUB_SHA" -o /tmp/live-investment.json && cmp -s data/inversion_salud_mef.json /tmp/live-investment.json; then
-              echo "Verified exact public portal, engine, registry, personnel, anemia, maternal ENDES and MEF investment snapshots for $GITHUB_SHA"
+              echo "Verified exact public portal, engine, registry, personnel, anemia and malnutrition ENDES, maternal ENDES and MEF investment snapshots for $GITHUB_SHA"
               exit 0
             fi
             sleep 10
