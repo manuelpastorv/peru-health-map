@@ -13,7 +13,7 @@ async function chooseControl(page, text) {
   for (let i = 0; i < await selects.count(); i++) {
     const select = selects.nth(i);
     const options = await select.locator('option').allTextContents().catch(() => []);
-    if (options.some(option => option.replace(/\\s+/g, ' ').trim() === text)) {
+    if (options.some(option => option.replace(/\s+/g, ' ').trim() === text)) {
       await select.selectOption({ label: text }, { timeout: 7000 });
       return;
     }
