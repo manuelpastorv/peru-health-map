@@ -31,6 +31,13 @@
       "title": "Seguimiento de distribución de medicamentos durante 2024",
       "url": "https://www.datosabiertos.gob.pe/dataset/seguimiento-de-distribuci%C3%B3n-de-medicamentos-del-centro-nacional-de-abastecimiento-en-1",
       "finding": "Catalog describes shipment/distribution records from 2024; this is not current pharmacy stock or facility-level shortage."
+    },
+    {
+      "publisher": "SUSALUD / Plataforma Nacional de Datos Abiertos",
+      "title": "Data histórica del Registro de Camas diarias disponibles y ocupadas del formato F500.2 - V.2 desde el 31/03/2021",
+      "url": "https://www.datosabiertos.gob.pe/dataset/data-hist%C3%B3rica-del-registro-de-camas-diarias-disponibles-y-ocupadas-del-formato-f5002-v2",
+      "license": "Open Data Commons Attribution License",
+      "finding": "Official search index exposes the V.2 dataset and links an operational-definitions PDF and data dictionary. PHA-020's bounded Chromium attempt (run 46609551241) was redirected to the generic dataset search page; the package_show response exposed zero resources. No observations file, cutoff, coverage, or hash was retrieved. Do not enable a capacity layer."
     }
   ],
   "method_gates": [
@@ -57,7 +64,14 @@
       "contracts/PRODUCT_STATUS.md",
       "README.md"
     ],
-    "next_gate": "Use authenticated Chrome/public UI or a stable official export to obtain actual report data; then perform coverage and data-definition audit."
+    "next_gate": "A new, materially different official source route must yield the raw bed resource and definitions; measure observation dates, coverage and reporting completeness before considering integration."
   },
-  "status": "source-audit-complete-layer-blocked"
+  "status": "source-audit-complete-layer-blocked",
+  "source_audit": {
+    "pha020_run_id": 46609551241,
+    "pha020_status": "blocked-no-resource-resolved",
+    "source_artifact_id": 15467078853,
+    "exact_path_exhausted": true,
+    "note": "A different official resource route would require a new contract; do not retry the same dataset-page/package_show path."
+  }
 }
