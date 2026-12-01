@@ -1,0 +1,72 @@
+{
+  "id": "PHA-029",
+  "runtime": "Agent Runtime Spec 1.3",
+  "parent_contract": "PHA-028",
+  "objective": "Describe the two healthcare travel-time coverages discovered by the bounded PHA-028 MAP WCS inventory, without requesting or retaining raster values.",
+  "question_real": "Do the exact walking-only and motorized MAP WCS coverage records expose sufficient identity, temporal, spatial, value, format, and rights metadata to safely proceed to a diagnostic tile?",
+  "source": {
+    "publisher": "Malaria Atlas Project",
+    "service": "Accessibility GeoServer WCS",
+    "url": "https://data.malariaatlas.org/geoserver/Accessibility/ows",
+    "protocol": "WCS 2.0.1",
+    "discovery_run_id": 46657041742,
+    "discovery_artifact_id": 15493465215,
+    "capabilities_sha256": "f52e9c66424eb1d971af1145ffaeaaa02f0a8b74ba3ad9a2b35541fc2734aaa9",
+    "exact_candidate_coverages": [
+      {
+        "coverage_id": "Accessibility__202001_Global_Walking_Only_Travel_Time_To_Healthcare",
+        "title": "Walking-only Travel Time to Nearest Healthcare Facility without Access to Motorized Transport",
+        "known_abstract": "Modelled minutes to nearest hospital or clinic; extracted from OSM/Google Maps facility data around mid-2019; walking assumptions include 5 km/h on roads and 1 km/h over water."
+      },
+      {
+        "coverage_id": "Accessibility__202001_Global_Motorized_Travel_Time_to_Healthcare",
+        "title": "Travel Time to Nearest Healthcare Facility with Access to Motorized Transport",
+        "known_abstract": "Modelled minutes to nearest hospital or clinic using OSM/Google Maps facility data around mid-2019 and optimal motorized-speed assumptions."
+      }
+    ],
+    "discovery_limit": "Coverage ID token 202001 is a release/version token and is not to be reported as an observation year. Candidate descriptions do not establish equivalence to the similarly themed Earth Engine asset or its license."
+  },
+  "bounded_probe": {
+    "requests": [
+      "WCS 2.0.1 GetCapabilities to verify both exact discovered IDs and record supported formats.",
+      "WCS 2.0.1 DescribeCoverage for the exact walking-only CoverageId.",
+      "WCS 2.0.1 DescribeCoverage for the exact motorized CoverageId."
+    ],
+    "max_attempts_per_request": 2,
+    "timeout_seconds_per_request": 90,
+    "max_response_bytes_per_request": 10485760,
+    "artifact_policy": "Retain raw XML metadata responses, HTTP status, content type, byte count, SHA-256 and parsed JSON summary for 14 days. Never call GetCoverage, request a raster or retain cell values in PHA-029."
+  },
+  "acceptance": [
+    "Verify both exact IDs are present in fresh WCS 2.0.1 GetCapabilities before describing either; do not guess aliases or silently substitute candidates.",
+    "Treat OGC exception XML as a failed response even when HTTP status is 200; bound attempts, timeout and response bytes.",
+    "For each DescribeCoverage preserve and report the exact returned CoverageId, title, abstract, metadata links, temporal metadata, CRS, axis labels/order, envelope, grid low/high, origins, offset vectors, range fields, data types, units and NoData declarations when present.",
+    "Record supported formats from the matching service capabilities and identify whether GeoTIFF is explicitly listed; absence is unknown, not support.",
+    "Record license/attribution evidence only when explicitly attached to the exact coverage or linked to a verifiable source; missing terms remain unverified.",
+    "Do not infer that MAP WCS and Google Earth Engine assets are identical, that 202001 is an observed year, that a travel-time surface is an individual observed trip, or that a raster pixel average is a population average.",
+    "Do not download a raster, enable either mode, publish district estimates, or claim accessibility functionality from metadata alone."
+  ],
+  "decision_gate": {
+    "next_step": "Only after metadata review, exact-layer terms and a compatible interpretation are recorded may a separate contract request one diagnostic tile using the coverage's declared CRS and axis order.",
+    "activation_requirements": [
+      "Verified exact-layer attribution and reuse terms.",
+      "Verified time period, destination definition, travel mode and modeled assumptions.",
+      "Validated a bounded raster's format, grid, CRS, resolution, NoData and nonnegative minute values.",
+      "Documented limits and whether any population weighting is supported; never call unweighted pixel statistics population averages."
+    ],
+    "user_interface": "If both modes eventually pass, expose one accessibility layer with explicit A pie / Motorizado mode choice. Activate each mode independently. If only one passes, show only that mode and identify the other as unavailable."
+  },
+  "limits": [
+    "These are modeled scenarios based on facility locations collected around 2019, not observed journeys or current RENIPRESS service access.",
+    "The walking mode includes assumed walking speeds on roads and waterways; it does not represent every person's transport conditions.",
+    "The motorized mode's optimal-speed friction assumptions do not establish that a person has a vehicle or transport service.",
+    "No compatible population raster or method has been validated for a population-weighted estimate."
+  ],
+  "implementation": {
+    "workflow": ".github/workflows/audit-map-accessibility-describe.yml",
+    "probe": "scripts/audit_map_accessibility_describe_coverage.py",
+    "tests": "tests/test_map_accessibility_describe_coverage.py",
+    "artifact": "pha029-map-accessibility-describe-metadata"
+  },
+  "status": "prepared"
+}

@@ -1,0 +1,35 @@
+name: PHA-029 MAP accessibility DescribeCoverage audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'contracts/PHA-029.json'
+      - 'scripts/audit_map_accessibility_describe_coverage.py'
+      - 'tests/test_map_accessibility_describe_coverage.py'
+      - '.github/workflows/audit-map-accessibility-describe.yml'
+permissions:
+  contents: read
+jobs:
+  describe:
+    if: contains(github.event.head_commit.message, 'PHA-029')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run bounded metadata-only WCS audit
+        run: python scripts/audit_map_accessibility_describe_coverage.py
+      - name: Retain exact source metadata and summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pha029-map-accessibility-describe-metadata
+          path: |
+            candidate/pha029_describe_coverage.json
+            candidate/pha029_getcapabilities.xml
+            candidate/pha029_describe_walking_only.xml
+            candidate/pha029_describe_motorized.xml
+          if-no-files-found: error
+          retention-days: 14
