@@ -18,7 +18,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: node --check portal.mjs && node --check health-engine.mjs && node --check scripts/acquire_census_insurance_excel.cjs && node --check scripts/audit_endes_nutrition_source.cjs && node --check scripts/probe_reunis_medicines.cjs && node --check scripts/audit_susalud_f5002_source.cjs && node --check scripts/resolve_susalud_f5002_catalog_search.cjs && python3 -m py_compile scripts/inspect_susalud_f5002_download.py && python3 -m py_compile scripts/inspect_susalud_f5002_artifact.py
+      - run: node --check portal.mjs && node --check health-engine.mjs && node --check scripts/acquire_census_insurance_excel.cjs && node --check scripts/audit_endes_nutrition_source.cjs && node --check scripts/probe_reunis_medicines.cjs && node --check scripts/audit_susalud_f5002_source.cjs && node --check scripts/resolve_susalud_f5002_catalog_search.cjs && node --check scripts/audit_susalud_f5002_archive_resource.cjs && python3 -m py_compile scripts/inspect_susalud_f5002_download.py scripts/inspect_susalud_f5002_artifact.py scripts/inspect_susalud_f5002_archive.py
       - run: node --test tests/*.mjs
       - run: python3 -m unittest discover -s tests -p 'test_*.py'
   browser:
