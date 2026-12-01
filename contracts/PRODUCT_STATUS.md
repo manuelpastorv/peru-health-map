@@ -11,7 +11,7 @@ El contrato rector continúa **parcialmente implementado**. Están integradas la
 | # | Capacidad | Estado | Alcance actual y criterio pendiente |
 |---|---|---|---|
 | 01 | Oferta sanitaria | Funcional | RENIPRESS 2026-11-30, 36.387 registros aceptados; 23.189 con coordenadas dentro del rango. Registro no prueba operación ni servicios disponibles. |
-| 02 | Accesibilidad geográfica | Bloqueada | Falta red de rutas, modo/velocidad de viaje, población y método reproducible de tiempos. Distancia a línea recta no se presentará como tiempo de viaje. |
+| 02 | Accesibilidad geográfica | Bloqueada; auditoría PHA-012 | ENAPRES 2024 rural revisada: no se encontró un indicador publicado de tiempo a la IPRESS más cercana que permita mapear accesibilidad; la encuesta no reemplaza una red de viaje. MTC publica geometrías y atributos viales, pero falta integrar red local transitable, población georreferenciada, destinos asistenciales y reglas de modo/velocidad. No se estiman minutos desde distancia en línea recta. |
 | 03 | Recursos humanos | Parcial funcional | HISMINSA: personal reportado para consulta externa, agregado por IPRESS/profesión; corte 2026-11-03, 25 departamentos y 99,9122% de filas enlazadas. No representa brecha ni cobertura total. Falta denominador poblacional/estándares y una serie temporal. |
 | 04 | Capacidad sanitaria | Bloqueada; fuente candidata | SUSALUD publica F500.2 con camas disponibles/ocupadas e IPRESS, pero sus definiciones distinguen zonas COVID y no COVID. La página indica modificación 2026; falta descargar, medir cobertura actual y decidir un indicador de capacidad no pandémica. No confundir modificación de metadatos con fecha del dato. |
 | 05 | Salud materno-infantil | Parcial funcional | ENDES 2025: primer control prenatal en el primer trimestre (cuadro 32A), seis o más controles (33A) y parto institucional (27A), con series 2021–2025 por departamento/dominio, IC95%, CV y n sin ponderar para 2025. Lima Metropolitana y Lima resto no se asignan al polígono único de Lima. Estimaciones de encuesta para último nacido vivo en cinco años; sin detalle de IPRESS, provincia o distrito. |
@@ -20,6 +20,12 @@ El contrato rector continúa **parcialmente implementado**. Están integradas la
 | 08 | Vulnerabilidad poblacional | Bloqueada | Falta combinar variables INEI con unidades y fechas compatibles, sin tratar pobreza/ruralidad como diagnóstico individual. |
 | 09 | Inversión pública | Funcional y verificada en Pages; alcance departamental | MEF, función exacta SALUD, corte 2026, agregado por prefijo UBIGEO 01–25; 7.883/7.888 filas asignables. Muestra conteo, PIM y devengado. Verificación de bytes publicados y smoke desktop/móvil en run `46590121025`. Sin cruce con ENDES 2025 ni inferencia de beneficiarios/impacto. El diccionario enlazado devuelve 404; UI/CSV lo revelan. |
 | 10 | Simulación de intervención | Hipotética | Formulario de supuestos ingresados por usuario. No calcula impacto geográfico, priorización observada, efectos causales ni recomendaciones oficiales. |
+
+## PHA-012 · Auditoría de accesibilidad
+
+La ficha oficial consultada para ENAPRES 2024 incluye cuestionario y manuales urbano/rural. La búsqueda del manual rural no identificó una variable de tiempo al establecimiento de salud más cercano apta para generar una capa nacional. Esto no prueba que toda encuesta peruana carezca de preguntas de traslado: delimita esta fuente y este corte. ENAPRES 2025 confirma una encuesta y descarga pública, pero el catálogo no acredita una variable de recorrido sanitario. MTC publica la red vial nacional y atributos de la vía; ese insumo por sí solo no entrega tiempo puerta-a-puerta, acceso fuera de la red nacional ni población de origen. Se conserva como candidato, sin producir minutos estimados.
+
+Fuentes auditadas: [manual rural ENAPRES 2024](https://proyectos.inei.gob.pe/iinei/srienaho/Descarga/DocumentosMetodologicos/2024-18/24_Manual_01B_Rural.pdf), [ficha ENAPRES 2025](https://www.datosabiertos.gob.pe/dataset/encuesta-nacional-de-programas-presupuestales-enapres-2025-instituto-nacional-de-estad%C3%ADstica), [red vial nacional MTC 2022–2026-I](https://www.datosabiertos.gob.pe/dataset/red-vial-nacional-del-sistema-nacional-de-carreteras-2022-2026-i-semestre-ministerio-de).
 
 ## Requisitos transversales
 
