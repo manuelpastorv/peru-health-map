@@ -38,6 +38,7 @@ export function endesAnemiaReady(s) {
   return s?.schema_version === 1 &&
     s.status === "validated" &&
     s.geographic_level === "department" &&
+    /^[a-f0-9]{64}$/.test(s.source_pdf_sha256 || "") && Number.isSafeInteger(s.source_pdf_bytes) && s.source_pdf_bytes > 100000 &&
     Array.isArray(s.years) && s.years.join(",") === "2021,2022,2023,2024,2025" &&
     Array.isArray(s.units) && s.units.length === 27 &&
     new Set(s.units.map(r => r.ubigeo)).size === s.units.length &&
