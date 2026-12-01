@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T23:24:14Z",
+  "title": "Design System: Peru Health Map",
+  "seededFrom": {
+    "reference": "seed:6845243ae2699733",
+    "selection": "atlas-pick"
+  },
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Deep Atlas Blue",
+        "tonalRamp": ["#1e272f", "#24445c", "#325f80", "#417aa5", "#5a93be", "#7fabcd", "#b6cfe2", "#eff3f5"]
+      },
+      "evidence-focus": {
+        "role": "accent",
+        "displayName": "Brick Evidence Accent",
+        "tonalRamp": ["#2f211e", "#5b2e25", "#7f4033", "#a35242", "#bd6c5c", "#cc8d80", "#e2beb6", "#f5f0ef"]
+      },
+      "neutral-bg": {
+        "role": "neutral",
+        "displayName": "Cool Paper",
+        "tonalRamp": ["#272924", "#424838", "#5d644e", "#778165", "#919a7e", "#a9b19b", "#ced2c6", "#f3f3f1"]
+      },
+      "neutral-surface": {
+        "role": "neutral",
+        "displayName": "White Evidence Surface",
+        "tonalRamp": ["#262626", "#404040", "#595959", "#737373", "#8c8c8c", "#a6a6a6", "#cccccc", "#f2f2f2"]
+      },
+      "neutral-text": {
+        "role": "neutral",
+        "displayName": "Ink Blue",
+        "tonalRamp": ["#20272c", "#2c4353", "#3e5d74", "#507895", "#6a91af", "#8baac1", "#bdcedb", "#f0f3f4"]
+      },
+      "neutral-muted": {
+        "role": "neutral",
+        "displayName": "Muted Blue Gray",
+        "tonalRamp": ["#242729", "#384247", "#4f5c64", "#657780", "#7f909a", "#9ba9b0", "#c6ced2", "#f1f2f3"]
+      },
+      "neutral-border": {
+        "role": "neutral",
+        "displayName": "Fine Blue Gray",
+        "tonalRamp": ["#252828", "#3a4544", "#52615f", "#697d7a", "#829694", "#9eadac", "#c8d0cf", "#f2f3f3"]
+      },
+      "map-ground": {
+        "role": "neutral",
+        "displayName": "Map Mist",
+        "tonalRamp": ["#252826", "#3a4540", "#516159", "#697d73", "#82968c", "#9eaea6", "#c8d0cc", "#f2f3f2"]
+      },
+      "control-stroke": {
+        "role": "neutral",
+        "displayName": "Control Stroke",
+        "tonalRamp": ["#242728", "#394247", "#4f5d63", "#66787f", "#809199", "#9caab0", "#c6ced2", "#f2f3f3"]
+      },
+      "selection-tint": {
+        "role": "neutral",
+        "displayName": "Pale Blue Selection",
+        "tonalRamp": ["#22282a", "#34474c", "#48636a", "#5d7f89", "#7698a2", "#95afb7", "#c2d1d6", "#f1f3f4"]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Question headline",
+        "purpose": "Names the evidence task and leads the atlas entry."
+      },
+      "body": {
+        "displayName": "Evidence body",
+        "purpose": "Explains sources, scope, definitions, and limits."
+      },
+      "label": {
+        "displayName": "Control label",
+        "purpose": "Labels native fields and compact metadata."
+      }
+    },
+    "shadows": [
+      {
+        "name": "map-frame",
+        "value": "0 4px 18px #1736470b",
+        "purpose": "Slightly separates the map surface from the page ground."
+      },
+      {
+        "name": "map-marker",
+        "value": "0 1px 4px #0005",
+        "purpose": "Lifts clustered markers above map tiles."
+      }
+    ],
+    "motion": [
+      {
+        "name": "layer-option-state",
+        "value": "background .14s ease, border-color .14s ease",
+        "purpose": "Gives map layer selection a restrained state change; reduced-motion preference disables transitions."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile",
+        "value": "720px"
+      },
+      {
+        "name": "narrow-phone",
+        "value": "390px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Evidence Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Submits the selected health question and territory.",
+      "html": "<button class=\"ds-button-primary\">Ver evidencia en el mapa</button>",
+      "css": ".ds-button-primary { display: inline-block; min-height: 48px; padding: 10px 18px; border: 1px solid var(--green); border-radius: 6px; background: var(--green); color: #fff; font: 700 16px system-ui, sans-serif; cursor: pointer; } .ds-button-primary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Map Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Runs a supporting map action or opens an export.",
+      "html": "<button class=\"ds-button-secondary\">Ver todo el Perú</button>",
+      "css": ".ds-button-secondary { display: inline-block; min-height: 44px; padding: 7px 12px; border: 1px solid var(--control-stroke); border-radius: 6px; background: #fff; color: var(--green); font: 700 14px system-ui, sans-serif; cursor: pointer; } .ds-button-secondary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }"
+    },
+    {
+      "name": "Question and Territory Form",
+      "kind": "custom",
+      "refersTo": "select",
+      "description": "Starts with a plain-language evidence question and a territory.",
+      "html": "<form class=\"ds-question-form\"><label>Pregunta sanitaria<select><option>¿Qué establecimientos están registrados?</option></select></label><label>Territorio<select><option>Todos</option></select></label><button>Ver evidencia en el mapa</button></form>",
+      "css": ".ds-question-form { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, .85fr) auto; align-items: end; gap: 8px 14px; padding: 14px 16px; border: 1px solid var(--neutral-border, #d6dfde); border-radius: 12px; background: #fff; } .ds-question-form label { display: block; color: var(--neutral-text, #172b3a); font: 650 13px/1.45 system-ui, sans-serif; } .ds-question-form select { display: block; width: 100%; min-height: 48px; margin-top: 5px; padding: 10px 12px; border: 1px solid var(--control-stroke); border-radius: 6px; background: #fff; color: var(--neutral-text, #172b3a); font: 400 14px system-ui, sans-serif; } .ds-question-form button { min-height: 48px; padding: 10px 18px; border: 1px solid var(--green); border-radius: 6px; background: var(--green); color: #fff; font: 700 16px system-ui, sans-serif; } .ds-question-form :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; } @media (max-width: 390px) { .ds-question-form { grid-template-columns: 1fr; } .ds-question-form button { width: 100%; } }"
+    },
+    {
+      "name": "Evidence Summary",
+      "kind": "card",
+      "refersTo": "neutral-surface",
+      "description": "Keeps the territory, source cut, and plain-language limit beside the map.",
+      "html": "<section class=\"ds-evidence-card\"><h2>Perú</h2><p>Oferta registrada en el corte RENIPRESS.</p><p class=\"ds-source\">Fuente: SUSALUD · RENIPRESS · corte verificado.</p></section>",
+      "css": ".ds-evidence-card { padding: 16px; border: 1px solid var(--neutral-border, #d6dfde); border-radius: 10px; background: #fff; color: var(--neutral-text, #172b3a); } .ds-evidence-card h2 { margin: 0 0 6px; font: 700 22px/1.2 system-ui, sans-serif; } .ds-evidence-card p { margin: 5px 0; font: 400 14px/1.5 system-ui, sans-serif; } .ds-evidence-card .ds-source { color: var(--neutral-muted, #4e626d); font-size: 12px; }"
+    },
+    {
+      "name": "Metric Tile",
+      "kind": "card",
+      "description": "Shows a count with its label beneath the evidence summary.",
+      "html": "<article class=\"ds-metric\"><strong>36,387</strong><p>Registros seleccionados</p></article>",
+      "css": ".ds-metric { padding: 10px; border: 1px solid #dbe3e2; border-radius: 6px; background: var(--neutral-bg, #f7f8f5); } .ds-metric strong { display: block; color: var(--green); font: 700 21px/1.2 system-ui, sans-serif; } .ds-metric p { margin: 3px 0 0; color: var(--neutral-muted, #4e626d); font: 400 12px/1.35 system-ui, sans-serif; }"
+    },
+    {
+      "name": "Layer Option",
+      "kind": "custom",
+      "description": "Names a map evidence layer, its validation state, and selected or disabled status.",
+      "html": "<button class=\"ds-layer-option\" aria-pressed=\"true\"><span class=\"ds-layer-number\">01</span><span><strong>Oferta sanitaria</strong><small>RENIPRESS · corte validado</small></span><span aria-hidden=\"true\">●</span></button>",
+      "css": ".ds-layer-option { display: grid; grid-template-columns: 27px minmax(0, 1fr) 14px; gap: 8px; width: 100%; min-height: 54px; padding: 7px 8px; border: 1px solid transparent; border-radius: 5px; background: #fff; color: var(--neutral-text, #172b3a); text-align: left; font: 400 14px/1.35 system-ui, sans-serif; cursor: pointer; } .ds-layer-option[aria-pressed=true] { border-color: #adc2cc; background: var(--selection-tint, #eaf1f3); } .ds-layer-option small { display: block; color: var(--neutral-muted, #4e626d); font-size: 12px; } .ds-layer-option:hover:not(:disabled) { border-color: #dce8e1; background: #f5f8f6; } .ds-layer-option:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; } .ds-layer-option:disabled { background: #f5f6f5; color: #6b8177; cursor: not-allowed; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Atlas de evidencia territorial",
+    "overview": "Peru Health Map is a public atlas that helps residents move from a health question to evidence for a place. Its visual language uses familiar map controls, a strong question-first route, and a compact evidence record so the source, period, scope, and limit stay close to the result. The interface treats administrative records, survey estimates, modeled travel times, historical counts, and hypothetical scenarios as different kinds of evidence. A restrained blue-and-paper palette gives the map room to carry its own data colors. Missing or blocked evidence stays visibly unavailable.",
+    "keyCharacteristics": [
+      "Question and territory selectors precede the map and its evidence summary.",
+      "Source, date, scope, and limitations accompany territorial results.",
+      "Native controls and a restrained cartographic palette keep the interface familiar and legible."
+    ],
+    "rules": [
+      {
+        "name": "The Legend Owns the Map Rule",
+        "body": "Map marks use the colors and meanings of their published legends; interface accents never imply an unrecorded health value.",
+        "section": "colors"
+      },
+      {
+        "name": "The Evidence Reads First Rule",
+        "body": "Keep source and limitation text comfortably readable; do not compress provenance to make room for decorative copy.",
+        "section": "typography"
+      },
+      {
+        "name": "The Border Before Shadow Rule",
+        "body": "Use surface color and a clear border for structure; keep shadows light and limited to the map.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do put the question, territory, evidence summary, and map in that reading order on a phone.",
+      "Do keep source, period, unit, geographic scope, and limits beside the result.",
+      "Do use native, labeled controls and a visible keyboard focus outline.",
+      "Do preserve the published legend when styling map values."
+    ],
+    "donts": [
+      "Don't imply that a registered facility proves current operation or service availability.",
+      "Don't use interface accent colors as unlabelled data values.",
+      "Don't treat missing or blocked evidence as zero or proof of absence.",
+      "Don't hide the source or limitation to make a panel shorter."
+    ]
+  }
+}
