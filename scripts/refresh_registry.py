@@ -86,7 +86,7 @@ class Links(HTMLParser):
         if tag == "a":
             self.urls.extend(value for key_, value in attrs if key_ == "href" and value)
 
-def discover():
+def discover(previous=0):
     raw, final = fetch(CATALOG)
     parser = Links()
     parser.feed(raw.decode("utf-8", errors="replace"))
@@ -101,7 +101,10 @@ def discover():
         candidates[date] = url
     if not candidates:
         raise ValueError("No se identificó un CSV directo con fecha en el catálogo; usar enlace oficial explícito")
-    return candidates[max(candidates)]
+    dates = sorted(candidates, reverse=True)
+    if previous >= len(dates):
+        raise ValueError('No existe corte histórico en el catálogo para el índice solicitado')
+    return candidates[dates[previous]]
 
 def point(lat, lng):
     try:
@@ -195,8 +198,9 @@ def main():
     group.add_argument("--url", help="Direct HTTPS CSV URL published by SUSALUD")
     group.add_argument("--discover", action="store_true")
     parser.add_argument("--output", default="data/registry.json")
+    parser.add_argument("--previous", type=int, choices=(0,1,2), default=0, help="Select historical catalog snapshot")
     args = parser.parse_args()
-    url = discover() if args.discover else trusted(args.url)
+    url = discover(args.previous) if args.discover else trusted(args.url)
     date = date_from_url(url)
     if date > dt.date.today().isoformat():
         raise ValueError("Corte futuro")

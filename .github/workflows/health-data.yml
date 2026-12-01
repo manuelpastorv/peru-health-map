@@ -34,7 +34,7 @@ jobs:
           if [ -n "$CSV_URL" ]; then
             python3 scripts/refresh_registry.py --url "$CSV_URL" --output candidate/registry.json
           else
-            python3 scripts/refresh_registry.py --discover --output candidate/registry.json
+            python3 scripts/refresh_registry.py --discover --previous 1 --output candidate/registry.json
           fi
       - uses: actions/upload-artifact@v4
         with:
