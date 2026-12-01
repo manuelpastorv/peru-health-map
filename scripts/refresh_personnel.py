@@ -128,6 +128,7 @@ def normalize(raw_zip, registry, min_rows=MIN_ROWS, min_linked=MIN_LINKED, min_m
         "download_url": SOURCE_URL,
         "license": "La descarga no indica una licencia de reutilización explícita; atribución visible al MINSA/REUNIS.",
         "snapshot_date": next(iter(dates)),
+        "registry_snapshot_date": registry.get("snapshot_date"),
         "raw_sha256": hashlib.sha256(raw_zip).hexdigest(),
         "csv_sha256": csv_hash,
         "quality": {
