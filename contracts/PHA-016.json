@@ -1,0 +1,29 @@
+{
+  "id": "PHA-016",
+  "runtime": "Agent Runtime Spec 1.3",
+  "objective": "Acquire and validate district-level 2025 census counts for health insurance affiliation as a current indicator of population vulnerability, using the official INEI interactive tables.",
+  "source": {
+    "publisher": "Instituto Nacional de Estadística e Informática (INEI)",
+    "dataset": "Censos Nacionales 2025 — cuadros interactivos de población, tipo de seguro de salud",
+    "page": "https://censos2025.inei.gob.pe/resultados/descarga-de-datos/cuadros-estadisticos/cuadros-interactivos",
+    "documentation": "https://redatamcpv2025.inei.gob.pe/pubinei/censos/CPV2025/CPV2025_REDATAM_WEB_GUIA_DE_USO_150926.pdf"
+  },
+  "gates": [
+    "Identify the official API or reproducible browser download route used by the INEI table.",
+    "Record raw response hashes, retrieval time, exact variable labels, query filters, and all district keys.",
+    "Verify whether insurance categories are exclusive or multiple response; do not sum categories as population unless source definition permits.",
+    "Verify a population denominator and distinguish enumerated census population from estimated total including omission.",
+    "Validate coverage against the official 2025 district geography and report unmatched UBIGEOs without name joins.",
+    "Enable only a clearly labeled 2025 census affiliation indicator after deterministic, browser, and published Pages acceptance."
+  ],
+  "limits": [
+    "Insurance affiliation is not proof of effective access, active eligibility, nearby services, or quality of care.",
+    "Census counts are at enumeration date and have reported omission; no individual records will be processed.",
+    "No current values are integrated until source semantics, coverage, and data reuse conditions pass."
+  ],
+  "implementation": {
+    "state": "endpoint-discovery-pending",
+    "next_gate": "Inspect the INEI interactive page's public routes, then run a bounded district-level source acquisition."
+  },
+  "status": "endpoint-discovery-pending"
+}
