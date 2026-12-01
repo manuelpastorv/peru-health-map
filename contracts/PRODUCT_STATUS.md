@@ -40,4 +40,4 @@ El contrato rector continúa **parcialmente implementado**. Están integradas la
 4. Probar transformaciones, cálculos y flujos de navegador con datos reales; fallar cerrado ante cambios de esquema.
 5. Publicar por rama y PR solo si todos los controles y la comprobación independiente de Pages pasan.
 
-La siguiente ola prioriza una fuente verificable de capacidad sanitaria por IPRESS, mientras se evalúa si MEF puede atribuirse de forma defendible a UBIGEO. El recurso distrital de Apurímac solo pasa a integración cuando el CSV y su diccionario se descarguen y validen reproduciblemente.
+PHA-008 quedó completada y verificada sobre GitHub Pages en el run de aceptación `46583110584` y el smoke publicado `46583110566`. La ola PHA-009 evalúa el CSV oficial MEF de inversiones y su diccionario; continúa bloqueada como capa hasta demostrar función salud explícita, ubicación atribuible, periodo y campos financieros con cobertura suficiente. El recurso distrital de Apurímac solo pasa a integración cuando el CSV y su diccionario se descarguen y validen reproduciblemente.
