@@ -13,7 +13,9 @@
   },
   "attempt_budget": {
     "max_attempts": 1,
-    "counting_rule": "One Chromium run on the versioned official October 2026 report page. Inspect page-contained resource links and download each clearly linked data workbook/document once. Do not query REUNIS or repeat after the run."
+    "counting_rule": "One Chromium run on the versioned official October 2026 report page. Inspect page-contained resource links and download each clearly linked data workbook/document once. Do not query REUNIS or repeat after the run.",
+    "completed_source_runs": 1,
+    "run_id": 46614992734
   },
   "acceptance": [
     "Record report page status/date, exact file URLs, response types, byte sizes and SHA-256 for retrieved files.",
@@ -30,12 +32,24 @@
     "A reporting jurisdiction label is not an UBIGEO unless its geographic correspondence is verified.",
     "Availability percentages do not alone establish whether a specific patient can obtain a medicine."
   ],
-  "status": "single-DIGEMID-report-audit-triggered",
+  "status": "blocked-cloudflare-403-attempt-budget-exhausted",
   "implementation": {
     "probe": "scripts/audit_digemid_medicine_availability.cjs",
     "inspector": "scripts/inspect_digemid_medicine_report.py",
     "workflow_guard": "Source work runs only for the branch's exact trigger commit message PHA023_single_report_audit.",
     "layer_enabled": false,
     "no_repeat_rule": "Do not repeat this versioned October report route if it fails. A later reporting month or a materially different official dataset requires a separately budgeted contract."
+  },
+  "source_audit": {
+    "status": "report-page-blocked-no-files-downloaded",
+    "run_id": 46614992734,
+    "artifact_id": 15468264756,
+    "artifact_sha256": "485ec8c4dd1c412858c0bf1bd15384ccbb9c3fcd1f2eb0349ea837fa9656c87b",
+    "report_page_http_status": 403,
+    "final_title": "Attention Required! | Cloudflare",
+    "report_page_accessible_to_search_index": true,
+    "direct_download_urls_resolved": 0,
+    "observation_files_downloaded": 0,
+    "finding": "The official report index and October 2026 page are indexed and describe a 12-month availability analysis by DISA/DIRESA/GERESA, but the bounded Chromium run received HTTP 403 from Cloudflare before seeing the report's resource links. No file, observations, dates, coverage, license terms or geography mapping were retrieved. The inspector was corrected to exclude its own summary JSON. The one report-page attempt is exhausted; do not repeat this exact URL."
   }
 }
