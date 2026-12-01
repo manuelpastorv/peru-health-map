@@ -62,7 +62,7 @@ else:
         except Exception as exc:
             result["status"] = "xlsx-inspection-failed"
             result["parse_error"] = str(exc)
-    else:
+    elif f.suffix.lower() == ".csv":
         try:
             with f.open("r", encoding="utf-8-sig", errors="replace", newline="") as stream:
                 sample = stream.read(8192)
@@ -102,5 +102,7 @@ else:
         except Exception as exc:
             result["status"] = "unsupported-or-unparseable-file"
             result["parse_error"] = str(exc)
+    else:
+        result["status"] = "unsupported-format-not-parsed"
 (root / "pha022_susalud_data_summary.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
 print(json.dumps(result, ensure_ascii=False, indent=2))
