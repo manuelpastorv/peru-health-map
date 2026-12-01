@@ -4,7 +4,7 @@ Estado a 2026-12-01. Este archivo distingue funciones desplegadas, datos candida
 
 ## Resultado honesto
 
-La última versión del bundle incluye PHA-026; los gates G1–G6 esperan verificación pública final en esta rama. El North Star de diez capas sigue parcial porque algunas fuentes/metodologías no pasan los criterios de activación. El cierre de datos objetivo de diez capas sigue parcial porque varias fuentes/metodologías no superan los criterios de activación. Están integradas la oferta RENIPRESS, el personal reportado por HISMINSA en consulta externa, una capa ENDES departamental de anemia infantil y tres indicadores maternos ENDES, todos con serie 2021–2025. ENDES no aporta resolución provincial/distrital para estos estimadores. El simulador continúa usando supuestos ingresados por la persona. El cruce ENDES anemia × salud materna ya está disponible a nivel departamental mediante medianas descriptivas. Aún no existen análisis confiables de accesibilidad geográfica, capacidad operativa ni disponibilidad de medicamentos. La inversión pública tiene una capa departamental MEF separada, sin cruce con necesidades.
+Los gates de aceptación G1–G6 del bundle final, incluido PHA-026, están cerrados en CI run `46622892168` (2026-12-01). El North Star de diez capas sigue parcial porque algunas fuentes/metodologías no pasan los criterios de activación. El cierre de datos objetivo de diez capas sigue parcial porque varias fuentes/metodologías no superan los criterios de activación. Están integradas la oferta RENIPRESS, el personal reportado por HISMINSA en consulta externa, una capa ENDES departamental de anemia infantil y tres indicadores maternos ENDES, todos con serie 2021–2025. ENDES no aporta resolución provincial/distrital para estos estimadores. El simulador continúa usando supuestos ingresados por la persona. El cruce ENDES anemia × salud materna ya está disponible a nivel departamental mediante medianas descriptivas. Aún no existen análisis confiables de accesibilidad geográfica, capacidad operativa ni disponibilidad de medicamentos. La inversión pública tiene una capa departamental MEF separada, sin cruce con necesidades.
 
 ## Diez capas objetivo
 
@@ -106,12 +106,12 @@ PHA-001 mide la experiencia y controles implementados; no convierte las diez cap
 
 | Gate | Criterio ejecutable | Resultado de cierre |
 |---|---|---|
-| G1 | Portada responsive, navegación y mapa principal en navegador | Pendiente de revalidación pública |
-| G2 | RENIPRESS oficial, esquema, unicidad, procedencia, coordenadas y cobertura controlada | Pendiente de revalidación; snapshot/pipeline RENIPRESS con 23.189/36.387 registros georreferenciados y cobertura explícita |
-| G3 | Búsqueda territorial, clasificación, estado, conteos y exportaciones con fuente/fecha | Pendiente de revalidación pública |
-| G4 | ENDES materno-infantil con método y precisión, y simulación basada en supuestos ingresados | Pendiente de revalidación pública |
-| G5 | Sin PII, diagnósticos, claves ni backend; rutas históricas preservadas | Pendiente de inspección de diff y CI |
-| G6 | Assets de main comparados byte por byte con la URL pública y smoke desktop/móvil | Pendiente de comparación byte por byte y smoke desktop/móvil |
+| G1 | Portada responsive, navegación y mapa principal en navegador | PASS · CI run `46622892168` |
+| G2 | RENIPRESS oficial, esquema, unicidad, procedencia, coordenadas y cobertura controlada | PASS · snapshot/pipeline RENIPRESS, CI run `46622892168`; 23.189/36.387 registros georreferenciados, cobertura explícita |
+| G3 | Búsqueda territorial, clasificación, estado, conteos y exportaciones con fuente/fecha | PASS · CI run `46622892168` |
+| G4 | ENDES materno-infantil con método y precisión, y simulación basada en supuestos ingresados | PASS · CI run `46622892168` |
+| G5 | Sin PII, diagnósticos, claves ni backend; rutas históricas preservadas | PASS · diff final sin PII, diagnósticos, claves ni backend; CI run `46622892168` |
+| G6 | Assets de main comparados byte por byte con la URL pública y smoke desktop/móvil | PASS · assets comparados byte por byte; smoke público desktop/móvil, CI run `46622892168` |
 
 La prueba de publicación se ejecuta desde una rama basada en el main integrado. El verificador compara los archivos publicados que componen la experiencia con sus copias del repositorio y recorre la URL pública en Chromium en escritorio y móvil.
 
