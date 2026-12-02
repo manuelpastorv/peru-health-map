@@ -1,106 +1,38 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-01T23:24:14Z",
+  "generatedAt": "2026-12-02T00:20:00Z",
   "title": "Design System: Peru Health Map",
-  "seededFrom": {
-    "reference": "seed:6845243ae2699733",
-    "selection": "atlas-pick"
-  },
   "extensions": {
     "colorMeta": {
-      "primary": {
-        "role": "primary",
-        "displayName": "Deep Atlas Blue",
-        "tonalRamp": ["#1e272f", "#24445c", "#325f80", "#417aa5", "#5a93be", "#7fabcd", "#b6cfe2", "#eff3f5"]
-      },
-      "evidence-focus": {
-        "role": "accent",
-        "displayName": "Brick Evidence Accent",
-        "tonalRamp": ["#2f211e", "#5b2e25", "#7f4033", "#a35242", "#bd6c5c", "#cc8d80", "#e2beb6", "#f5f0ef"]
-      },
-      "neutral-bg": {
-        "role": "neutral",
-        "displayName": "Cool Paper",
-        "tonalRamp": ["#272924", "#424838", "#5d644e", "#778165", "#919a7e", "#a9b19b", "#ced2c6", "#f3f3f1"]
-      },
-      "neutral-surface": {
-        "role": "neutral",
-        "displayName": "White Evidence Surface",
-        "tonalRamp": ["#262626", "#404040", "#595959", "#737373", "#8c8c8c", "#a6a6a6", "#cccccc", "#f2f2f2"]
-      },
-      "neutral-text": {
-        "role": "neutral",
-        "displayName": "Ink Blue",
-        "tonalRamp": ["#20272c", "#2c4353", "#3e5d74", "#507895", "#6a91af", "#8baac1", "#bdcedb", "#f0f3f4"]
-      },
-      "neutral-muted": {
-        "role": "neutral",
-        "displayName": "Muted Blue Gray",
-        "tonalRamp": ["#242729", "#384247", "#4f5c64", "#657780", "#7f909a", "#9ba9b0", "#c6ced2", "#f1f2f3"]
-      },
-      "neutral-border": {
-        "role": "neutral",
-        "displayName": "Fine Blue Gray",
-        "tonalRamp": ["#252828", "#3a4544", "#52615f", "#697d7a", "#829694", "#9eadac", "#c8d0cf", "#f2f3f3"]
-      },
-      "map-ground": {
-        "role": "neutral",
-        "displayName": "Map Mist",
-        "tonalRamp": ["#252826", "#3a4540", "#516159", "#697d73", "#82968c", "#9eaea6", "#c8d0cc", "#f2f3f2"]
-      },
-      "control-stroke": {
-        "role": "neutral",
-        "displayName": "Control Stroke",
-        "tonalRamp": ["#242728", "#394247", "#4f5d63", "#66787f", "#809199", "#9caab0", "#c6ced2", "#f2f3f3"]
-      },
-      "selection-tint": {
-        "role": "neutral",
-        "displayName": "Pale Blue Selection",
-        "tonalRamp": ["#22282a", "#34474c", "#48636a", "#5d7f89", "#7698a2", "#95afb7", "#c2d1d6", "#f1f3f4"]
-      }
+      "atlas-blue": {"role": "primary", "displayName": "Atlas Blue", "tonalRamp": ["#102e3a", "#164c62", "#28677d", "#4c8598", "#78a3b0", "#a7c0c6", "#d1dfe0", "#fffefa"]},
+      "terracotta": {"role": "accent", "displayName": "Question Terracotta", "tonalRamp": ["#4c2119", "#7b3324", "#b64b32", "#cc725c", "#dc9d8d", "#e9c2b8", "#f3e0dc", "#fffefa"]},
+      "focus-deep": {"role": "focus", "displayName": "Focus Terracotta", "tonalRamp": ["#40190f", "#702815", "#9b3b24", "#bb624e", "#d58f80", "#e5b9af", "#f1dcd6", "#fffefa"]},
+      "paper": {"role": "background", "displayName": "Warm Paper", "tonalRamp": ["#292823", "#55534b", "#827e72", "#aaa69a", "#c6c2b7", "#dedbd2", "#ece9e1", "#f4f2eb"]},
+      "paper-white": {"role": "surface", "displayName": "Soft White Paper", "tonalRamp": ["#292823", "#55534b", "#827e72", "#aaa69a", "#c6c2b7", "#dedbd2", "#ece9e1", "#fffefa"]},
+      "ink": {"role": "text", "displayName": "Blue Black Ink", "tonalRamp": ["#101c23", "#182d3b", "#304653", "#4d626c", "#70818a", "#9aa7ac", "#c4ccce", "#fffefa"]},
+      "muted-ink": {"role": "text-muted", "displayName": "Muted Ink", "tonalRamp": ["#162329", "#263f49", "#465e68", "#657a82", "#89999f", "#adb9bc", "#d1d8d8", "#fffefa"]},
+      "rule": {"role": "border", "displayName": "Pale Rule", "tonalRamp": ["#1f2728", "#364144", "#515f61", "#718083", "#949fa1", "#b7c0c1", "#d7dddc", "#f4f2eb"]},
+      "pale-green": {"role": "selection", "displayName": "Soft Green Paper", "tonalRamp": ["#17231f", "#293d36", "#49635a", "#71877e", "#9eaea7", "#c1cbc6", "#dce4e0", "#f7f9f6"]},
+      "map-ground": {"role": "map", "displayName": "Map Mist", "tonalRamp": ["#252826", "#3a4540", "#516159", "#697d73", "#82968c", "#9eaea6", "#c8d0cc", "#e3e9e6"]},
+      "control-stroke": {"role": "border", "displayName": "Control Stroke", "tonalRamp": ["#242728", "#394247", "#4f5d63", "#66787f", "#809199", "#9caab0", "#c6ced2", "#fffefa"]},
+      "selected-row": {"role": "selection", "displayName": "Pale Selection", "tonalRamp": ["#22282a", "#34474c", "#48636a", "#5d7f89", "#7698a2", "#95afb7", "#c2d1d6", "#e4ece8"]}
     },
     "typographyMeta": {
-      "headline": {
-        "displayName": "Question headline",
-        "purpose": "Names the evidence task and leads the atlas entry."
-      },
-      "body": {
-        "displayName": "Evidence body",
-        "purpose": "Explains sources, scope, definitions, and limits."
-      },
-      "label": {
-        "displayName": "Control label",
-        "purpose": "Labels native fields and compact metadata."
-      }
+      "display": {"displayName": "Editorial Display", "purpose": "Question-first page title, section headings, and establishment names."},
+      "body": {"displayName": "Evidence Body", "purpose": "Controls, explanations, source context, and long-form evidence."},
+      "functional-small": {"displayName": "Compact Metadata", "purpose": "Source dates, counts, layer status, and supporting location lines."}
     },
     "shadows": [
-      {
-        "name": "map-frame",
-        "value": "0 4px 18px #1736470b",
-        "purpose": "Slightly separates the map surface from the page ground."
-      },
-      {
-        "name": "map-marker",
-        "value": "0 1px 4px #0005",
-        "purpose": "Lifts clustered markers above map tiles."
-      }
+      {"name": "scenario-drawer", "value": "0 12px 35px #172b2830", "purpose": "Separates the fixed scenario overlay from the atlas beneath it."}
     ],
     "motion": [
-      {
-        "name": "layer-option-state",
-        "value": "background .14s ease, border-color .14s ease",
-        "purpose": "Gives map layer selection a restrained state change; reduced-motion preference disables transitions."
-      }
+      {"name": "layer-option-state", "value": "background .14s ease, border-color .14s ease", "purpose": "Subtle layer-selection feedback; disabled when reduced motion is requested."}
     ],
     "breakpoints": [
-      {
-        "name": "mobile",
-        "value": "720px"
-      },
-      {
-        "name": "narrow-phone",
-        "value": "390px"
-      }
+      {"name": "tablet", "value": "900px"},
+      {"name": "mobile", "value": "720px"},
+      {"name": "narrow-phone", "value": "360px"},
+      {"name": "metrics-stack", "value": "230px"}
     ]
   },
   "components": [
@@ -108,85 +40,66 @@
       "name": "Primary Evidence Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Submits the selected health question and territory.",
-      "html": "<button class=\"ds-button-primary\">Ver evidencia en el mapa</button>",
-      "css": ".ds-button-primary { display: inline-block; min-height: 48px; padding: 10px 18px; border: 1px solid var(--green); border-radius: 6px; background: var(--green); color: #fff; font: 700 16px system-ui, sans-serif; cursor: pointer; } .ds-button-primary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }"
+      "description": "Submits a health question and territory to the existing evidence view.",
+      "html": "<button class=\"ds-evidence-button\">Ver evidencia en el mapa</button>",
+      "css": ".ds-evidence-button { min-height: 44px; padding: 10px 16px; border: 1px solid #164c62; border-radius: 2px; background: #164c62; color: #fff; font: 700 16px system-ui, sans-serif; cursor: pointer; } .ds-evidence-button:hover { background: #123f55; } .ds-evidence-button:focus-visible { outline: 3px solid #9b3b24; outline-offset: 3px; }"
     },
     {
-      "name": "Secondary Map Button",
-      "kind": "button",
-      "refersTo": "button-secondary",
-      "description": "Runs a supporting map action or opens an export.",
-      "html": "<button class=\"ds-button-secondary\">Ver todo el Perú</button>",
-      "css": ".ds-button-secondary { display: inline-block; min-height: 44px; padding: 7px 12px; border: 1px solid var(--control-stroke); border-radius: 6px; background: #fff; color: var(--green); font: 700 14px system-ui, sans-serif; cursor: pointer; } .ds-button-secondary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }"
+      "name": "Native Evidence Select",
+      "kind": "input",
+      "refersTo": "select-native",
+      "description": "Labeled native question and territory controls with a generous touch target.",
+      "html": "<label class=\"ds-evidence-label\">Territorio<select class=\"ds-evidence-select\"><option>Todos los territorios</option></select></label>",
+      "css": ".ds-evidence-label { display: block; color: #304955; font: 650 14px/1.4 system-ui, sans-serif; } .ds-evidence-select { display: block; width: 100%; min-height: 44px; margin: 4px 0 0; padding: 8px 11px; border: 1px solid #9eafb5; border-radius: 2px; background: #fffefa; color: #182d3b; font: 400 15px system-ui, sans-serif; } .ds-evidence-select:focus-visible { outline: 3px solid #9b3b24; outline-offset: 3px; }"
     },
     {
-      "name": "Question and Territory Form",
+      "name": "Atlas Navigation",
+      "kind": "nav",
+      "description": "Keeps atlas sections reachable in a compact sticky header; scrolls horizontally on phones.",
+      "html": "<nav class=\"ds-atlas-nav\"><a href=\"#atlas\" aria-current=\"page\">Mapa</a><a href=\"#fuentes\">Fuentes</a></nav>",
+      "css": ".ds-atlas-nav { display: flex; gap: 5px; } .ds-atlas-nav a { padding: 9px 12px; color: #344d59; font: 650 14px system-ui, sans-serif; text-decoration: none; } .ds-atlas-nav a:hover, .ds-atlas-nav a[aria-current=page] { background: #e9efec; color: #123f55; } .ds-atlas-nav a:focus-visible { outline: 3px solid #9b3b24; outline-offset: 3px; }"
+    },
+    {
+      "name": "Question Path",
       "kind": "custom",
-      "refersTo": "select",
-      "description": "Starts with a plain-language evidence question and a territory.",
-      "html": "<form class=\"ds-question-form\"><label>Pregunta sanitaria<select><option>¿Qué establecimientos están registrados?</option></select></label><label>Territorio<select><option>Todos</option></select></label><button>Ver evidencia en el mapa</button></form>",
-      "css": ".ds-question-form { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, .85fr) auto; align-items: end; gap: 8px 14px; padding: 14px 16px; border: 1px solid var(--neutral-border, #d6dfde); border-radius: 12px; background: #fff; } .ds-question-form label { display: block; color: var(--neutral-text, #172b3a); font: 650 13px/1.45 system-ui, sans-serif; } .ds-question-form select { display: block; width: 100%; min-height: 48px; margin-top: 5px; padding: 10px 12px; border: 1px solid var(--control-stroke); border-radius: 6px; background: #fff; color: var(--neutral-text, #172b3a); font: 400 14px system-ui, sans-serif; } .ds-question-form button { min-height: 48px; padding: 10px 18px; border: 1px solid var(--green); border-radius: 6px; background: var(--green); color: #fff; font: 700 16px system-ui, sans-serif; } .ds-question-form :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; } @media (max-width: 390px) { .ds-question-form { grid-template-columns: 1fr; } .ds-question-form button { width: 100%; } }"
+      "description": "A thin terracotta rail groups the common health question, territory, and next action.",
+      "html": "<form class=\"ds-question-path\"><label>Pregunta sanitaria<select><option>Establecimientos de salud</option></select></label><label>Territorio<select><option>Todo el Perú</option></select></label><button>Ver evidencia en el mapa</button></form>",
+      "css": ".ds-question-path { display: grid; grid-template-columns: minmax(250px,1.5fr) minmax(190px,.8fr) auto; align-items: end; gap: 8px 16px; padding: 11px 0 13px; border: 0; border-bottom: 1px solid #cbd6d7; border-left: 3px solid #b64b32; background: transparent; } .ds-question-path label { min-width: 0; color: #304955; font: 650 14px system-ui, sans-serif; } .ds-question-path select { min-height: 46px; margin-top: 4px; padding: 8px 11px; border: 1px solid #9eafb5; border-radius: 2px; background: #fffefa; color: #182d3b; font: 400 15px system-ui, sans-serif; } .ds-question-path button { min-height: 44px; padding: 10px 16px; border: 1px solid #164c62; border-radius: 2px; background: #164c62; color: #fff; font: 700 16px system-ui, sans-serif; } .ds-question-path :focus-visible { outline: 3px solid #9b3b24; outline-offset: 3px; } @media (max-width: 720px) { .ds-question-path { grid-template-columns: minmax(0,1.35fr) minmax(115px,.8fr); gap: 5px 9px; } .ds-question-path button { grid-column: 1/-1; width: 100%; } } @media (max-width: 360px) { .ds-question-path { grid-template-columns: minmax(0,1fr); } }"
     },
     {
-      "name": "Evidence Summary",
-      "kind": "card",
-      "refersTo": "neutral-surface",
-      "description": "Keeps the territory, source cut, and plain-language limit beside the map.",
-      "html": "<section class=\"ds-evidence-card\"><h2>Perú</h2><p>Oferta registrada en el corte RENIPRESS.</p><p class=\"ds-source\">Fuente: SUSALUD · RENIPRESS · corte verificado.</p></section>",
-      "css": ".ds-evidence-card { padding: 16px; border: 1px solid var(--neutral-border, #d6dfde); border-radius: 10px; background: #fff; color: var(--neutral-text, #172b3a); } .ds-evidence-card h2 { margin: 0 0 6px; font: 700 22px/1.2 system-ui, sans-serif; } .ds-evidence-card p { margin: 5px 0; font: 400 14px/1.5 system-ui, sans-serif; } .ds-evidence-card .ds-source { color: var(--neutral-muted, #4e626d); font-size: 12px; }"
-    },
-    {
-      "name": "Metric Tile",
-      "kind": "card",
-      "description": "Shows a count with its label beneath the evidence summary.",
-      "html": "<article class=\"ds-metric\"><strong>36,387</strong><p>Registros seleccionados</p></article>",
-      "css": ".ds-metric { padding: 10px; border: 1px solid #dbe3e2; border-radius: 6px; background: var(--neutral-bg, #f7f8f5); } .ds-metric strong { display: block; color: var(--green); font: 700 21px/1.2 system-ui, sans-serif; } .ds-metric p { margin: 3px 0 0; color: var(--neutral-muted, #4e626d); font: 400 12px/1.35 system-ui, sans-serif; }"
-    },
-    {
-      "name": "Layer Option",
+      "name": "Expandable Establishment Row",
       "kind": "custom",
-      "description": "Names a map evidence layer, its validation state, and selected or disabled status.",
-      "html": "<button class=\"ds-layer-option\" aria-pressed=\"true\"><span class=\"ds-layer-number\">01</span><span><strong>Oferta sanitaria</strong><small>RENIPRESS · corte validado</small></span><span aria-hidden=\"true\">●</span></button>",
-      "css": ".ds-layer-option { display: grid; grid-template-columns: 27px minmax(0, 1fr) 14px; gap: 8px; width: 100%; min-height: 54px; padding: 7px 8px; border: 1px solid transparent; border-radius: 5px; background: #fff; color: var(--neutral-text, #172b3a); text-align: left; font: 400 14px/1.35 system-ui, sans-serif; cursor: pointer; } .ds-layer-option[aria-pressed=true] { border-color: #adc2cc; background: var(--selection-tint, #eaf1f3); } .ds-layer-option small { display: block; color: var(--neutral-muted, #4e626d); font-size: 12px; } .ds-layer-option:hover:not(:disabled) { border-color: #dce8e1; background: #f5f8f6; } .ds-layer-option:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; } .ds-layer-option:disabled { background: #f5f6f5; color: #6b8177; cursor: not-allowed; }"
+      "description": "Shows facility and location at a glance; opens source fields and limitations on demand using native details semantics.",
+      "html": "<details class=\"ds-facility\"><summary><span class=\"ds-facility-name\">Centro de salud</span><span class=\"ds-facility-location\">Distrito · provincia · departamento</span></summary><div class=\"ds-facility-body\"><p>Datos del registro y su alcance.</p></div></details>",
+      "css": ".ds-facility { border-bottom: 1px solid #cbd6d7; } .ds-facility summary { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 4px 12px; min-height: 54px; padding: 8px 4px; cursor: pointer; list-style: none; } .ds-facility summary::-webkit-details-marker { display: none; } .ds-facility summary::after { content: '＋'; grid-column: 2; grid-row: 1/3; color: #164c62; font-size: 17px; } .ds-facility[open] summary::after { content: '−'; } .ds-facility-name { font: 600 19px/1.15 Newsreader, Georgia, serif; } .ds-facility-location { color: #465e68; font: 400 12px/1.3 system-ui, sans-serif; } .ds-facility summary:focus-visible { outline: 3px solid #9b3b24; outline-offset: 3px; } .ds-facility-body { padding: 0 24px 12px 4px; color: #304955; font: 400 13px/1.4 system-ui, sans-serif; }"
     }
   ],
   "narrative": {
-    "northStar": "Atlas de evidencia territorial",
-    "overview": "Peru Health Map is a public atlas that helps residents move from a health question to evidence for a place. Its visual language uses familiar map controls, a strong question-first route, and a compact evidence record so the source, period, scope, and limit stay close to the result. The interface treats administrative records, survey estimates, modeled travel times, historical counts, and hypothetical scenarios as different kinds of evidence. A restrained blue-and-paper palette gives the map room to carry its own data colors. Missing or blocked evidence stays visibly unavailable.",
+    "northStar": "Una lectura clara y reproducible de evidencia pública por territorio",
+    "overview": "The atlas pairs a quiet paper ground and editorial serif headings with familiar sans-serif controls. A direct question form leads into a large map and a compact evidence record; lines, column placement, and typographic hierarchy organize the page instead of a stack of identical cards. The editorial voice gives the map a distinct identity while keeping source metadata and limits readable. The map's data colors retain their own legends. On phones, the territory summary and counts appear before the map; long establishment records stay compact until a person opens a row.",
     "keyCharacteristics": [
-      "Question and territory selectors precede the map and its evidence summary.",
-      "Source, date, scope, and limitations accompany territorial results.",
-      "Native controls and a restrained cartographic palette keep the interface familiar and legible."
+      "Newsreader headings and establishment names are served from the project; controls and supporting text use the system sans-serif stack.",
+      "Warm paper, ink, atlas blue, and terracotta frame the existing cartographic data colors.",
+      "Fine rules and dense, expandable rows replace repeated rounded cards in the atlas."
     ],
     "rules": [
-      {
-        "name": "The Legend Owns the Map Rule",
-        "body": "Map marks use the colors and meanings of their published legends; interface accents never imply an unrecorded health value.",
-        "section": "colors"
-      },
-      {
-        "name": "The Evidence Reads First Rule",
-        "body": "Keep source and limitation text comfortably readable; do not compress provenance to make room for decorative copy.",
-        "section": "typography"
-      },
-      {
-        "name": "The Border Before Shadow Rule",
-        "body": "Use surface color and a clear border for structure; keep shadows light and limited to the map.",
-        "section": "elevation"
-      }
+      {"name": "The Map Keeps Its Legend Rule", "body": "Interface colors frame the map; data marks continue to use their documented layer colors and meanings.", "section": "colors"},
+      {"name": "The Eleven Pixel Floor Rule", "body": "Do not reduce atlas text below the existing 11px compact-metadata size; keep essential directions and controls at their larger observed sizes.", "section": "typography"},
+      {"name": "The Two Voice Rule", "body": "Use locally served Newsreader for editorial headings and establishment names; keep functional controls and supporting evidence in system sans-serif.", "section": "typography"},
+      {"name": "The Rule Before the Shadow Rule", "body": "Use lines and paper changes for ordinary structure; reserve elevation for the floating scenario drawer.", "section": "elevation"}
     ],
     "dos": [
-      "Do put the question, territory, evidence summary, and map in that reading order on a phone.",
-      "Do keep source, period, unit, geographic scope, and limits beside the result.",
-      "Do use native, labeled controls and a visible keyboard focus outline.",
-      "Do preserve the published legend when styling map values."
+      "Do preserve the reading order: question and territory, source summary and counts, map, supporting layers, then establishment rows.",
+      "Do keep the smallest atlas text at or above its observed 11px metadata size; use larger text for essential directions and controls.",
+      "Do preserve Newsreader as a locally served display face and system sans-serif for functional text.",
+      "Do keep source, date, scope, and limits adjacent to the territory result.",
+      "Do keep native select, search, and disclosure controls, with visible keyboard focus."
     ],
     "donts": [
-      "Don't imply that a registered facility proves current operation or service availability.",
-      "Don't use interface accent colors as unlabelled data values.",
-      "Don't treat missing or blocked evidence as zero or proof of absence.",
-      "Don't hide the source or limitation to make a panel shorter."
+      "Don't turn the atlas into repeated rounded cards or add decorative badges to its first-view flow.",
+      "Don't use interface accents to imply map values that are absent from the source legend.",
+      "Don't make smaller text or dense layout hide source limits, result controls, or expandable record details.",
+      "Don't describe a RENIPRESS record as proof of current operation or availability."
     ]
   }
 }

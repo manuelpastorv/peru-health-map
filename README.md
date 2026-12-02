@@ -27,6 +27,7 @@ La simulación usa únicamente supuestos que ingresa la persona usuaria. No calc
 ## Contratos y método
 
 - [Contrato rector PHA-001](contracts/PHA-001.json)
+- [Contrato de rediseño móvil y atlas PHA-040](contracts/PHA-040.json)
 - [Matriz honesta de cumplimiento del contrato rector](contracts/PRODUCT_STATUS.md)
 - [Contrato de personal HISMINSA PHA-005](contracts/PHA-005.json)
 - [Contrato de salud materna ENDES PHA-007](contracts/PHA-007.json)
@@ -48,6 +49,10 @@ La simulación usa únicamente supuestos que ingresa la persona usuaria. No calc
 - Recibos: [PHA-004](docs/EXECUTION_RECEIPT_PHA-004.md), [PHA-005](docs/EXECUTION_RECEIPT_PHA-005.md), [PHA-006](docs/EXECUTION_RECEIPT_PHA-006.md) y [PHA-007](docs/EXECUTION_RECEIPT_PHA-007.md) y [PHA-008](docs/EXECUTION_RECEIPT_PHA-008.md) y [PHA-010](docs/EXECUTION_RECEIPT_PHA-010.md)
 - [Demo histórica de 152 registros](demo.html), rotulada como ilustrativa y separada del registro oficial.
 
+## Revisión visual PHA-040
+
+Capturas de la entrada principal en [390 × 844](docs/evidence/PHA-040/mobile.png), [320 × 844](docs/evidence/PHA-040/mobile-320.png), [zoom equivalente al 200%](docs/evidence/PHA-040/mobile-zoom.png) y [escritorio 1440 × 900](docs/evidence/PHA-040/desktop.png). La tipografía Newsreader se sirve desde el repositorio; su licencia está en [assets/fonts/OFL.txt](assets/fonts/OFL.txt).
+
 ## Reproducir
 
 ```sh
@@ -57,3 +62,5 @@ python3 -m unittest discover -s tests -p 'test_*.py'
 ```
 
 El workflow de datos descarga RENIPRESS desde su catálogo y valida candidatos. Para HISMINSA, Chrome descargó el ZIP enlazado desde REUNIS; el runner de GitHub recibió HTTP 403 al intentar descargarlo directamente. `scripts/refresh_personnel.py --source-file ...` reproduce la agregación a partir de ese archivo; Actions valida la fecha, los hashes, el cruce y el corte guardado. La actualización HISMINSA requiere volver a descargar el archivo desde la página oficial y revisar un PR. RENIPRESS se atribuye según la licencia indicada por su catálogo; el ZIP de HISMINSA no declara licencia explícita. La licencia del código no se extiende a esas fuentes.
+
+Recibo de contrato y verificación: [PHA-040](docs/EXECUTION_RECEIPT_PHA-040.md).
