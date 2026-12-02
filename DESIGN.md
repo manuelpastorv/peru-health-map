@@ -1,177 +1,181 @@
 ---
 name: Peru Health Map
-description: A public health evidence atlas for questions about places in Peru.
+description: An editorial public-health atlas for reading territorial evidence in Peru.
 colors:
-  primary: "#153d5b"
-  evidence-focus: "#b7442d"
-  neutral-bg: "#f7f8f5"
-  neutral-surface: "#ffffff"
-  neutral-text: "#172b3a"
-  neutral-muted: "#4e626d"
-  neutral-border: "#d6dfde"
-  map-ground: "#edf1ef"
-  control-stroke: "#aabac1"
-  selection-tint: "#eaf1f3"
+  atlas-blue: "#164c62"
+  terracotta: "#b64b32"
+  focus-deep: "#9b3b24"
+  paper: "#f4f2eb"
+  paper-white: "#fffefa"
+  ink: "#182d3b"
+  muted-ink: "#465e68"
+  rule: "#cbd6d7"
+  pale-green: "#e6efed"
+  map-ground: "#e3e9e6"
+  control-stroke: "#9eafb5"
+  selected-row: "#e4ece8"
 typography:
-  headline:
-    fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif"
-    fontSize: "clamp(30px, 3.5vw, 48px)"
-    fontWeight: 700
-    lineHeight: 1.1
+  display:
+    fontFamily: "Newsreader, Georgia, serif"
+    fontSize: "clamp(32px, 8vw, 52px)"
+    fontWeight: 550
+    lineHeight: 1.02
     letterSpacing: "-0.035em"
   body:
     fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif"
     fontSize: "16px"
     fontWeight: 400
-    lineHeight: 1.55
-  label:
+    lineHeight: 1.5
+  functional-small:
     fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif"
-    fontSize: "13px"
-    fontWeight: 650
-    lineHeight: 1.45
+    fontSize: "11px"
+    fontWeight: 450
+    lineHeight: 1.35
 rounded:
-  sm: "5px"
-  md: "6px"
-  panel: "10px"
-  question: "12px"
+  none: "0px"
+  control: "2px"
 spacing:
-  xs: "6px"
+  xs: "4px"
   sm: "8px"
-  md: "14px"
-  lg: "16px"
-  xl: "24px"
+  md: "13px"
+  lg: "18px"
+  shell: "28px"
 components:
   button-primary:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.neutral-surface}"
-    rounded: "{rounded.md}"
-    padding: "10px 18px"
-    height: "48px"
-  button-secondary:
-    backgroundColor: "{colors.neutral-surface}"
-    textColor: "{colors.primary}"
-    rounded: "{rounded.md}"
-    padding: "7px 12px"
-  select:
-    backgroundColor: "{colors.neutral-surface}"
-    textColor: "{colors.neutral-text}"
-    rounded: "{rounded.md}"
-    padding: "10px 12px"
-    height: "48px"
+    backgroundColor: "{colors.atlas-blue}"
+    textColor: "{colors.paper-white}"
+    rounded: "{rounded.control}"
+    padding: "10px 16px"
+    height: "44px"
+  select-native:
+    backgroundColor: "{colors.paper-white}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.control}"
+    padding: "7px 8px"
+    height: "44px"
 ---
 
 # Design System: Peru Health Map
 
 ## Overview
 
-**Creative North Star: "Atlas de evidencia territorial"**
+**Creative North Star: "Una lectura clara y reproducible de evidencia pública por territorio"**
 
-Peru Health Map is a public atlas that helps residents move from a health question to evidence for a place. Its visual language uses familiar map controls, a strong question-first route, and a compact evidence record so the source, period, scope, and limit stay close to the result.
+The atlas pairs a quiet paper ground and editorial serif headings with familiar sans-serif controls. A direct question form leads into a large map and a compact evidence record; lines, column placement, and typographic hierarchy organize the page instead of a stack of identical cards.
 
-The interface treats administrative records, survey estimates, modeled travel times, historical counts, and hypothetical scenarios as different kinds of evidence. A restrained blue-and-paper palette gives the map room to carry its own data colors. Missing or blocked evidence stays visibly unavailable.
+The editorial voice gives the map a distinct identity while keeping source metadata and limits readable. The map's data colors retain their own legends. On phones, the territory summary and counts appear before the map; long establishment records stay compact until a person opens a row.
 
 **Key Characteristics:**
-- Question and territory selectors precede the map and its evidence summary.
-- Source, date, scope, and limitations accompany territorial results.
-- Native controls and a restrained cartographic palette keep the interface familiar and legible.
+- Newsreader headings and establishment names are served from the project; controls and supporting text use the system sans-serif stack.
+- Warm paper, ink, atlas blue, and terracotta frame the existing cartographic data colors.
+- Fine rules and dense, expandable rows replace repeated rounded cards in the atlas.
 
 ## Colors
 
-The palette pairs deep blue controls with cool paper surfaces, clear dark text, and a small brick accent for focus and emphasis.
+The interface uses warm paper and dark ink as its base, atlas blue for navigation and actions, and terracotta for the question rail and keyboard focus.
 
 ### Primary
-- **Deep Atlas Blue**: Primary actions, links, selected states, and metric emphasis.
-- **Brick Evidence Accent**: Visible keyboard focus and restrained evidence emphasis.
+- **Atlas Blue**: Main action, map links, metrics, and active navigation.
+- **Terracotta**: Question-form rail and evidence emphasis.
+- **Deep Focus Terracotta**: Visible keyboard focus outline.
 
 ### Neutral
-- **Cool Paper**: Main page ground.
-- **White Evidence Surface**: Cards, forms, and map frame.
-- **Ink Blue**: Main text and form values.
-- **Muted Blue Gray**: Explanatory and source text.
-- **Fine Blue Gray**: Borders and control strokes.
-- **Map Mist**: Neutral map canvas behind geographic layers.
-- **Pale Blue Selection**: Selected layer background.
+- **Warm Paper**: Page ground.
+- **Soft White Paper**: Navigation, controls, and evidence surfaces.
+- **Blue Black Ink**: Main text and headings.
+- **Muted Ink**: Source, location, and supporting text.
+- **Pale Rule**: Fine dividers between editorial regions and rows.
+- **Map Ground**: Neutral base beneath geographic tiles.
+- **Control Stroke**: Select and input outlines.
+- **Pale Selection**: Selected map layer row.
+- **Soft Green Paper**: Header navigation hover and selected evidence states.
 
 ### Named Rules
-**The Legend Owns the Map Rule.** Map marks use the colors and meanings of their published legends; interface accents never imply an unrecorded health value.
+**The Map Keeps Its Legend Rule.** Interface colors frame the map; data marks continue to use their documented layer colors and meanings.
 
 ## Typography
 
-**Display Font:** System UI sans-serif (`system-ui`, with native platform fallbacks)  
-**Body Font:** System UI sans-serif  
-**Label/Mono Font:** System UI sans-serif; no separate mono face is used.
+**Display Font:** Newsreader, loaded from the local `assets/fonts/Newsreader-Variable.ttf` file, with Georgia and serif fallbacks.
+**Body Font:** System UI sans-serif (`system-ui`, with native platform fallbacks).
+**Label/Mono Font:** System UI sans-serif; numbers use tabular figures where the interface compares counts.
 
-**Character:** Compact, familiar sans-serif text keeps controls and evidence easy to scan. Headings use weight, scale, and tight spacing rather than a separate display face.
+**Character:** Newsreader adds an editorial, geographic character to the atlas title, panel headings, wordmark, and establishment names. System sans-serif remains on fields, navigation, result metadata, and long-form explanation so those controls keep familiar proportions.
 
 ### Hierarchy
-- **Headline** (700, responsive 30–48px, 1.1 line-height): The question-first atlas title.
-- **Title** (700, 22px, 1.2 line-height): Evidence summaries and panel headings.
-- **Body** (400, 16px, 1.55 line-height; up to 72ch in the atlas introduction): Explanations and descriptive copy.
-- **Label** (650, 13px, 1.45 line-height): Field labels, map metadata, and source details.
+- **Display** (550, 34–52px desktop and 32–39px mobile, 1.02 line-height): The atlas title and main evidence heading.
+- **Headline** (550, 24–27px, 1.15 line-height): Territory summary, results heading, and sidebar panel headings.
+- **Title** (600, 18–19px, 1.15 line-height): Expandable establishment names.
+- **Body** (400, 14–16px, 1.4–1.5 line-height): Explanations, source limits, and facility details.
+- **Label** (600–700, 12–14px): Question and territory labels, navigation, and map metadata.
+- **Compact metadata** (450, 11–12px, 1.25–1.4 line-height): Secondary layer status, counts, location lines, and small source details. 11px is the smallest size used in the current atlas.
 
 ### Named Rules
-**The Evidence Reads First Rule.** Keep source and limitation text comfortably readable; do not compress provenance to make room for decorative copy.
+**The Eleven Pixel Floor Rule.** Do not reduce atlas text below the existing 11px compact-metadata size; keep essential directions and controls at their larger observed sizes.
+
+**The Two Voice Rule.** Use locally served Newsreader for editorial headings and establishment names; keep functional controls and supporting evidence in system sans-serif.
 
 ## Layout
 
-The desktop atlas sits in a centered, wide shell with a two-column workspace: the map occupies the larger column and the evidence summary and supporting controls occupy the other. The question form spans above both columns. At widths up to 720px, the workspace becomes one column in this order: question and territory form, evidence summary, map, then secondary controls. At 390px and below, the form fields stack vertically. The site shell uses 24px side padding on desktop and 16px on narrow screens.
+On desktop, the centered atlas spans a wide shell. The question and territory form runs across the workspace, followed by a two-column region: the map takes the larger left column, and the evidence summary, metrics, and layer list sit on the right. Establishment results follow below as a single ruled list with details opened on demand.
 
-Spacing is measured in small, practical steps: 6–8px inside compact controls, 14–16px between related areas, and 24px at the outer shell. Map and evidence remain the largest content surfaces; filters and layer options follow as secondary tools.
+At 720px and below, the order becomes question form, territory summary and metrics, map, then secondary controls and results. At 360px and below, the question and territory fields stack and the layer/filter lists become one column. The navigation remains a horizontally scrollable row. At 230px, the three summary metrics also stack. Captures at 390px, 320px, and 200% text zoom show vertical reflow rather than a multi-column desktop squeeze; larger zoom naturally requires more vertical scrolling.
+
+The shell uses 28px side insets on wide screens, 22px below 900px, 18px below 720px, and 14px below 360px. Fine spacing ranges from 4–8px for compact controls to 13–18px between related regions.
 
 ## Elevation & Depth
 
-The atlas is mostly flat. Full borders, white surfaces, and a slight ground shift separate regions. A low ambient shadow appears on the map frame and map markers to distinguish them from the page ground. Focus is shown with a visible outline, not elevation.
+The atlas surface is flat and editorial. Horizontal rules and background changes define sections; the main map has no card shadow. A soft shadow is retained only on the floating scenario drawer, where it separates the overlay from the page beneath it. Keyboard focus uses an outline rather than a shadow.
 
 ### Shadow Vocabulary
-- **Map Frame** (`0 4px 18px #1736470b`): Subtle separation around the primary map surface.
-- **Map Marker** (`0 1px 4px #0005`): Small lift for markers and clusters above the map.
+- **Scenario Drawer** (`0 12px 35px #172b2830`): Separates the fixed, scrollable scenario overlay from the atlas.
 
 ### Named Rules
-**The Border Before Shadow Rule.** Use surface color and a clear border for structure; keep shadows light and limited to the map.
+**The Rule Before the Shadow Rule.** Use lines and paper changes for ordinary structure; reserve elevation for the floating scenario drawer.
 
 ## Shapes
 
-Controls and panels use restrained, slightly rounded corners: 5–6px on fields and actions, 10px on the map frame, and 12px on the question form. Borders are complete and low contrast. The map itself remains rectangular so the geography and legend define its silhouette.
+Atlas panels and result rows are mostly square-edged. Native select controls and buttons use a 2px corner radius; the question surface is an open form marked by a narrow terracotta rail and bottom rule rather than a filled card. Establishment rows are separated by horizontal lines and open with native `details` and `summary` behavior. The map and evidence panels remain rectangular.
 
 ## Components
 
 ### Buttons
-- **Shape:** Gently rounded corners (6px).
-- **Primary:** Deep blue with white text; the question action is at least 48px tall with 10px 18px padding.
-- **Hover / Focus:** Links gain a stronger underline on hover. Keyboard focus uses a 3px visible outline with a 2px offset.
-- **Secondary:** White or transparent surface, blue text, and a full border; used for map utilities and exports.
+- **Shape:** Almost square corners (2px).
+- **Primary:** Atlas blue with white text; the main question action is at least 44px tall with 10px 16px padding.
+- **Hover / Focus:** Navigation links receive a pale-green fill on hover or when current. Keyboard focus uses a 3px deep-terracotta outline with a 3px offset.
+- **Secondary:** Transparent paper surface with a full blue-gray outline and blue text.
 
 ### Cards / Containers
-- **Corner Style:** 9–10px for map and evidence panels; the question surface uses 12px.
-- **Background:** White over a cool neutral page ground.
-- **Shadow Strategy:** Borders define the cards; only the map frame receives a faint shadow.
-- **Border:** Full, light blue-gray border.
-- **Internal Padding:** 12–16px in atlas panels; larger legacy content panels retain their own established spacing.
+- **Corner Style:** Usually square; no repeated rounded-card pattern in the atlas.
+- **Background:** Warm page paper, soft white header and native controls, transparent panels.
+- **Shadow Strategy:** Flat atlas; see Elevation & Depth for the scenario overlay.
+- **Border:** Thin rules divide the evidence summary, map frame, layer list, and result rows.
+- **Internal Padding:** Compact; typically 8–13px for atlas controls and rows, with 18px for general result metrics.
 
 ### Inputs / Fields
-- **Style:** Native selects and text fields on white, with a full blue-gray stroke and 6px corners. The lead question selects are at least 46px tall on mobile and 48px on desktop.
-- **Focus:** A 3px brick outline with a 2px offset remains visible for keyboard users.
-- **Error / Disabled:** Disabled evidence layers remain visibly muted and cannot be selected.
+- **Style:** Native select and search controls on soft white, with a full muted stroke and 2px corners. Main question selects are 46px tall on desktop and 44px on mobile; secondary selects are at least 43–44px tall.
+- **Focus:** A 3px deep-terracotta outline with 3px offset.
+- **Error / Disabled:** Native disabled layer rows retain their label and muted reason; unavailable evidence is not styled as an active result.
 
 ### Navigation
-- **Style:** Compact, bold text links on a white header. The active route is marked by an underline; links wrap into a vertical header arrangement on narrow screens.
+- **Style:** Bold system sans-serif links on a soft-white sticky header. Current and hovered links use a pale-green field. Below 720px, links stay in a horizontally scrollable single row.
 
-### Evidence Summary
-The summary names the selected territory, explains what the active source records, and keeps its source cut and limitation beside the map. Metric tiles support the source statement without replacing it.
+### Territory Evidence Summary
+On desktop, the transparent territory summary sits beside the map and carries its own source date, limit, and three count columns. On mobile, it moves above the map; fine rules keep the source and counts connected without turning them into a stack of cards.
 
-### Map Layer Option
-Numbered layer rows use a clear selected fill and a compact status line. A disabled layer retains its reason and does not imitate an active choice.
+### Establishment Result Row
+The list shows an establishment name and location in a compact summary row. Opening the row reveals its existing registry fields, schedule, and map link. A plus/minus indicator shows the disclosure state.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** put the question, territory, evidence summary, and map in that reading order on a phone.
-- **Do** keep source, period, unit, geographic scope, and limits beside the result.
-- **Do** use native, labeled controls and a visible keyboard focus outline.
-- **Do** preserve the published legend when styling map values.
+- **Do** preserve the reading order: question and territory, source summary and counts, map, supporting layers, then establishment rows.
+- **Do** keep the smallest atlas text at or above its observed 11px metadata size; use larger text for essential directions and controls.
+- **Do** preserve Newsreader as a locally served display face and system sans-serif for functional text.
+- **Do** keep source, date, scope, and limits adjacent to the territory result.
+- **Do** keep native select, search, and disclosure controls, with visible keyboard focus.
 
 ### Don't:
-- **Don't** imply that a registered facility proves current operation or service availability.
-- **Don't** use interface accent colors as unlabelled data values.
-- **Don't** treat missing or blocked evidence as zero or proof of absence.
-- **Don't** hide the source or limitation to make a panel shorter.
+- **Don't** turn the atlas into repeated rounded cards or add decorative badges to its first-view flow.
+- **Don't** use interface accents to imply map values that are absent from the source legend.
+- **Don't** make smaller text or dense layout hide source limits, result controls, or expandable record details.
+- **Don't** describe a RENIPRESS record as proof of current operation or availability.
