@@ -1,0 +1,72 @@
+{
+  "id": "PHA-040",
+  "parent_contract": "PHA-039",
+  "runtime": "Agent Runtime Spec 1.3",
+  "perfil": "estandar",
+  "pregunta_real": "¿Puede cualquier persona leer, explorar y entender la evidencia territorial del Perú desde su teléfono sin recorrer una página de tarjetas repetidas ni perder la fuente y sus límites?",
+  "objetivo": "Rehacer la presentación visual del atlas para que se sienta como un producto cartográfico editorial propio, sea legible y rápido en móvil, y conserve todos los alcances de evidencia del contrato rector.",
+  "north_star": "Una lectura clara y reproducible de evidencia pública por territorio; el diseño nunca sugiere operación, cobertura o causalidad que la fuente no afirma.",
+  "alcance": [
+    "Replantear la identidad tipográfica, paleta, ritmo, jerarquía y composición del atlas y sus resultados RENIPRESS.",
+    "Reducir el alto recorrido móvil de la lista de establecimientos mediante filas densas con detalles bajo demanda, conservando cada dato, enlace, filtro y exportación.",
+    "Mantener la pregunta, territorio, mapa, fecha, fuente, definición, unidad y limitación visibles en el inicio del recorrido.",
+    "Adaptar todos los tamaños de pantalla, ampliación de texto, teclado y estados de carga, error, ausencia y capas bloqueadas."
+  ],
+  "limites": [
+    "Misma URL estática de GitHub Pages; sin backend, cuentas, claves, pagos, telemetría ni servicios externos nuevos.",
+    "No añadir fuentes, valores, indicadores, recomendaciones, estimaciones ni afirmaciones clínicas.",
+    "No cambiar los datos, cálculos, métodos, periodos, coberturas, atribuciones o estados de activación existentes.",
+    "No implicar que el registro RENIPRESS confirma operación, atención o disponibilidad.",
+    "Una rama y un PR para esta ola; no fusionar antes de que todos los gates estén verdes."
+  ],
+  "permisos": [
+    "Cambiar HTML, CSS y presentación accesible de resultados sin retirar herramientas ni alterar el alcance factual.",
+    "Crear una rama y PR para esta ola, ejecutar los controles y fusionar cuando pasen.",
+    "Publicar en GitHub Pages después de que pasen los gates del PR."
+  ],
+  "done_when": [
+    {
+      "id": "Q1",
+      "check": "La identidad visual es cartográfica, coherente y reconocible; no se organiza como una plantilla de tarjetas uniformes ni depende de kickers, badges decorativos o sombras genéricas.",
+      "evidence": "Revisión Impeccable del código y capturas desktop/móvil."
+    },
+    {
+      "id": "Q2",
+      "check": "En 390×844, la pregunta, territorio, resumen con fuente/fecha/límite y un mapa sustancial son accesibles en el primer recorrido, sin scroll horizontal; la pantalla de 320 px y zoom de texto tampoco se desbordan.",
+      "evidence": "Captura móvil y prueba de navegador en 390 px y 320 px con escala aumentada."
+    },
+    {
+      "id": "Q3",
+      "check": "La lista RENIPRESS usa una lectura compacta; cualquier fila se puede expandir para consultar los campos, enlace y horario previamente visibles, y búsqueda, filtro, paginación y exportación siguen funcionando.",
+      "evidence": "Recorrido de navegador y comparación de renderizados del contrato."
+    },
+    {
+      "id": "Q4",
+      "check": "Se conservan capas, estados bloqueados, leyendas, herramientas, rutas y atribuciones; no cambian los snapshots ni la interpretación de ninguna fuente.",
+      "evidence": "Diff de datos/código, pruebas de contratos y recorrido desktop/móvil."
+    },
+    {
+      "id": "Q5",
+      "check": "Controles nativos etiquetados, foco visible, lectura por teclado, contraste WCAG AA, movimiento reducido y contenido legible con ampliación de texto.",
+      "evidence": "Detector Impeccable y pruebas en navegador con teclado, contraste y escalado."
+    },
+    {
+      "id": "Q6",
+      "check": "CI pasa; después de fusionar, GitHub Pages publica el commit y pasa comparación exacta de assets y smoke público desktop/móvil.",
+      "evidence": "Checks del PR, workflow de Pages y enlaces de recibo en el PR."
+    }
+  ],
+  "riesgo": {
+    "datos": "sin cambios; evidencia pública ya documentada",
+    "efectos": "publicación reversible",
+    "seguridad": "salud informativa no clínica",
+    "coste": "sin servicios pagados",
+    "alcance": "presentación visual y lectura compacta del atlas"
+  },
+  "presupuesto": {
+    "max_intentos_por_unidad": 3,
+    "servicios_pagados": 0
+  },
+  "rollback": "6a35c1bfc1fe66fbb7a570c1b88e84e5d128cc8f",
+  "aceptacion_humana": "La nueva estética debe facilitar el uso móvil y de lectura para personas diversas sin rebajar las salvaguardas de evidencia y accesibilidad."
+}
